@@ -102,7 +102,8 @@
       "id": "figma-14",
       "title": {
         "en": "I Can Neither Turn Back the Waves nor Blur the Shore",
-        "zh": "我沒法使海浪回頭，也沒法使海浪模糊"
+        "zh": "我沒法使海浪回頭，也沒法使海岸模糊",
+        "zhHans": "我没法使海浪回头，也没法使海岸模糊"
       },
       "category": {
         "en": "Artworks",
@@ -389,20 +390,20 @@
         "fit": "contain"
       },
       "heroArt": {
-        "width": 2037,
-        "height": 2927,
+        "width": 3536,
+        "height": 5151,
         "sources": [
           {
             "width": 768,
-            "src": "media/owl-hero-768-c6343479.webp"
+            "src": "media/owl-hero-768-3893212b.webp"
           },
           {
             "width": 1152,
-            "src": "media/owl-hero-1152-459cd064.webp"
+            "src": "media/owl-hero-1152-3e78fc17.webp"
           },
           {
             "width": 1600,
-            "src": "media/owl-hero-1600-de4cd8b8.webp"
+            "src": "media/owl-hero-1600-78c328e7.webp"
           }
         ],
         "alt": {

@@ -27,7 +27,7 @@ const languages = {
   en: { label:'English', shortLabel:'ENG', tag:'en' },
 };
 const dictionary = {
-  en: { all:'All', publication:'Publications', exhibition:'Exhibitions', talk:'Talks', workshop:'Workshops', award:'Awards', other:'Other', work:'Explore work', orcid:'ORCID profile', back:'Back to top', close:'Close project', workPdf:'Download Portfolio', cvPdf:'Download CV', sample:'Sample project', artNote:'Concept image generated as a placeholder.', experience:'Experience', education:'Education', project:'Projects', showAll:'Show all', showLess:'Show fewer', tags:'Tags', role:'Role', contact:'Contact', noCredits:'There are no records in this category.', noWork:'No published projects yet.', skip:'Skip to content', view:'Open project', cv:'View CV', links:'Sources', empty:'No entries yet', home:'Home', language:'Language', navigation:'Main navigation', skills:'Skills & languages', image:'Image', images:'Preview images', previousImage:'Previous image', nextImage:'Next image' },
+  en: { all:'All', publication:'Publications', exhibition:'Exhibitions', talk:'Talks', workshop:'Workshops', award:'Awards', other:'Other', work:'Explore work', orcid:'ORCID profile', back:'Back to top', close:'Close project', workPdf:'Download Portfolio', cvPdf:'Download CV', sample:'Sample project', artNote:'Concept image generated as a placeholder.', experience:'Experience', education:'Education', project:'Projects', showAll:'Show all', showLess:'Show fewer', tags:'Tags', role:'Role', contact:'Contact', noCredits:'There are no records in this category.', noWork:'No published projects yet.', skip:'Skip to content', view:'Open project', cv:'View CV', links:'Sources', source:'Source', empty:'No entries yet', home:'Home', language:'Language', navigation:'Main navigation', skills:'Skills & languages', image:'Image', images:'Preview images', previousImage:'Previous image', nextImage:'Next image' },
   zh: { all:'全部', publication:'論文', exhibition:'展覽', talk:'講座', workshop:'工作坊', award:'獎項', other:'其他', work:'瀏覽作品', orcid:'ORCID 檔案', back:'返回頂部', close:'關閉作品', workPdf:'下載作品集', cvPdf:'下載履歷', sample:'作品示例', artNote:'此圖為生成的示例圖。', experience:'工作經歷', education:'教育經歷', project:'項目經歷', showAll:'顯示全部', showLess:'收起', tags:'標籤', role:'參與角色', contact:'聯絡', noCredits:'此分類暫無記錄。', noWork:'暫無已發佈作品。', skip:'跳至主要內容', view:'打開作品', cv:'查看履歷', links:'來源', empty:'暫無條目', home:'首頁', language:'語言', navigation:'主要導覽', skills:'技能與語言', image:'圖片', images:'預覽圖片', previousImage:'上一張圖片', nextImage:'下一張圖片' },
   zhHans: { all:'全部', publication:'论文', exhibition:'展览', talk:'讲座', workshop:'工作坊', award:'奖项', other:'其他', work:'浏览作品', orcid:'ORCID 档案', back:'返回顶部', close:'关闭作品', workPdf:'下载作品集', cvPdf:'下载简历', sample:'作品示例', artNote:'此图为生成的示例图。', experience:'工作经历', education:'教育经历', project:'项目经历', showAll:'显示全部', showLess:'收起', tags:'标签', role:'参与角色', contact:'联系', noCredits:'此分类暂无记录。', noWork:'暂无已发布作品。', skip:'跳至主要内容', view:'打开作品', cv:'查看简历', links:'来源', empty:'暂无条目', home:'首页', language:'语言', navigation:'主要导航', skills:'技能与语言', image:'图片', images:'预览图片', previousImage:'上一张图片', nextImage:'下一张图片' },
 };
@@ -153,6 +153,19 @@ function PreviewThumbnail({ frame, atlas, onLoad, near }) {
   return <img src={frame.thumbnail || frame.src} alt="" loading="lazy" decoding="async" fetchPriority="low" onLoad={onLoad} />;
 }
 
+function ProjectInfo({ details, role, url, title, t, detail = false }) {
+  const label = [details, role && `${t.role} · ${role}`].filter(Boolean).join('   /   ');
+  const href = safeURL(url);
+  if (!label && !href) return null;
+  const source = t.source ?? t.links;
+  return <div className={`project-info${detail ? ' detail-meta' : ''}`}>
+    <span className={detail ? 'mono' : 'mono project-meta'}>{label}</span>
+    {href && <External className="project-source" href={href} aria-label={`${source} · ${title}`}>
+      {source}<ArrowUpRight size={15} strokeWidth={1.7} aria-hidden="true" />
+    </External>}
+  </div>;
+}
+
 function ProjectDetail({ item, data, lang, t }) {
   const l = (field) => localized(item[field], lang);
   const frames = projectImages(item)
@@ -164,9 +177,8 @@ function ProjectDetail({ item, data, lang, t }) {
   const radius = cssNumber(item.layout?.radius,0,40) ?? cssNumber(data.theme.imageRadius,0,40) ?? 8;
   const alt = (index) => index === cover && l('alt') ? l('alt') : `${title} · ${t.image} ${index + 1}`;
   return <DetailDialog title={title} description={l('summary')} closeText={t.close} imageRadius={radius} motion={data.theme.motion !== false}>
-    {(details || l('role')) && <p className="mono detail-meta">{[details, l('role') && `${t.role} · ${l('role')}`].filter(Boolean).join('   /   ')}</p>}
+    <ProjectInfo detail details={details} role={l('role')} url={item.url} title={title} t={t} />
     <DetailGallery frames={frames} title={title} alt={alt} t={t} lang={lang} placeholder={item.placeholder} motion={data.theme.motion!==false} />
-    <External href={item.url} className="inline-link">{t.links} <ArrowUpRight size={15} /></External>
   </DetailDialog>;
 }
 
@@ -285,7 +297,8 @@ function Project({ item, data, lang, t, near }) {
         </button>)}
       </div>}
       <div className="project-caption" {...edit('meta')} style={{ textAlign:layout.titleAlign, ...edit('meta').style }}>
-        <div><div className="mono project-meta">{details}</div><h3 {...titleProps} style={{ '--project-title-size': cssNumber(layout.titleSize,14,90) ? `${layout.titleSize}px` : undefined, '--project-title-color':validColor(layout.titleColor), ...titleProps.style }}>{title}</h3><Tags ids={item.tagIds} data={data} lang={lang} excludeLabel={l('category')} /></div>
+        <ProjectInfo details={details} url={item.url} title={title} t={t} />
+        <div><h3 {...titleProps} style={{ '--project-title-size': cssNumber(layout.titleSize,14,90) ? `${layout.titleSize}px` : undefined, '--project-title-color':validColor(layout.titleColor), ...titleProps.style }}>{title}</h3><Tags ids={item.tagIds} data={data} lang={lang} excludeLabel={l('category')} /></div>
         <span className="project-arrow"><ArrowUpRight size={19} aria-hidden="true" /></span>
       </div>
     </article>
