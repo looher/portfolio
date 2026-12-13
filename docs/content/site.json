@@ -102,8 +102,8 @@
       "id": "figma-14",
       "title": {
         "en": "I Can Neither Turn Back the Waves nor Blur the Shore",
-        "zh": "我沒法使海浪回頭，也沒法使海岸模糊",
-        "zhHans": "我没法使海浪回头，也没法使海岸模糊"
+        "zh": "我沒法使海浪回頭，\n也沒法使海岸模糊",
+        "zhHans": "我没法使海浪回头，\n也没法使海岸模糊"
       },
       "category": {
         "en": "Artworks",
