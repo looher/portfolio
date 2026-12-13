@@ -374,9 +374,11 @@ function Preview({ frame, send, device, setDevice, interactive, setInteractive, 
     <div className="preview-host" ref={host}>
       <div className="preview-viewport" ref={viewport} style={{ width:width*scale,height:({mobile:844,tablet:1024,desktop:900})[device]*scale }}>
         <iframe ref={frame} title="作品集即時預覽" src={address.href} style={{ width,height:Math.floor(height/scale),transform:`scale(${scale})` }} onLoad={send} />
-        {previewStatus !== 'ready' && <div className="preview-notice" role="status">
-          {previewStatus === 'loading' ? '正在載入預覽…' : <><p>預覽未能載入</p><Button className="outline" onClick={reload}>重新載入預覽</Button></>}
-        </div>}
+        {/* Keep the live region mounted. Some browsers hide iframe:last-child. */}
+        <div className="preview-notice" role="status" hidden={previewStatus === 'ready'}>
+          {previewStatus === 'loading' && '正在載入預覽…'}
+          {previewStatus === 'error' && <><p>預覽未能載入</p><Button className="outline" onClick={reload}>重新載入預覽</Button></>}
+        </div>
       </div>
     </div>
   </section>;

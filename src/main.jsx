@@ -153,13 +153,13 @@ function PreviewThumbnail({ frame, atlas, onLoad, near }) {
   return <img src={frame.thumbnail || frame.src} alt="" loading="lazy" decoding="async" fetchPriority="low" onLoad={onLoad} />;
 }
 
-function ProjectInfo({ details, role, url, title, t, detail = false }) {
+function ProjectInfo({ details, role, url, title, t }) {
   const label = [details, role && `${t.role} · ${role}`].filter(Boolean).join('   /   ');
   const href = safeURL(url);
   if (!label && !href) return null;
   const source = t.source ?? t.links;
-  return <div className={`project-info${detail ? ' detail-meta' : ''}`}>
-    <span className={detail ? 'mono' : 'mono project-meta'}>{label}</span>
+  return <div className="project-info detail-meta">
+    <span className="mono">{label}</span>
     {href && <External className="project-source" href={href} aria-label={`${source} · ${title}`}>
       {source}<ArrowUpRight size={15} strokeWidth={1.7} aria-hidden="true" />
     </External>}
@@ -177,7 +177,7 @@ function ProjectDetail({ item, data, lang, t }) {
   const radius = cssNumber(item.layout?.radius,0,40) ?? cssNumber(data.theme.imageRadius,0,40) ?? 8;
   const alt = (index) => index === cover && l('alt') ? l('alt') : `${title} · ${t.image} ${index + 1}`;
   return <DetailDialog title={title} description={l('summary')} closeText={t.close} imageRadius={radius} motion={data.theme.motion !== false}>
-    <ProjectInfo detail details={details} role={l('role')} url={item.url} title={title} t={t} />
+    <ProjectInfo details={details} role={l('role')} url={item.url} title={title} t={t} />
     <DetailGallery frames={frames} title={title} alt={alt} t={t} lang={lang} placeholder={item.placeholder} motion={data.theme.motion!==false} />
   </DetailDialog>;
 }
@@ -270,7 +270,9 @@ function Project({ item, data, lang, t, near }) {
       <DialogTrigger asChild>
         <button className="project-trigger" type="button" aria-label={`${t.view} · ${title}`} />
       </DialogTrigger>
-      <div className={`project-frame ${autoRatio ? 'project-frame-adaptive' : ''}`} {...imageProps} ref={frameRef} data-revealed={reveal || undefined} style={{
+      <div className={`project-frame ${autoRatio ? 'project-frame-adaptive' : ''}`} {...imageProps} ref={frameRef}
+        onClick={event => { if (!event.target.closest('.preview-controls')) setOpen(true); }}
+        data-revealed={reveal || undefined} style={{
         '--image-width': `${imageWidth}cqw`, '--image-fade-duration': `${imageFadeDuration}ms`,
         '--image-x': `${cssNumber(layout.x,0,100) ?? 50}%`, '--image-y': `${cssNumber(layout.y,0,100) ?? 50}%`,
         '--image-fit': autoRatio || layout.fit === 'contain' ? 'contain' : 'cover',
@@ -291,15 +293,25 @@ function Project({ item, data, lang, t, near }) {
           <span className="visually-hidden" aria-live="polite">{t.image} {current + 1} / {frames.length}</span>
         </div>}
       </div>
+      {frames.length === 1 && <div className="preview-thumbnails single-thumbnail" aria-hidden="true">
+        <span className="thumbnail-current">
+          <PreviewThumbnail near={near} frame={frame} atlas={data.thumbnailAtlas} onLoad={measureImage} />
+        </span>
+      </div>}
       {frames.length > 1 && <div className="preview-thumbnails" role="group" aria-label={`${title} · ${t.images}`}>
         {frames.map((frame,index) => <button key={frame.src} type="button" aria-pressed={current === index} aria-label={`${t.image} ${index + 1}`} onClick={() => selectImage(index)}>
           <PreviewThumbnail near={near} frame={frame} atlas={data.thumbnailAtlas} onLoad={measureImage} />
         </button>)}
       </div>}
       <div className="project-caption" {...edit('meta')} style={{ textAlign:layout.titleAlign, ...edit('meta').style }}>
-        <ProjectInfo details={details} url={item.url} title={title} t={t} />
-        <div><h3 {...titleProps} style={{ '--project-title-size': cssNumber(layout.titleSize,14,90) ? `${layout.titleSize}px` : undefined, '--project-title-color':validColor(layout.titleColor), ...titleProps.style }}>{title}</h3><Tags ids={item.tagIds} data={data} lang={lang} excludeLabel={l('category')} /></div>
-        <span className="project-arrow"><ArrowUpRight size={19} aria-hidden="true" /></span>
+        <div className="mono project-meta">{details}</div>
+        <div className="project-title-row" {...titleProps} style={{ '--project-title-size': cssNumber(layout.titleSize,14,90) ? `${layout.titleSize}px` : undefined, '--project-title-color':validColor(layout.titleColor), ...titleProps.style }}>
+          <h3>{title}</h3>
+          <External href={item.url} className="project-arrow" aria-label={`${t.source ?? t.links} · ${title}`} title={t.source ?? t.links}>
+            <ArrowUpRight size={19} aria-hidden="true" />
+          </External>
+        </div>
+        <Tags ids={item.tagIds} data={data} lang={lang} excludeLabel={l('category')} />
       </div>
     </article>
     <ProjectDetail item={item} data={data} lang={lang} t={t} />

@@ -77,3 +77,13 @@ test('editor emits independent size and position variables',()=>{
   const s=elementProps('heroName',d).style;
   assert.deepEqual([s['--el-size'],s['--el-size-tablet'],s['--el-size-mobile'],s['--el-x-tablet'],s['--el-x-mobile']],['74px','54px','42px','4px',undefined]);
 });
+
+test('manual title breaks survive publishing, export and simplified fallback', async()=>{
+  const draft=structuredClone(data);
+  draft.projects[0].title={zh:'再戲其中，\n為再夢回',en:'Play It Again,\nFor the Next Time',zhHans:''};
+  const backup=JSON.parse(JSON.stringify(exportBackup(draft,data)));
+  const {content}=await preparePublishing(backup.data);
+  const title=JSON.parse(JSON.stringify(content)).projects[0].title;
+  assert.deepEqual(title,draft.projects[0].title);
+  assert.equal(localized(title,'zhHans'),'再戏其中，\n为再梦回');
+});
