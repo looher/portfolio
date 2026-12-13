@@ -387,6 +387,29 @@
       "layout": {
         "ratio": "auto",
         "fit": "contain"
+      },
+      "heroArt": {
+        "width": 2037,
+        "height": 2927,
+        "sources": [
+          {
+            "width": 768,
+            "src": "media/owl-hero-768-c6343479.webp"
+          },
+          {
+            "width": 1152,
+            "src": "media/owl-hero-1152-459cd064.webp"
+          },
+          {
+            "width": 1600,
+            "src": "media/owl-hero-1600-de4cd8b8.webp"
+          }
+        ],
+        "alt": {
+          "zh": "《梟型座組畫》畫面，深綠、橙紅與黑色曲線交織。",
+          "zhHans": "《枭型座组画》画面，深绿、橙红与黑色曲线交织。",
+          "en": "The Owl Constellation Series, with interwoven dark green, orange-red and black forms."
+        }
       }
     },
     {
@@ -525,7 +548,7 @@
       },
       "year": "2020",
       "summary": {
-        "zh": "作品由克拉尼圖形發生部分與上方的機械傳動部分構成。上方機械緩慢轉 動，下方的泥土不斷變換形狀，勞動工具震動發出聲音。克拉尼圖形部分由鐵板、 勞動工具及底部發聲部分組成。在發聲裝置變換不同頻率的聲音時， 與之相連的鐵板會一同 震動，從而改變鐵板上放泥土的形狀。也帶動勞動工具一起發出聲音，形成 勞動號子一樣的節奏。 機械傳動部分由異形⻮輪與金屬主體框架組成，機器上布滿齒輪，下方的主傳動軸帶動整個機器運轉。",
+        "zh": "作品由克拉尼圖形發生部分與上方的機械傳動部分構成。上方機械緩慢轉 動，下方的泥土不斷變換形狀，勞動工具震動發出聲音。克拉尼圖形部分由鐵板、 勞動工具及底部發聲部分組成。在發聲裝置變換不同頻率的聲音時， 與之相連的鐵板會一同 震動，從而改變鐵板上放泥土的形狀。也帶動勞動工具一起發出聲音，形成 勞動號子一樣的節奏。 機械傳動部分由異形齒輪與金屬主體框架組成，機器上布滿齒輪，下方的主傳動軸帶動整個機器運轉。",
         "en": "The artwork consists of a Chladni figures generation section and an upper mechanical transmission section. The upper machinery rotates slowly, while the clay below continuously changes shape, and labor tools vibrate to produce sound. The Chladni figures section is composed of an iron plate, labor tools, and a bottom sound-producing component. When the sound-producing device generates sounds of different frequencies, the connected iron plate vibrates accordingly, thereby altering the shape of the clay placed on it. This also causes the labor tools to produce sound together, forming a rhythm reminiscent of a work chant.The mechanical transmission section consists of special-shaped gears and a metal main frame. The machine is covered with gears, and the main drive shaft below drives the entire mechanism to operate."
       },
       "role": {

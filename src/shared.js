@@ -1,17 +1,8 @@
-import { Converter } from 'opencc-js/t2cn';
-
+import { localized } from './locale.js';
+export { localized };
 export const sections = ['work', 'cv', 'credits'];
 export const kinds = ['publication', 'exhibition', 'talk', 'workshop', 'award', 'other'];
-export const modes = { serif: 'var(--han-serif)', sans: 'var(--sans)', mono: 'var(--mono)' };
-let simplify;
-export function localized(value, lang) {
-  if (value?.[lang]) return value[lang];
-  if (lang === 'zhHans' && value?.zh) {
-    simplify ??= Converter({ from: 'tw', to: 'cn' });
-    return simplify(value.zh);
-  }
-  return value?.en || value?.zh || value?.zhHans || '';
-}
+export const modes = { serif: 'var(--serif)', sans: 'var(--sans)', mono: 'var(--mono)' };
 export const bilingual = (en = '', zh = '') => ({ en, zh });
 export const publicItems = (items) => items.filter((item) => !item.draft);
 export function projectImages({ image, gallery }) {
@@ -93,7 +84,7 @@ export function siteVariables(theme) {
   const width = cssNumber(theme.maxWidth, 860, 1960);
   return {
     ...Object.fromEntries(entries),
-    '--heading': modes[theme.heading], '--body': modes[theme.body],
+    '--heading': theme.heading === 'serif' ? 'var(--han-serif)' : modes[theme.heading], '--body': modes[theme.body],
     '--work-heading': theme.heading === 'serif' ? 'var(--work-serif)' : modes[theme.heading],
     '--max-width': width && `${width}px`,
     '--image-radius': `${cssNumber(theme.imageRadius,0,40) ?? 8}px`,
@@ -111,6 +102,8 @@ export function elementProps(key, data) {
     'data-hidden-element': item.hidden ? 'true' : undefined,
     style: {
       '--el-font': modes[item.font], '--el-size': measure('size', 'px', 8, 170),
+      '--el-size-tablet': measure('tabletSize', 'px', 8, 130),
+      '--el-x-tablet': measure('tabletX', 'px', -120, 120), '--el-y-tablet': measure('tabletY', 'px', -120, 120),
       '--el-size-mobile': measure('mobileSize', 'px', 8, 110),
       '--el-color': validColor(item.color), '--el-bg': validColor(item.background),
       '--el-x': measure('x', 'px', -220, 220), '--el-y': measure('y', 'px', -140, 140),

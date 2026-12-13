@@ -1,4 +1,7 @@
-import { checkContent, publicItems } from './shared.js';
+import coverage from './font-coverage.json' with { type:'json' };
+import { assertGlyphs } from './font-check.js';
+import { encodeArtwork } from './upload-images.js';
+import { checkContent, publicItems, projectImages } from './shared.js';
 import { equalContent, mergeContent } from './merge-content.js';
 
 const repo = 'looher/portfolio';
@@ -26,9 +29,21 @@ async function storage(storeName, key, mode, value) {
   });
 }
 
-export function draftStorage(mode,value) {
-  return storage('drafts',location.pathname,mode,value);
+const draftKey = location.pathname.replace(/index\.html$/,'');
+export async function draftStorage(mode,value) {
+  const result = await storage('drafts',draftKey,mode,value);
+  if (mode === 'read' && !result) return storage('drafts',draftKey+'index.html','read');
+  return result;
 }
+export function backupStorage(mode,value) {
+  return storage('drafts',draftKey+'#before-change',mode,value);
+}
+export async function previousSiteDraft() {
+  if (draftKey !== '/portfolio/admin/') return null;
+  return await storage('drafts','/lbw_portfolio/admin/','read') ??
+    await storage('drafts','/lbw_portfolio/admin/index.html','read');
+}
+
 
 export async function hasSavedAuthorization() {
   return Boolean(await storage('credentials',repo,'read'));
@@ -59,10 +74,21 @@ const paths = ['public', 'docs'];
 const mediaPattern = /^data:(image\/(?:jpeg|png|webp|avif|gif)|application\/pdf);base64,([a-z0-9+/=]+)$/i;
 const extensions = { 'image/jpeg':'jpg', 'image/png':'png', 'image/webp':'webp', 'image/avif':'avif', 'image/gif':'gif', 'application/pdf':'pdf' };
 
+async function assetPath(match) {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(match[2]));
+  const hash = [...new Uint8Array(digest)].slice(0,16).map(byte=>byte.toString(16).padStart(2,'0')).join('');
+  return 'media/uploads/'+hash+'.'+extensions[match[1].toLowerCase()];
+}
+
 export async function uploadToDraft(file, document = false) {
   if (!file || !(file.type in extensions) || document !== (file.type === 'application/pdf')) throw new Error('請選擇支援的圖片或 PDF 檔案。');
-  const limit = document ? 25 : 12;
-  if (file.size > limit * 1024 * 1024) throw new Error(`每個檔案最多 ${limit} MB。`);
+  if (!document) {
+    const {original,bytes,...set}=await encodeArtwork(file);
+    if (original) return {path:original,bytes};
+    const path=await assetPath(set.sources.at(-1).src.match(mediaPattern));
+    return {path,set,bytes};
+  }
+  if (file.size > 25*1024*1024) throw new Error('每份 PDF 最多 25 MB。');
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(reader.result);
@@ -159,13 +185,24 @@ export async function preparePublishing(draft) {
   const convert = async (value) => {
     const matched = typeof value === 'string' && value.match(mediaPattern);
     if (!matched) return value;
-    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(matched[2]));
-    const hash = [...new Uint8Array(digest)].slice(0,16).map((byte) => byte.toString(16).padStart(2,'0')).join('');
-    const name = `media/uploads/${hash}.${extensions[matched[1].toLowerCase()]}`;
+    const name = await assetPath(matched);
     files.set(name, matched[2]);
     return name;
   };
   for (const project of content.projects) {
+    if (project.imageSets) {
+      const sets = {};
+      for (const path of projectImages(project)) {
+        const set=project.imageSets[path];
+        if (!set) continue;
+        set.thumbnail=await convert(set.thumbnail);
+        for (const file of set.sources) file.src=await convert(file.src);
+        if (set.sources.at(-1)?.src!==path) throw new Error('圖片版本與封面不一致，請重新上傳該圖');
+        sets[path]=set;
+      }
+      if (Object.keys(sets).length) project.imageSets=sets;
+      else delete project.imageSets;
+    }
     project.image = await convert(project.image);
     project.gallery = await Promise.all((project.gallery ?? []).map(convert));
   }
@@ -196,6 +233,7 @@ export async function publish(token, draft, baseline, resolveHead) {
     if (combined.conflicts.length && resolveHead !== head) throw new ReleaseConflict(head,combined.conflicts);
 
     const { content,files } = await preparePublishing(combined.content);
+    assertGlyphs(content,coverage);
     if (!files.size && Array.isArray(latest.archive) && !latest.archive.length && sameReleaseData(content,latest)) {
       return { content, unchanged:true, merged };
     }

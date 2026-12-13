@@ -37,3 +37,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Self-hosted variable fonts and scrolling
+
+The build includes locally hosted WOFF2 files from the pinned Fontsource packages. The browser selects ranges from the full distributions. The original SIL Open Font License notices are copied into both public/licenses and docs/licenses.
+
+- [Noto Serif](public/licenses/noto-serif.txt), [Noto Serif SC](public/licenses/noto-serif-sc.txt), [Noto Serif TC](public/licenses/noto-serif-tc.txt)
+- [Noto Sans SC](public/licenses/noto-sans-sc.txt), [Noto Sans TC](public/licenses/noto-sans-tc.txt)
+- [Lenis](public/licenses/lenis.txt) for smooth scrolling, MIT

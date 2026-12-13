@@ -6,9 +6,19 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
-    "preview": "vite preview --host 127.0.0.1"
+    "preview": "vite preview --host 127.0.0.1",
+    "check:fonts": "node scripts/fonts.mjs",
+    "prebuild": "npm run check:fonts",
+    "predev": "npm run check:fonts",
+    "test": "node --test tests/*.test.mjs",
+    "images": "node scripts/optimize-works.mjs && node scripts/legacy-webp.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/noto-sans-sc": "5.3.2",
+    "@fontsource-variable/noto-sans-tc": "5.3.2",
+    "@fontsource-variable/noto-serif": "5.3.1",
+    "@fontsource-variable/noto-serif-sc": "5.3.2",
+    "@fontsource-variable/noto-serif-tc": "5.3.2",
     "@fontsource/dm-sans": "^5.2.0",
     "@fontsource/ibm-plex-mono": "^5.2.0",
     "@fontsource/instrument-serif": "^5.2.0",
@@ -22,6 +32,8 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.7.0",
+    "fontkit": "3.0.0",
+    "sharp": "0.35.6",
     "vite": "^6.4.0"
   }
 }

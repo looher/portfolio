@@ -1,4 +1,4 @@
-:root{--sans:"DM Sans","PingFang TC","Microsoft JhengHei",sans-serif;--paper:#f6f4ee;--white:#fcfbf8;--panel:#ede8df;--line:#d5cfc5;--ink:#221e1e;--muted:#625a55;--accent:#a51e38}
+:root{--sans:"DM Sans","Noto Sans TC Variable","Noto Sans SC Variable",sans-serif;--paper:#f6f4ee;--white:#fcfbf8;--panel:#ede8df;--line:#d5cfc5;--ink:#221e1e;--muted:#625a55;--accent:#a51e38}
 *,:before,:after{box-sizing:border-box}
 body{margin:0;font:14px/1.5 var(--sans);color:var(--ink);background:var(--paper)}
 button,input,select,textarea{font:inherit}
@@ -93,3 +93,16 @@ h4{font-size:14px;margin:14px 0 6px}
 .gallery-cover{color:var(--accent);font-weight:600}
 .publish-conflict{border:1px solid var(--accent);padding:10px;margin:8px 0;font-size:13px}
 .publish-conflict ul{margin:6px 0 8px;padding-inline-start:18px}
+.device-fields{margin:4px 0 12px;border:1px solid var(--line);border-radius:6px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 10px 0;min-width:0}
+.device-fields legend{font-weight:600;padding:0 5px}
+.device-fields input{min-width:0;width:100%}
+.device-fields .field{min-width:0}
+.preview-bar{flex-wrap:wrap;gap:6px}
+@media(max-width:650px){.editor-actions{flex-wrap:wrap}.preview-viewport{min-height:260px}}
+.import-review{max-width:min(580px,92vw);padding:22px;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:10px}
+.import-review::backdrop{background:#211f1e66}
+.import-review ul{overflow:auto;max-height:46dvh;margin-block:12px;padding:0;list-style:none}
+.import-review li{padding:10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.import-review li div{color:var(--muted);font-size:13px}
+.import-review h2{font-size:18px}
+.upload-sizes{display:block;font-size:11px;font-weight:400;color:var(--muted);white-space:normal}

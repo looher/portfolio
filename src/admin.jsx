@@ -3,8 +3,12 @@ import { createRoot } from 'react-dom/client';
 import { ArrowDown, ArrowLeft, ArrowUp, ArrowUpRight, ChevronDown, ChevronUp, Download, Monitor, Plus, RotateCw, Save, Smartphone, Tablet, Upload } from 'lucide-react';
 import { Button, Input, Switch, Tabs, TabsContent, TabsList, TabsTrigger } from './components/ui.jsx';
 import { baseURL, bilingual, checkContent, contentURL, elementNames, localized, nameForElement, newProjectLayout, projectImages, safeURL } from './shared.js';
-import { clearAuthorization, draftStorage, hasSavedAuthorization, preparePublishing, publish, readAuthorization, ReleaseConflict, remoteContent, saveAuthorization, uploadToDraft, verifyAuthorization } from './publish.js';
+import coverage from './font-coverage.json' with { type:'json' };
+import { missingGlyphs, assertGlyphs } from './font-check.js';
+import { exportBackup, planImport } from './backup.js';
+import { backupStorage, previousSiteDraft, clearAuthorization, draftStorage, hasSavedAuthorization, preparePublishing, publish, readAuthorization, ReleaseConflict, remoteContent, saveAuthorization, uploadToDraft, verifyAuthorization } from './publish.js';
 import { loadContent } from './shared.js';
+import { projectFrame } from './work-images.js';
 import './fonts.js';
 import './admin.css';
 
@@ -23,6 +27,7 @@ const previewText = {
 const colors = { paper:'頁面底色', ink:'主要文字', muted:'次要文字', line:'分隔線', accent:'主題紅', panel:'區塊底色' };
 const fonts = { serif:'襯線', sans:'無襯線', mono:'等寬' };
 const publicHome = baseURL.href;
+const UploadLock = React.createContext(null);
 const eligibleImages = 'image/jpeg,image/png,image/webp,image/avif,image/gif';
 
 function Field({ label, value, change, type = 'text', options, multiline = false, placeholder, min, max }) {
@@ -48,17 +53,30 @@ function Check({ label, checked, change }) {
 
 function FileField({ value, change, append, label, document = false, status }) {
   const [busy, setBusy] = useState(false);
+  const lock = React.useContext(UploadLock);
   const upload = async (event) => {
     const input = event.currentTarget;
     const files = [...input.files];
     if (!files.length) return;
     setBusy(true);
+    lock(true);
     try {
-      const data = await Promise.all(files.map((file) => uploadToDraft(file,document)));
+      const data = [];
+      for(const file of files) {
+        status(document ? '正在讀取 PDF' : '正在處理圖片 '+(data.length+1)+' / '+files.length+' · '+file.name);
+        data.push(await uploadToDraft(file,document));
+      }
       if (append) append(data);
       else change(data[0]);
-    } catch (error) { status(error.message); }
-    finally { setBusy(false); input.value = ''; }
+      if (document) status('PDF 已加入草稿，請儲存');
+      else {
+        const count=data.reduce((n,d)=>n+(d.set?.sources.length||0),0);
+        const animated=data.filter(d=>!d.set).length;
+        const kb=Math.ceil(Math.max(...data.map(d=>d.bytes))/1000);
+        status('已加入 '+files.length+' 張 · '+count+' 個網頁版本'+(animated?' · '+animated+' 張動圖保留原檔':'')+' · 最大單張 '+kb+' KB · 請儲存草稿');
+      }
+    } catch (error) { status('未加入檔案 · '+error.message); }
+    finally { setBusy(false);lock(false);input.value = ''; }
   };
   const inline = value?.startsWith('data:');
   return <div className="file-field">
@@ -133,12 +151,20 @@ function Appearance({ data, set, selection, choose, move, status }) {
       <Colors label="文字色" value={element.color} change={(value) => e('color',value)} />
       <Colors label="底色" value={element.background} change={(value) => e('background',value)} />
       {[
-        ['size','桌面字級（px）',8,170],['mobileSize','手機字級（px）',8,110],
-        ['x','桌面水平位移（px）',-220,220],['y','桌面垂直位移（px）',-140,140],
-        ['mobileX','手機水平位移（px）',-80,80],['mobileY','手機垂直位移（px）',-80,80],
         ['width','最大寬度（%）',15,100],['gap','內部間距（px）',0,140],
       ].map(([name,label,min,max]) => <Field key={name} label={label} value={element[name]} change={(value) => e(name,value)} type="number" min={min} max={max} />)}
     </div>
+    <h4>依畫面寬度調整</h4>
+    <p className="help">留空沿用該尺寸的預設排版。三組數值各自生效，單位為 px。</p>
+    {[
+      ['桌面','1024 以上','size','x','y',170,220,140],
+      ['平板','611–1023','tabletSize','tabletX','tabletY',130,120,120],
+      ['手機','610 以下','mobileSize','mobileX','mobileY',110,80,80],
+    ].map(([device,range,size,x,y,max,dx,dy]) => <fieldset className="device-fields" key={device}>
+      <legend>{device} · {range}</legend>
+      {[[size,'字級',8,max],[x,'水平位移',-dx,dx],[y,'垂直位移',-dy,dy]].map(([name,label,min,limit]) =>
+        <Field key={name} label={label} value={element[name]} change={v=>e(name,v)} type="number" min={min} max={limit} placeholder="預設" />)}
+    </fieldset>)}
     <Check label="隱藏此元素" checked={element.hidden} change={(value) => e('hidden',value)} />
     <button type="button" className="text-button" onClick={() => { set(['elements',key],{});status('已還原此元素'); }}>還原元素樣式</button>
   </>;
@@ -156,19 +182,30 @@ function ProjectFields({ item, change, changeFields, status }) {
   const setLayout = (field,value) => change('layout',{ ...layout,[field]:value });
   const text = (key,label,multiline) => <LocalizedField label={label} value={item[key]} change={(value) => change(key,value)} multiline={multiline} />;
   const gallery = projectImages(item);
-  const updateGallery = (update) => changeFields((current) => {
+  const updateGallery = (update, uploads=[]) => changeFields((current) => {
     const [gallery,image] = update(projectImages(current),current.image);
-    return { gallery,image,...(image !== current.image ? { alt:bilingual() } : {}) };
+    const imageSets = {...current.imageSets};
+    for (const upload of uploads) if (upload.set) imageSets[upload.path]=upload.set;
+    for (const path of Object.keys(imageSets)) if (!gallery.includes(path)) delete imageSets[path];
+    return { gallery,image,...(uploads.some(f=>f.set) || current.imageSets ? {imageSets} : {}),
+      ...(image !== current.image ? { alt:bilingual() } : {}) };
   });
   const moveImage = (index,offset) => {
     const next = [...gallery];
     [next[index],next[index+offset]] = [next[index+offset],next[index]];
     updateGallery((_,cover) => [next,cover]);
   };
-  const replaceCover = (value) => updateGallery((images,cover) => {
-    const next = cover ? images.map((image) => image === cover ? value : image) : [value,...images];
-    return [[...new Set(next.filter(Boolean))],value];
-  });
+  const replaceCover = upload => {
+    const value=typeof upload==='string' ? upload : upload.path;
+    updateGallery((images,cover)=>{
+      const next = cover ? images.map(image => image === cover ? value : image) : [value,...images];
+      return [[...new Set(next.filter(Boolean))],value];
+    },typeof upload==='string' ? [] : [upload]);
+  };
+  const appendImages = uploads => updateGallery((images,cover)=>{
+    const paths = uploads.map(file=>file.path);
+    return [[...new Set([...images,...paths])],cover || images[0] || paths[0]];
+  },uploads);
   const removeImage = (value) => updateGallery((images,cover) => {
     const next = images.filter((image) => image !== value);
     return [next,value === cover ? next[0] ?? '' : cover];
@@ -177,13 +214,14 @@ function ProjectFields({ item, change, changeFields, status }) {
     {text('category','類別')}{text('summary','作品介紹',true)}{text('role','參與角色')}
     <Field label="年份" value={item.year} change={(value) => change('year',value)} />
     <Field label="作品或影片網址" value={item.url} change={(value) => change('url',value)} />
-    <FileField value={item.image} label="上傳或替換封面" change={replaceCover} status={status} />
+    <p className="help">上傳原圖即可。靜態圖自動產生縮圖及最多三個尺寸，寬度上限 768、1152、1600 px。原檔請另行保存。靜態圖限 50 MB，動圖限 12 MB。</p>
+    <FileField value={item.imageSets?.[item.image]?.sources?.at(-1)?.src || item.image} label="上傳或替換封面" change={replaceCover} status={status} />
     {text('alt','封面替代文字')}
     {gallery.length > 0 && <h4>作品圖片順序（{gallery.length} 張）</h4>}
     <div className="gallery-list">{gallery.map((value,index) => <div className="gallery-entry" key={value}>
-      {safeURL(value,'image') && <img src={safeURL(value,'image')} alt={`圖集圖片 ${index+1}`} />}
+      {safeURL(value,'image') && <img src={projectFrame(item,value).thumbnail || safeURL(value,'image')} alt={`圖集圖片 ${index+1}`} />}
       <div className="gallery-entry-order">
-        <span>圖 {index+1}</span>
+        <span>圖 {index+1}{item.imageSets?.[value] && <small className="upload-sizes">{item.imageSets[value].sources.map(f=>f.width).join(' / ')} px</small>}</span>
         <OrderButtons index={index} length={gallery.length} move={(offset) => moveImage(index,offset)} label={`圖 ${index+1}`} />
       </div>
       <div className="gallery-entry-actions">
@@ -192,13 +230,13 @@ function ProjectFields({ item, change, changeFields, status }) {
         <button type="button" className="text-button" aria-label={`移除圖 ${index+1}`} onClick={() => removeImage(value)}>移除</button>
       </div>
     </div>)}</div>
-    <FileField label="上傳作品圖片" append={(uploads) => updateGallery((images,cover) => [[...new Set([...images,...uploads])],cover || images[0] || uploads[0]])} status={status} />
+    <FileField label="上傳作品圖片" append={appendImages} status={status} />
     <Check label="標示為示例作品" checked={item.placeholder} change={(value) => change('placeholder',value)} />
     <h4>作品排版</h4>
     <div className="field-grid">
       {[
         ['width','圖片寬度（%）',30,100],['x','圖片焦點 X（%）',0,100],['y','圖片焦點 Y（%）',0,100],
-        ['zoom','圖片倍率（%）',100,180],['radius','圖片圓角（px）',0,40],['titleSize','標題字級（px）',14,90],
+        ['zoom','圖片倍率（%）',100,180],['radius','圖片圓角（px）',0,40],['titleSize','各端共用標題字級（px）',14,90],
       ].map(([key,label,min,max]) => <Field key={key} label={label} value={layout[key]} change={(value) => setLayout(key,value)} type="number" min={min} max={max} />)}
       <Colors label="標題顏色" value={layout.titleColor} change={(value) => setLayout('titleColor',value)} />
       {[
@@ -304,12 +342,18 @@ function Records({ kind, items, tags = [], set, move, status }) {
 function Preview({ frame, send, device, setDevice, interactive, setInteractive, session, previewStatus, reload }) {
   const host = useRef(null);
   const [space,setSpace] = useState(850);
+  const [height,setHeight] = useState(600);
+  const viewport = useRef(null);
   useEffect(() => {
     const observer = new ResizeObserver(([rect]) => {
       if (rect.contentRect.width > 0) setSpace(rect.contentRect.width);
     });
     observer.observe(host.current);
-    return () => observer.disconnect();
+    const resize = new ResizeObserver(([rect]) => {
+      if (rect.contentRect.height > 0) setHeight(rect.contentRect.height);
+    });
+    resize.observe(viewport.current);
+    return () => { observer.disconnect();resize.disconnect(); };
   }, []);
   const sizes = { desktop:1440, tablet:768, mobile:390 };
   const width = sizes[device];
@@ -320,7 +364,7 @@ function Preview({ frame, send, device, setDevice, interactive, setInteractive, 
     <div className="preview-bar">
       <div className="device-set">
         {[[ 'desktop','電腦',Monitor ],['tablet','平板',Tablet],['mobile','手機',Smartphone]].map(([key,label,Icon]) => <button type="button" key={key} aria-label={label} aria-pressed={device === key} onClick={() => setDevice(key)}><Icon size={18} /></button>)}
-        <span>{width} px</span>
+        <span>{width} px{device !== 'desktop' ? ' · 觸控' : ''}</span>
       </div>
       <div className="preview-tools">
         <Check label="測試操作" checked={interactive} change={setInteractive} />
@@ -328,8 +372,8 @@ function Preview({ frame, send, device, setDevice, interactive, setInteractive, 
       </div>
     </div>
     <div className="preview-host" ref={host}>
-      <div className="preview-viewport" style={{ width:width*scale,height:Math.max(420, 980*scale) }}>
-        <iframe ref={frame} title="作品集即時預覽" src={address.href} style={{ width,height:Math.max(980,420/scale),transform:`scale(${scale})` }} onLoad={send} />
+      <div className="preview-viewport" ref={viewport} style={{ width:width*scale,height:({mobile:844,tablet:1024,desktop:900})[device]*scale }}>
+        <iframe ref={frame} title="作品集即時預覽" src={address.href} style={{ width,height:Math.floor(height/scale),transform:`scale(${scale})` }} onLoad={send} />
         {previewStatus !== 'ready' && <div className="preview-notice" role="status">
           {previewStatus === 'loading' ? '正在載入預覽…' : <><p>預覽未能載入</p><Button className="outline" onClick={reload}>重新載入預覽</Button></>}
         </div>}
@@ -379,6 +423,19 @@ function conflictLabel(path,data) {
   return path.join(' / ');
 }
 
+function glyphLabel(issue,data) {
+  const path = issue.field.split('.');
+  const name = conflictLabel(path,data);
+  return name + ' · ' + ({zh:'繁體',zhHans:'簡體',en:'英文'})[issue.lang] + '「' + issue.missing + '」';
+}
+
+function changeText(value) {
+  if (value === undefined) return '無';
+  if (value?.title) return localized(value.title,'zh') || value.id;
+  if (typeof value === 'string' && value.startsWith('data:')) return '上傳檔案';
+  return String(typeof value === 'object' ? JSON.stringify(value) : value).slice(0,120);
+}
+
 function Editor() {
   const [data,setData] = useState(null);
   const [baseline,setBaseline] = useState(null);
@@ -390,6 +447,15 @@ function Editor() {
   const [busy,setBusy] = useState(false);
   const [commit,setCommit] = useState('');
   const [dirty,setDirty] = useState(false);
+  const [pending,setPending] = useState(null);
+  const [hasBackup,setHasBackup] = useState(false);
+  const [oldSite,setOldSite] = useState(null);
+  const importDialog = useRef(null);
+  useEffect(() => { if (pending) importDialog.current?.showModal(); }, [pending]);
+  useEffect(() => {
+    backupStorage('read').then(v=>setHasBackup(Boolean(v?.data))).catch(()=>{});
+    previousSiteDraft().then(setOldSite).catch(()=>{});
+  },[]);
   const [token,setToken] = useState('');
   const [authorized,setAuthorized] = useState(false);
   const [deployment,setDeployment] = useState(null);
@@ -421,9 +487,9 @@ function Editor() {
     return () => clearTimeout(timer);
   }, [dataReady,previewSession,previewStatus]);
   const send = () => {
-    if (data) frame.current?.contentWindow?.postMessage({ type:'lbw-preview',data,interactive,session:previewSession }, location.origin);
+    if (data) frame.current?.contentWindow?.postMessage({ type:'lbw-preview',data,interactive,touchPreview:device !== 'desktop',session:previewSession }, location.origin);
   };
-  useEffect(() => { send(); }, [data,interactive,previewSession]);
+  useEffect(() => { send(); }, [data,interactive,device,previewSession]);
   useEffect(() => {
     const handle = (event) => {
       if (event.origin !== location.origin || event.source !== frame.current?.contentWindow) return;
@@ -437,7 +503,7 @@ function Editor() {
     };
     window.addEventListener('message',handle);
     return () => window.removeEventListener('message',handle);
-  }, [data,interactive,previewSession]);
+  }, [data,interactive,device,previewSession]);
   useEffect(() => {
     if (!dirty) return;
     const warn = (event) => event.preventDefault();
@@ -498,7 +564,7 @@ function Editor() {
     catch (error) { status(`無法儲存草稿 · ${error?.message ?? '儲存空間不足'}`); }
   };
   const exportDraft = () => {
-    const url = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{ type:'application/json' }));
+    const url = URL.createObjectURL(new Blob([JSON.stringify(exportBackup(data,baseline),null,2)+'\n'],{ type:'application/json' }));
     const link = document.createElement('a');
     link.href = url;
     link.download = 'bowen-liu-portfolio-draft.json';
@@ -506,11 +572,38 @@ function Editor() {
     setTimeout(() => URL.revokeObjectURL(url),1000);
     status('已匯出草稿');
   };
+  const snapshot = async () => {
+    await backupStorage('write',exportBackup(data,baseline));
+    setHasBackup(true);
+  };
+  const reviewImport = (file,restore=false) => {
+    const plan = planImport(file,data);
+    if (restore) {
+      plan.content = checkContent(file.data);
+      plan.changes = planImport(plan.content,data).changes;
+      plan.baseline = checkContent(file.baseline);
+      plan.conflicts = [];
+    }
+    if (!plan.changes.length) { status('內容與目前草稿相同');return; }
+    setPending(plan);
+  };
+  const applyImport = async () => {
+    if (!pending || busy) return;
+    setBusy(true);
+    try {
+      await snapshot();
+      setData(pending.content);
+      if (pending.baseline) setBaseline(pending.baseline);
+      setConflict(null);setDirty(true);setPending(null);
+      status('已套用至預覽，尚未發佈。可在「發佈」還原上一步。');
+    } catch (error) { setPending(null);status('無法備份，已取消套用 · '+error.message); }
+    finally { setBusy(false); }
+  };
   const loadDraft = async (event) => {
     const file = event.target.files[0];
     event.target.value = '';
     if (!file) return;
-    try { setData(checkContent(JSON.parse(await file.text())));setConflict(null);setDirty(true);status('已匯入草稿，請儲存'); }
+    try { reviewImport(JSON.parse(await file.text())); }
     catch (error) { status(`無法匯入 · ${error.message}`); }
   };
   const removeAuthorization = async () => {
@@ -522,14 +615,18 @@ function Editor() {
     } catch { status('無法清除此瀏覽器的權杖'); }
   };
   const perform = async (action, resolveHead) => {
-    if (releasing.current) return;
+    if (releasing.current || pending) return;
+    if (action === 'publish') {
+      try { assertGlyphs(data,coverage); }
+      catch (error) { setTab('publish');status(error.message);return; }
+    }
     const manual = token.trim();
     if (!manual && (action === 'remember' || !authorized)) {
       setTab('publish');
       status('請輸入 GitHub 權杖，再按「驗證並記住權杖」。');
       return;
     }
-    if (action === 'sync' && !window.confirm('從 GitHub 讀取公開版本？已儲存的私人草稿會保留，公開欄位將使用 GitHub 最新內容。')) return;
+    if (action === 'sync' && !window.confirm('從 GitHub 讀取公開版本？將先自動備份目前草稿，公開欄位會改用線上內容。')) return;
     releasing.current = true;
     setBusy(true);
     status({ sync:'正在讀取 GitHub…', remember:'正在驗證 GitHub 權杖…', publish:'正在發佈網站…' }[action]);
@@ -545,12 +642,13 @@ function Editor() {
       const credential = manual || await readAuthorization();
       if (!credential) throw new Error('此瀏覽器找不到已儲存的權杖，請重新輸入。');
       if (action === 'sync') {
+        await snapshot();
         const next = await remoteContent(credential);
         setConflict(null);
         setData(mergePrivateDrafts(next,data));
         setBaseline(next);
         setDirty(true);
-        status('已同步 GitHub，請儲存草稿');
+        status('已同步 GitHub。請儲存草稿，或在「發佈」還原上一步。');
       } else {
         const result = await publish(credential,data,baseline,resolveHead);
         const next = mergePrivateDrafts(result.content,data);
@@ -585,7 +683,21 @@ function Editor() {
     }
   };
   if (!data) return <p className="initial-status" role="status">{message || '正在讀取網站內容…'}</p>;
+  const issues = tab === 'publish' ? missingGlyphs(data,coverage) : [];
   return <div className="editor">
+    {pending && <dialog ref={importDialog} className="import-review" aria-labelledby="backup-heading" onCancel={()=>setPending(null)}>
+      <h2 id="backup-heading">確認草稿變更 · {pending.changes.length} 項</h2>
+      {pending.legacy && <p>舊檔沒有版本基準，可能覆蓋較新的內容。請先核對刪除與修改項目。</p>}
+      {pending.conflicts.length > 0 && <p>下列衝突將採用匯入檔案：{pending.conflicts.map(path=>conflictLabel(path,data)).join('、')}</p>}
+      <ul>{pending.changes.map(({path,before,after},i)=><li key={i}>
+        <strong>{after === undefined ? '刪除' : before === undefined ? '新增' : '修改'} · {conflictLabel(path,data)} · {path.at(-1)}</strong>
+        <div>{changeText(before)} → {changeText(after)}</div>
+      </li>)}</ul>
+      <div className="publish-buttons">
+        <Button className="outline" disabled={busy} onClick={()=>setPending(null)}>取消</Button>
+        <Button className="primary" disabled={busy} onClick={applyImport}>備份並套用至預覽</Button>
+      </div>
+    </dialog>}
     <header className="editor-top">
       <div className="editor-brand"><a href={publicHome} aria-label="返回網站"><ArrowLeft size={18} /></a><div><h1>作品集編輯器</h1><small>劉博文</small></div></div>
       <div className="editor-actions">
@@ -597,6 +709,7 @@ function Editor() {
       </div>
     </header>
     <div className="editor-status" role="status">{message}{deploymentStatus && <span className="deployment-state">{deploymentStatus}</span>}{commit && <a href={commit} target="_blank" rel="noreferrer">查看提交 <ArrowUpRight size={14} /></a>}</div>
+    <UploadLock.Provider value={setBusy}>
     <main className="workspace">
       <aside className="workspace-side" inert={busy || undefined}>
         <Tabs value={tab} onValueChange={setTab} className="editor-tabs">
@@ -608,6 +721,19 @@ function Editor() {
           {Object.entries(groups).map(([id]) => <TabsContent value={id} key={id}><Records kind={id} items={data[id]} tags={data.tags} set={set} move={move} status={status} /></TabsContent>)}
           <TabsContent value="tags"><TagsPanel data={data} set={set} /></TabsContent>
           <TabsContent value="publish">
+            <h3>三語字庫檢查</h3>
+            {issues.length ? <div className="publish-conflict">
+              <p>以下字元缺少站內字形，請修正後發佈。草稿仍可儲存。</p>
+              <ul>{issues.map((issue,i)=><li key={i}>{glyphLabel(issue,data)}</li>)}</ul>
+            </div> : <p className="help">目前公開文案的簡體、繁體與英文字元均有對應字形。</p>}
+            <h3>草稿備份</h3>
+            <p className="help">匯入或同步前會在本機保留上一步。匯出檔包含版本基準，可跨裝置合併。</p>
+            {hasBackup && <Button className="outline" disabled={busy} onClick={async()=>{
+              try { reviewImport(await backupStorage('read'),true); } catch (error) { status(error.message); }
+            }}>還原上一步</Button>}
+            {oldSite?.data && <Button className="outline" disabled={busy} onClick={()=>{
+              try { reviewImport(oldSite.baseline ? exportBackup(oldSite.data,oldSite.baseline) : oldSite.data); } catch (error) { status(error.message); }
+            }}>檢視舊網址草稿</Button>}
             <h3>發佈到 GitHub Pages</h3>
             {conflict && <div className="publish-conflict">
               <p>以下欄位需要選擇要保留的版本。</p>
@@ -632,6 +758,7 @@ function Editor() {
       </aside>
       <Preview frame={frame} send={send} device={device} setDevice={setDevice} interactive={interactive} setInteractive={setInteractive} session={previewSession} previewStatus={previewStatus} reload={reloadPreview} />
     </main>
+    </UploadLock.Provider>
   </div>;
 }
 

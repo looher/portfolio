@@ -37,7 +37,18 @@ export function mergeContent(original,draft,online) {
     }
     const [primary,secondary] = movedLocal ? [local,remote] : [remote,local];
     const merged = [];
-    const ids = new Set([...primary,...secondary].map(({ id }) => id));
+    // Insert new rows next to their original neighbours, even when the
+    // other side edited an unrelated field of an existing row.
+    const ids = primary.map(item => item.id);
+    let previous;
+    for (const [index,{id}] of secondary.entries()) {
+      if (!ids.includes(id)) {
+        const next = secondary.slice(index+1).find(row => ids.includes(row.id));
+        const pos = previous !== undefined ? ids.indexOf(previous)+1 : next ? ids.indexOf(next.id) : 0;
+        ids.splice(pos,0,id);
+      }
+      previous = id;
+    }
     for (const id of ids) {
       const item = merge(before.get(id),mine.get(id),theirs.get(id),[...path,id]);
       if (item !== undefined) merged.push(item);

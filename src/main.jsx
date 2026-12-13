@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Copy } from 'lucide-react';
@@ -7,6 +7,9 @@ import { baseURL, cssNumber, elementProps, kinds, loadContent, localized, newPro
 import { useWorkGrid, useWorkLight } from './work-grid.js';
 import { useSectionMotion } from './section-motion.js';
 import { useSectionFold } from './section-fold.js';
+import { useReadingPosition } from './reading-position.js';
+import { WorkImage, DetailGallery } from './artwork-viewer.jsx';
+import { imageSizes, workImage, preloadWork, projectFrame } from './work-images.js';
 import './fonts.js';
 import './site.css';
 
@@ -107,7 +110,14 @@ function Mark({ art = false }) {
 }
 
 function HeroArt({ edit, item, data, t, lang }) {
-  const image = safeURL(item?.image, 'image');
+  // A homepage-specific photograph can replace the hero without reordering
+  // or modifying the work's own cover and gallery.
+  const hero = item?.heroArt;
+  const path = hero?.sources?.at(-1)?.src;
+  const detail = path ? { ...item, image:path, alt:hero.alt ?? item.alt,
+    imageSets:{...item.imageSets,[path]:hero},
+    gallery:projectImages(item).map(src=>src===item.image ? path : src) } : item;
+  const {src:image, variants} = projectFrame(detail,detail?.image);
   const title = item ? localized(item.title,lang) : '';
   return <figure className="hero-art" {...edit('heroMark')}>
     {image ? <>
@@ -115,9 +125,9 @@ function HeroArt({ edit, item, data, t, lang }) {
         <DialogTrigger asChild>
           <button type="button" className="hero-trigger" aria-label={`${t.view} · ${title}`} />
         </DialogTrigger>
-        <div className="hero-image"><img src={image} alt={localized(item.alt,lang)} fetchPriority="high" decoding="async" /></div>
+        <div className="hero-image"><WorkImage variants={variants} sizes={imageSizes.hero} src={image} alt={localized(detail.alt,lang)} fetchPriority="high" decoding="async" /></div>
         <figcaption className="mono"><span>{title}</span><span>{item.year}</span></figcaption>
-        <ProjectDetail item={item} data={data} lang={lang} t={t} />
+        <ProjectDetail item={detail} data={data} lang={lang} t={t} />
       </Dialog>
     </> : <div className="hero-image hero-image-empty"><Mark art /></div>}
   </figure>;
@@ -128,25 +138,25 @@ function Tags({ ids, data, lang, excludeLabel }) {
   return tags.length ? <ul className="record-tags">{tags.map((tag) => <li key={tag.id}>{localized(tag.title,lang)}</li>)}</ul> : null;
 }
 
-function PreviewThumbnail({ frame, atlas, onLoad }) {
+function PreviewThumbnail({ frame, atlas, onLoad, near }) {
   const index = atlas?.tiles?.[frame.path];
   const url = safeURL(atlas?.url,'image');
   if (url && Number.isInteger(index) && atlas.columns > 1 && atlas.rows > 1) {
     const x = index % atlas.columns / (atlas.columns - 1) * 100;
     const y = Math.floor(index / atlas.columns) / (atlas.rows - 1) * 100;
     return <span className="thumbnail-tile" aria-hidden="true" style={{
-      backgroundImage:`url("${url}")`,
+      backgroundImage:near ? `url("${url}")` : undefined,
       backgroundSize:`${atlas.columns * 100}% ${atlas.rows * 100}%`,
       backgroundPosition:`${x}% ${y}%`,
     }} />;
   }
-  return <img src={frame.src} alt="" loading="lazy" decoding="async" fetchPriority="low" onLoad={onLoad} />;
+  return <img src={frame.thumbnail || frame.src} alt="" loading="lazy" decoding="async" fetchPriority="low" onLoad={onLoad} />;
 }
 
 function ProjectDetail({ item, data, lang, t }) {
   const l = (field) => localized(item[field], lang);
   const frames = projectImages(item)
-    .map((path) => ({ path, src:safeURL(path,'image') }))
+    .map(path => projectFrame(item,path))
     .filter(({ src }) => src);
   const cover = Math.max(0, frames.findIndex(({ path }) => path === item.image));
   const title = l('title') || t.empty;
@@ -155,12 +165,12 @@ function ProjectDetail({ item, data, lang, t }) {
   const alt = (index) => index === cover && l('alt') ? l('alt') : `${title} · ${t.image} ${index + 1}`;
   return <DetailDialog title={title} description={l('summary')} closeText={t.close} imageRadius={radius} motion={data.theme.motion !== false}>
     {(details || l('role')) && <p className="mono detail-meta">{[details, l('role') && `${t.role} · ${l('role')}`].filter(Boolean).join('   /   ')}</p>}
-    {frames.map(({ src },index) => <figure key={src}><img loading={index === 0 ? 'eager' : 'lazy'} src={src} alt={alt(index)} />{index === 0 && item.placeholder && <figcaption>{t.artNote}</figcaption>}</figure>)}
+    <DetailGallery frames={frames} title={title} alt={alt} t={t} lang={lang} placeholder={item.placeholder} motion={data.theme.motion!==false} />
     <External href={item.url} className="inline-link">{t.links} <ArrowUpRight size={15} /></External>
   </DetailDialog>;
 }
 
-function Project({ item, data, lang, t }) {
+function Project({ item, data, lang, t, near }) {
   const l = (field) => localized(item[field], lang);
   const [open, setOpen] = useState(false);
   const [activeImage, setActiveImage] = useState(null);
@@ -171,11 +181,12 @@ function Project({ item, data, lang, t }) {
   const [reveal, setReveal] = useState(false);
   const frameRef = useRef(null);
   const layout = { ...newProjectLayout(), ...item.layout };
+  const sizes = layout.span === 'full' ? imageSizes.wide : imageSizes.card;
   const edit = (part) => elementProps(`projects.${item.id}.${part}`, data);
   const imageProps = edit('image');
   const titleProps = edit('title');
   const frames = projectImages(item)
-    .map((path) => ({ path, src:safeURL(path,'image') }))
+    .map(path => projectFrame(item,path))
     .filter(({ src }) => src);
   const cover = Math.max(0, frames.findIndex(({ path }) => path === item.image));
   const selectedImage = frames.findIndex(({ path }) => path === activeImage);
@@ -186,7 +197,7 @@ function Project({ item, data, lang, t }) {
   const titleFirst = autoRatio || layout.order === 'title-first';
   const frame = frames[current];
   const manualRatio = ['3:2','4:3','1:1','16:9','3:4'].includes(layout.ratio) ? layout.ratio.replace(':',' / ') : '3 / 2';
-  const storedRatio = data.mediaRatios?.[frame?.path];
+  const storedRatio = frame?.variants ? frame.variants.width/frame.variants.height : data.mediaRatios?.[frame?.path];
   const defaultRatio = Number.isFinite(storedRatio) && storedRatio > 0 ? storedRatio : 1.5;
   const ratio = autoRatio ? naturalSizes[frame?.src] ?? defaultRatio : manualRatio;
   const imageWidth = Math.min(cssNumber(layout.width,30,100) ?? 100,
@@ -194,6 +205,7 @@ function Project({ item, data, lang, t }) {
   const radius = cssNumber(layout.radius,0,40) ?? cssNumber(data.theme.imageRadius,0,40) ?? 8;
   const alt = (index) => index === cover && l('alt') ? l('alt') : `${title} · ${t.image} ${index + 1}`;
   const rememberRatio = ({ naturalWidth, naturalHeight, src }) => {
+    if (frame?.variants || (workImage(src) && Number.isFinite(storedRatio) && storedRatio > 0)) return;
     if (!naturalWidth || !naturalHeight) return;
     const measured = naturalWidth / naturalHeight;
     setNaturalSizes((sizes) => sizes[src] === measured ? sizes : { ...sizes,[src]:measured });
@@ -204,17 +216,9 @@ function Project({ item, data, lang, t }) {
     const request = ++imageRequest.current;
     pendingImage.current = index;
     if (index !== current) {
-      const image = new Image();
-      image.src = next.src;
-      try {
-        await image.decode();
-      } catch {
-        if (!image.complete || !image.naturalWidth) {
-          if (request === imageRequest.current) pendingImage.current = null;
-          return;
-        }
-      }
+      const image = await preloadWork(next.src,sizes,next.variants);
       if (request !== imageRequest.current) return;
+      if (!image) { pendingImage.current = null;return; }
       rememberRatio(image);
       const animate = data.theme.motion !== false && !matchMedia('(prefers-reduced-motion: reduce)').matches;
       setOutgoingImage(animate ? frame?.src : null);
@@ -264,8 +268,8 @@ function Project({ item, data, lang, t }) {
       }}>
         <div className="project-media-clip" data-switching={outgoingImage ? 'true' : undefined}>
           {frame ? [
-            outgoingImage && outgoingImage !== frame.src && <img key={outgoingImage} className="project-image-outgoing" src={outgoingImage} alt="" aria-hidden="true" />,
-            <img key={frame.src} className="project-image-current" src={frame.src} alt={alt(current)} onLoad={measureImage} loading={outgoingImage ? 'eager' : 'lazy'} decoding="async" />,
+            outgoingImage && outgoingImage !== frame.src && <WorkImage sizes={sizes} variants={frames.find(f=>f.src===outgoingImage)?.variants} key={outgoingImage} className="project-image-outgoing" src={outgoingImage} alt="" aria-hidden="true" />,
+            <WorkImage sizes={sizes} variants={frame.variants} key={frame.src} className="project-image-current" src={frame.src} alt={alt(current)} onLoad={measureImage} loading={outgoingImage ? 'eager' : 'lazy'} decoding="async" />,
           ] : <div className="empty-image" aria-hidden="true"><Mark art /></div>}
           {item.placeholder && <span className="sample-label mono">{t.sample}</span>}
         </div>
@@ -277,7 +281,7 @@ function Project({ item, data, lang, t }) {
       </div>
       {frames.length > 1 && <div className="preview-thumbnails" role="group" aria-label={`${title} · ${t.images}`}>
         {frames.map((frame,index) => <button key={frame.src} type="button" aria-pressed={current === index} aria-label={`${t.image} ${index + 1}`} onClick={() => selectImage(index)}>
-          <PreviewThumbnail frame={frame} atlas={data.thumbnailAtlas} onLoad={measureImage} />
+          <PreviewThumbnail near={near} frame={frame} atlas={data.thumbnailAtlas} onLoad={measureImage} />
         </button>)}
       </div>}
       <div className="project-caption" {...edit('meta')} style={{ textAlign:layout.titleAlign, ...edit('meta').style }}>
@@ -297,7 +301,7 @@ function PortfolioSection({ id, children, ...props }) {
   </section>;
 }
 
-function Site({ data, interactive }) {
+function Site({ data, interactive, touchPreview }) {
   const [lang, setLang] = useState(() => {
     try {
       const saved = localStorage.getItem('lbw.lang');
@@ -310,10 +314,24 @@ function Site({ data, interactive }) {
   const [showCredits, setShowCredits] = useState(false);
   const [selected, setSelected] = useState('');
   const gridRef = useRef(null);
+  const [nearWorks,setNearWorks] = useState(previewMode);
+  useEffect(() => {
+    if (nearWorks || !gridRef.current) return;
+    if (!window.IntersectionObserver) { setNearWorks(true);return; }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setNearWorks(true);observer.disconnect(); }
+    },{rootMargin:'900px 0px'});
+    observer.observe(gridRef.current);
+    return () => observer.disconnect();
+  },[nearWorks]);
   const creditListRef = useRef(null);
   const motion = data.theme.motion !== false;
-  useSectionMotion(motion && (!previewMode || interactive));
-  useSectionFold(motion && (!previewMode || interactive));
+  const desktopMotion = motion && (!previewMode || (interactive && !touchPreview));
+  useSectionMotion(desktopMotion);
+  useSectionFold(desktopMotion);
+  useLayoutEffect(() => {
+    document.documentElement.toggleAttribute('data-preview-touch',touchPreview);
+  },[touchPreview]);
   const fadeWorks = useFilterFade(gridRef,motion);
   const fadeCredits = useFilterFade(creditListRef,motion);
   const t = dictionary[lang];
@@ -332,14 +350,14 @@ function Site({ data, interactive }) {
   const visibleWorks = showWork ? matchingProjects : matchingProjects.slice(0,workLimit);
   const columnMode = ['asymmetric','equal'].includes(data.theme.columns) ? data.theme.columns : 'adaptive';
   useWorkGrid(gridRef,columnMode,visibleWorks.map(({ id,layout }) => `${id}:${layout?.span ?? ''}`).join(','),data.elements?.workGrid?.gap);
-  useWorkLight(gridRef,motion && (!previewMode || interactive));
+  useWorkLight(gridRef,desktopMotion);
   const creditLimit = cssNumber(data.theme.creditLimit,0,250) || filtered.length;
   const secondLang = lang === 'en' ? 'zh' : 'en';
   const secondName = localized(data.text.name,secondLang);
 
   const pageTitle = `${copy('name')}${lang === 'en' ? ' | ' : '｜'}${copy('descriptor')}`;
   useEffect(() => { notifyPreview('lbw-rendered'); }, []);
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.lang = languages[lang].tag;
     document.documentElement.dataset.locale = lang;
     document.title = pageTitle;
@@ -391,10 +409,25 @@ function Site({ data, interactive }) {
     setSelected(key);
     parent.postMessage({ type:'lbw-select', key }, location.origin);
   };
+  const rememberPosition = useReadingPosition(lang,previewMode);
   const changeLang = (value) => {
+    if (value === lang) return;
+    rememberPosition();
     setLang(value);
     if (!previewMode) {
       try { localStorage.setItem('lbw.lang', value); } catch { /* storage disabled */ }
+    }
+  };
+
+  const toggleWorks = event => {
+    const control = event.currentTarget;
+    const keyboard = event.detail === 0;
+    const expanding = !showWork;
+    flushSync(() => setShowWork(expanding));
+    if (keyboard || !expanding) {
+      const next = expanding ? gridRef.current?.children[workLimit]?.querySelector('.project-trigger') : control;
+      next?.focus({preventScroll:true});
+      next?.scrollIntoView({block:'center',behavior:'instant'});
     }
   };
 
@@ -406,10 +439,10 @@ function Site({ data, interactive }) {
         {usedTags.map((tag) => <ToggleGroupItem key={tag.id} className="filter" value={tag.id}>{localized(tag.title,lang)}</ToggleGroupItem>)}
       </ToggleGroup>}
       <div id="works-grid" className={`projects projects-${columnMode}`} ref={gridRef} {...edit('workGrid')}>
-        {visibleWorks.map((item) => <Project key={item.id} item={item} data={data} lang={lang} t={t} />)}
+        {visibleWorks.map((item) => <Project near={nearWorks} key={item.id} item={item} data={data} lang={lang} t={t} />)}
         {!matchingProjects.length && <p>{t.noWork}</p>}
       </div>
-      {matchingProjects.length > workLimit && <Button className="solid-button expand-button" aria-controls="works-grid" aria-expanded={showWork} onClick={() => setShowWork(!showWork)}>{showWork ? t.showLess : `${t.showAll} (${matchingProjects.length})`}</Button>}
+      {matchingProjects.length > workLimit && <Button className="solid-button expand-button" aria-controls="works-grid" aria-expanded={showWork} onClick={toggleWorks}>{showWork ? t.showLess : `${t.showAll} (${matchingProjects.length})`}</Button>}
     </PortfolioSection>,
     cv:<PortfolioSection id="cv" {...edit('cvSection')}>
       <div className="section-heading section-heading-download"><h2 {...edit('cvHeading')}>{copy('cv')}</h2><DocumentLink href={data.links.cvPdf} title="Bowen-Liu-CV.pdf" {...edit('cvDownload')}>{copy('cvDownloadLabel') || t.cvPdf}</DocumentLink></div>
@@ -530,6 +563,7 @@ function App() {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
   const [interactive, setInteractive] = useState(false);
+  const [touchPreview,setTouchPreview] = useState(false);
   useEffect(() => {
     let hasPreview = false;
     const receive = (event) => {
@@ -537,6 +571,7 @@ function App() {
         hasPreview = true;
         setData(event.data.data);
         setInteractive(Boolean(event.data.interactive));
+        setTouchPreview(Boolean(event.data.touchPreview));
         setError('');
       }
     };
@@ -553,7 +588,7 @@ function App() {
   }, []);
   if (error) return <main className="loading"><p>{error}</p><a href={baseURL.href}><ArrowLeft size={16} /> Reload / 重新載入</a></main>;
   if (!data) return <p className="loading" role="status">Loading portfolio…</p>;
-  const site = <Site data={data} interactive={interactive} />;
+  const site = <Site data={data} interactive={interactive} touchPreview={touchPreview} />;
   return previewMode ? <PreviewBoundary data={data}>{site}</PreviewBoundary> : site;
 }
 
