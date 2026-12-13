@@ -1,12 +1,14 @@
 import React, { useRef, useState } from 'react';
 import { Dialog } from 'radix-ui';
-import { ArrowLeft, ArrowRight, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { useViewerZoom } from './viewer-zoom.js';
+import { useViewerContrast } from './viewer-contrast.js';
 import { imageSizes, workImage } from './work-images.js';
 
 const labels = {
-  zh: ['完整檢視圖片','關閉圖片檢視'],
-  zhHans: ['完整查看图片','关闭图片查看器'],
-  en: ['View full image','Close image viewer'],
+  zh: ['完整檢視圖片','關閉圖片檢視','放大','縮小','恢復適合螢幕大小'],
+  zhHans: ['完整查看图片','关闭图片查看器','放大','缩小','恢复适合屏幕大小'],
+  en: ['View full image','Close image viewer','Zoom in','Zoom out','Fit to screen'],
 };
 
 export function WorkImage({ src, sizes, variants, ...props }) {
@@ -22,42 +24,48 @@ export function WorkImage({ src, sizes, variants, ...props }) {
 // Mounted inside the project dialog. The portal leaves the scrolling detail
 // panel and its image sizes untouched, even when viewing a different slide.
 export function DetailGallery({ frames, title, alt, t, lang, placeholder, motion }) {
-  const [index,setIndex] = useState(null);
+  const [index,setIndex] = useState(0);
+  const [open,setOpen] = useState(false);
   const origin = useRef(null);
-  const start = useRef(null);
-  const [view,close] = labels[lang];
+  const [view,close,zoomIn,zoomOut,fitLabel] = labels[lang];
   const frame = frames[index];
   const many = frames.length > 1;
-  const step = delta => setIndex(i => (i + delta + frames.length) % frames.length);
+  const dismiss = () => setOpen(false);
+  const {view:position,reset,zoom,dragging,stage,stageProps} = useViewerZoom(open,step,dismiss);
+  useViewerContrast(stage,position,frame?.path);
+  const {percent,x,y} = position;
+  function step(delta) {
+    if (!many) return;
+    reset();
+    setIndex(i => (i + delta + frames.length) % frames.length);
+  }
   const keys = event => {
-    if (!many || event.altKey || event.metaKey || event.ctrlKey) return;
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
+    switch (event.key) {
+      case 'ArrowLeft': step(-1);break;
+      case 'ArrowRight': step(1);break;
+      case '+': case '=': zoom(1);break;
+      case '-': zoom(-1);break;
+      case '0': reset();break;
+      default: return;
+    }
     event.preventDefault();
-    step(event.key === 'ArrowLeft' ? -1 : 1);
-  };
-  const swipe = event => {
-    const from = start.current;
-    start.current = null;
-    if (!from || !many || event.touches.length) return;
-    const dx = event.changedTouches[0].clientX - from.x;
-    const dy = event.changedTouches[0].clientY - from.y;
-    if (Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.4) step(dx>0 ? -1 : 1);
   };
   return <>
     {frames.map(({src,variants,path},i) => <figure key={path}>
       <button type="button" className="detail-open" aria-haspopup="dialog" aria-label={view+' · '+alt(i)}
-        onClick={e=>{ origin.current=e.currentTarget;setIndex(i); }}>
+        onClick={e=>{ origin.current=e.currentTarget;reset();setIndex(i);setOpen(true); }}>
         <WorkImage sizes={imageSizes.detail} decoding="async" loading={i===0?'eager':'lazy'} src={src} variants={variants} alt={alt(i)} />
       </button>
       {i===0 && placeholder && <figcaption>{t.artNote}</figcaption>}
     </figure>)}
-    <Dialog.Root open={Boolean(frame)} onOpenChange={open=>{if(!open)setIndex(null)}}>
+    <Dialog.Root open={open} onOpenChange={setOpen}>
       {frame && <Dialog.Portal>
-        <Dialog.Overlay className="viewer-shade" />
+        <Dialog.Overlay className="viewer-shade" data-motion={motion?'on':'off'} />
         <Dialog.Content className="viewer" data-lenis-prevent="" data-motion={motion?'on':'off'}
           aria-describedby={undefined} onKeyDown={keys}
           onCloseAutoFocus={e=>{e.preventDefault();origin.current?.focus({preventScroll:true})}}
-          onClick={e=>{if(e.target===e.currentTarget)setIndex(null)}}>
+          onClick={e=>{if(e.target===e.currentTarget)dismiss()}}>
           <Dialog.Title className="visually-hidden">{title} · {view}</Dialog.Title>
           <Dialog.Close asChild>
             <button className="viewer-control viewer-close" type="button" aria-label={close}><X size={22} strokeWidth={1.6} /></button>
@@ -65,19 +73,31 @@ export function DetailGallery({ frames, title, alt, t, lang, placeholder, motion
           {many && <button type="button" className="viewer-control viewer-turn viewer-prev" aria-label={t.previousImage} onClick={()=>step(-1)}>
             <ArrowLeft size={18} strokeWidth={1.65} />
           </button>}
-          <div className="viewer-stage" data-single={!many || undefined}
-            onTouchStart={e=>{const p=e.touches[0];start.current=e.touches.length===1 ? {x:p.clientX,y:p.clientY} : null}}
-            onTouchCancel={()=>{start.current=null}} onTouchEnd={swipe}
-            onClick={e=>{if(e.target===e.currentTarget)setIndex(null)}}>
+          <div className="viewer-stage" data-single={!many || undefined} data-zoomed={percent>100 || undefined}
+            data-dragging={dragging || undefined} {...stageProps}>
             <WorkImage key={frame.path} src={frame.src} variants={frame.variants} alt={alt(index)}
-              sizes={many ? 'calc(100vw - 104px)' : '100vw'} fetchPriority="high" draggable={false} />
+              sizes={percent>100 ? '1600px' : many ? 'calc(100vw - 104px)' : '100vw'}
+              style={{transform:`translate3d(${x}px,${y}px,0) scale(${percent/100})`}}
+              onLoad={e=>{e.currentTarget.dataset.ready='true'}} fetchPriority="high" draggable={false} />
           </div>
-          {many && <>
-            <button type="button" className="viewer-control viewer-turn viewer-next" aria-label={t.nextImage} onClick={()=>step(1)}>
-              <ArrowRight size={18} strokeWidth={1.65} />
+          {many && <button type="button" className="viewer-control viewer-turn viewer-next" aria-label={t.nextImage} onClick={()=>step(1)}>
+            <ArrowRight size={18} strokeWidth={1.65} />
+          </button>}
+          <div className="viewer-tools">
+            {many && <span className="viewer-count" aria-live="polite" aria-atomic="true">{index+1} / {frames.length}</span>}
+            <button type="button" className="viewer-control viewer-zoom-out" title={zoomOut}
+              aria-label={zoomOut} disabled={percent<=50} onClick={()=>zoom(-1)}>
+              <ZoomOut aria-hidden="true" size={22} strokeWidth={1.6} />
             </button>
-            <div className="viewer-count" aria-live="polite" aria-atomic="true">{index+1} / {frames.length}</div>
-          </>}
+            <button type="button" className="viewer-control viewer-percent" title={fitLabel}
+              aria-label={fitLabel+' · '+percent+'%'} onClick={reset}>
+              <span aria-live="polite" aria-atomic="true">{percent}%</span>
+            </button>
+            <button type="button" className="viewer-control viewer-zoom-in" title={zoomIn}
+              aria-label={zoomIn} disabled={percent>=400} onClick={()=>zoom(1)}>
+              <ZoomIn aria-hidden="true" size={22} strokeWidth={1.6} />
+            </button>
+          </div>
         </Dialog.Content>
       </Dialog.Portal>}
     </Dialog.Root>
