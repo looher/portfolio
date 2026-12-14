@@ -26,6 +26,8 @@ export function WorkImage({ src, sizes, variants, ...props }) {
 export function DetailGallery({ frames, title, alt, t, lang, placeholder, motion }) {
   const [index,setIndex] = useState(0);
   const [open,setOpen] = useState(false);
+  const [target,setTarget] = useState(0);
+  const [fading,setFading] = useState(null);
   const origin = useRef(null);
   useLayoutEffect(()=>{
     if (!open) return;
@@ -42,11 +44,46 @@ export function DetailGallery({ frames, title, alt, t, lang, placeholder, motion
   const {view:position,reset,zoom,dragging,stage,stageProps} = useViewerZoom(open,step,dismiss);
   useViewerContrast(stage,position,frame?.path);
   const {percent,x,y} = position;
+  // Lock the incoming layer during the blend. Repeated taps update only the
+  // destination until the current blend completes, preserving both DOM nodes.
+  const incoming = fading ?? target;
+  const layers = incoming === index || !frames[incoming] ? [index] : [index,incoming];
   function step(delta) {
-    if (!many) return;
-    reset();
-    setIndex(i => (i + delta + frames.length) % frames.length);
+    if (many) setTarget(i => (i + delta + frames.length) % frames.length);
   }
+  function finish(next) {
+    reset();
+    setIndex(next);
+    setFading(null);
+  }
+  useLayoutEffect(()=>{
+    if (!open || !stage || fading!==null || incoming===index) return;
+    const image=stage.querySelector('img[data-incoming]');
+    if (!image) return;
+    let active=true;
+    async function loaded() {
+      try { await image.decode(); }
+      catch { if (!image.naturalWidth) return; }
+      if (!active || !image.isConnected) return;
+      if (!motion || matchMedia('(prefers-reduced-motion: reduce)').matches) finish(incoming);
+      else setFading(incoming);
+    }
+    // Reversing direction can reuse the outgoing DOM image without a load event.
+    if (image.complete && image.naturalWidth) loaded();
+    image.addEventListener('load',loaded);
+    return ()=>{ active=false;image.removeEventListener('load',loaded); };
+  },[open,stage,index,incoming,fading,motion]);
+  useLayoutEffect(()=>{
+    if (fading === null || !stage) return;
+    const image=stage.querySelector('img[data-incoming]');
+    // Wait for the actual CSS animation; no fixed timer if animations are off.
+    const blend=image?.getAnimations().find(a=>a.animationName==='fade-in');
+    if (!blend) { finish(fading); return; }
+    let active=true;
+    const done=()=>{ if(active) finish(fading); };
+    blend.finished.then(done,done);
+    return ()=>{active=false;};
+  },[fading,stage]);
   const keys = event => {
     if (event.altKey || event.metaKey || event.ctrlKey) return;
     switch (event.key) {
@@ -62,7 +99,7 @@ export function DetailGallery({ frames, title, alt, t, lang, placeholder, motion
   return <>
     {frames.map(({src,variants,path},i) => <figure key={path}>
       <button type="button" className="detail-open" aria-haspopup="dialog" aria-label={view+' · '+alt(i)}
-        onClick={e=>{ origin.current=e.currentTarget;reset();setIndex(i);setOpen(true); }}>
+        onClick={e=>{ origin.current=e.currentTarget;reset();setFading(null);setTarget(i);setIndex(i);setOpen(true); }}>
         <WorkImage sizes={imageSizes.detail} decoding="async" loading={i===0?'eager':'lazy'} src={src} variants={variants} alt={alt(i)} />
       </button>
       {i===0 && placeholder && <figcaption>{t.artNote}</figcaption>}
@@ -82,11 +119,16 @@ export function DetailGallery({ frames, title, alt, t, lang, placeholder, motion
             <ArrowLeft size={18} strokeWidth={1.65} />
           </button>}
           <div className="viewer-stage" data-single={!many || undefined} data-zoomed={percent>100 || undefined}
-            data-dragging={dragging || undefined} {...stageProps}>
-            <WorkImage key={frame.path} src={frame.src} variants={frame.variants} alt={alt(index)}
-              sizes={percent>100 ? '1600px' : many ? 'calc(100vw - 104px)' : '100vw'}
-              style={{transform:`translate3d(${x}px,${y}px,0) scale(${percent/100})`}}
-              onLoad={e=>{e.currentTarget.dataset.ready='true'}} fetchPriority="high" draggable={false} />
+            data-dragging={dragging || undefined} data-switching={fading!==null || undefined} {...stageProps}>
+            {layers.map(i=>{
+              const next=i!==index;
+              const slide=frames[i];
+              return <WorkImage key={slide.path} src={slide.src} variants={slide.variants}
+                data-incoming={next || undefined} aria-hidden={next || undefined} alt={next?'':alt(i)}
+                sizes={!next && percent>100 ? '1600px' : many ? 'calc(100vw - 104px)' : '100vw'}
+                style={{transform:next?'none':`translate3d(${x}px,${y}px,0) scale(${percent/100})`}}
+                onError={next ? ()=>setTarget(index) : undefined} fetchPriority="high" draggable={false} />;
+            })}
           </div>
           {many && <button type="button" className="viewer-control viewer-turn viewer-next" aria-label={t.nextImage} onClick={()=>step(1)}>
             <ArrowRight size={18} strokeWidth={1.65} />
