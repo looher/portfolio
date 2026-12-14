@@ -7,6 +7,7 @@ import { baseURL, cssNumber, elementProps, kinds, loadContent, localized, newPro
 import { useWorkGrid, useWorkLight } from './work-grid.js';
 import { useSectionMotion } from './section-motion.js';
 import { useSectionFold } from './section-fold.js';
+import { consumeSection } from './section-navigation.js';
 import { useReadingPosition } from './reading-position.js';
 import { WorkImage, DetailGallery } from './artwork-viewer.jsx';
 import { imageSizes, workImage, preloadWork, projectFrame } from './work-images.js';
@@ -394,8 +395,10 @@ function Site({ data, interactive, touchPreview }) {
   }, [lang, pageTitle]);
   useEffect(() => {
     if (previewMode) return;
-    const sync = () => setSelected(location.hash.slice(1));
-    sync();
+    const sync = () => {
+      const id=consumeSection();
+      if (id) document.getElementById(id).scrollIntoView({block:'start'});
+    };
     window.addEventListener('hashchange', sync);
     const mainSections = [...document.querySelectorAll('main > section')];
     let frame = 0;
@@ -411,6 +414,7 @@ function Site({ data, interactive, touchPreview }) {
     const queueUpdate = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
+    queueUpdate();
     window.addEventListener('scroll', queueUpdate, { passive:true });
     window.addEventListener('resize', queueUpdate);
     return () => {

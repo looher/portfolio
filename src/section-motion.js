@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect } from 'react';
 import Lenis from 'lenis';
+import { navigateSection } from './section-navigation.js';
 import 'lenis/dist/lenis.css';
 
 const brakeRadius = 100;
@@ -32,17 +33,13 @@ export function useSectionMotion(enabled) {
   }, []);
 
   useEffect(() => {
-    if (!enabled) return;
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
     const header = document.querySelector('.topbar');
     const sections = [...document.querySelectorAll('main > .section')];
     let lenis;
 
-    const resetOnAnchor = (event) => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      if (event.target.closest?.('a[href^="#"]')) lenis?.reset();
-    };
+    const onAnchor = event => navigateSection(event,()=>lenis?.reset());
 
     const slowAtDivider = (input) => {
       const { event,deltaX,deltaY } = input;
@@ -64,7 +61,7 @@ export function useSectionMotion(enabled) {
     const updateMotion = () => {
       lenis?.destroy();
       lenis = undefined;
-      if (!reducedMotion.matches && finePointer.matches) {
+      if (enabled && !reducedMotion.matches && finePointer.matches) {
         lenis = new Lenis({ autoRaf:true, lerp:scrollLerp, virtualScroll:slowAtDivider,
           prevent:(node) => node.matches(dialogSelector) });
       }
@@ -73,11 +70,11 @@ export function useSectionMotion(enabled) {
     updateMotion();
     reducedMotion.addEventListener('change',updateMotion);
     finePointer.addEventListener('change',updateMotion);
-    window.addEventListener('click',resetOnAnchor);
+    window.addEventListener('click',onAnchor);
     return () => {
       reducedMotion.removeEventListener('change',updateMotion);
       finePointer.removeEventListener('change',updateMotion);
-      window.removeEventListener('click',resetOnAnchor);
+      window.removeEventListener('click',onAnchor);
       lenis?.destroy();
     };
   }, [enabled]);

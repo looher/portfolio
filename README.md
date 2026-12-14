@@ -1,7 +1,7 @@
 # 劉博文作品集
 
-- [公開網站](https://looher.github.io/portfolio/)
-- [作品集編輯器](https://looher.github.io/portfolio/admin/)
+- [公開網站](https://looher.art/)
+- [作品集編輯器](https://looher.art/admin/)
 
 ## 更新作品與履歷
 
@@ -57,3 +57,5 @@ npm run preview -- --port 4197 --strictPort
 - 現有 128 張作品圖的公開路徑及封面、圖集順序保持不變。src/works-manifest.json 記錄分級圖，瀏覽器依顯示寬度及像素密度選用 768、1152 或 1600px，尺寸小於該檔時不放大。網頁版以高品質 AVIF 為主，按圖使用 WebP 或 PNG。WebP 相容圖在 public/media/works/，分級圖在 public/media/responsive/。
 - 要重建同一批圖時使用 npm ci、npm run images、npm test、npm run build。圖片指令額外需要工作區原有的「Figma 原圖/圖片對照.json」及其對應原件。普通建置直接用已生成的圖片。切勿從壓縮版反覆轉檔。舊檔如需清理，先比對清單及使用中的網址。
 - 編輯器上傳封面或圖集時會在瀏覽器產生縮圖和最多三檔網頁圖，發佈時會一併提交。動畫保留原檔，外部網址保留原連結。請自行保留原始母檔。一般預覽圖盡量控制在 50–150 KB，較大圖片在 500 KB 以內。上傳和發佈前先檢查文字與色彩，母檔另存於網站以外。
+
+域名、DNS、HTTPS 和舊站遷移見 [DOMAIN.md](DOMAIN.md)。

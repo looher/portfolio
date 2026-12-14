@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
+import { consumeSection } from './section-navigation.js';
 
 // A section address survives the async content fetch. For translation, remember
 // the actual visible record, since the sections above it may change height.
@@ -21,7 +22,7 @@ export function useReadingPosition(lang, preview) {
   const pending = useRef(null);
   useLayoutEffect(() => {
     if (preview) return;
-    const id = location.hash.slice(1);
+    const id = first.current ? consumeSection() : '';
     const target = first.current && ['cv','work','credits','main'].includes(id)
       ? { node:document.getElementById(id),offset:0 } : pending.current;
     pending.current = null;

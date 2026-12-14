@@ -13,9 +13,10 @@ export async function regression(page,port=4197) {
     await page.cdp('Emulation.setDeviceMetricsOverride',{width,height:width<610?844:900,deviceScaleFactor:1,mobile:width<1024});
     await page.cdp('Emulation.setTouchEmulationEnabled',{enabled:width<1024});
   };
-  const anchor = async()=> {
+  const anchor = async id=> {
     await settle();
-    const delta = await page.evaluate(()=>document.querySelector(location.hash).getBoundingClientRect().top-document.querySelector('header').offsetHeight);
+    const delta = await page.evaluate(key=>document.getElementById(key).getBoundingClientRect().top-document.querySelector('header').offsetHeight,id);
+    assert.equal(await page.evaluate(()=>location.hash),'');
     assert.ok(Math.abs(delta)<2,'anchor offset '+delta);
   };
   let count=0;
@@ -42,10 +43,10 @@ export async function regression(page,port=4197) {
       await resize(w);
       for (const id of ['cv','credits','work']) {
         await page.goto(base+'?direct='+w+id+'#'+id);
-        await waitForSite();await anchor();
+        await waitForSite();await anchor(id);
       }
       for (const lang of ['English','简体中文','繁體中文']) {
-        await page.click('button[aria-label="'+lang+'"]');await anchor();
+        await page.click('button[aria-label="'+lang+'"]');await anchor('work');
       }
     }
     const num = await page.evaluate(()=>document.querySelectorAll('.project').length);
