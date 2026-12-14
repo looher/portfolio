@@ -191,8 +191,12 @@ export function useSectionFold(enabled) {
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     const staticScroll = () => site?.setAttribute('data-mobile-scroll','');
     if (mobile) {
+      site?.setAttribute('data-mobile-device','');
       staticScroll();
-      return () => site?.removeAttribute('data-mobile-scroll');
+      return () => {
+        site?.removeAttribute('data-mobile-device');
+        site?.removeAttribute('data-mobile-scroll');
+      };
     }
     if (!enabled) return;
 

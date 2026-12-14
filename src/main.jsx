@@ -357,6 +357,11 @@ function Site({ data, interactive, touchPreview }) {
   useLayoutEffect(() => {
     document.documentElement.toggleAttribute('data-preview-touch',touchPreview);
   },[touchPreview]);
+  useLayoutEffect(() => {
+    const paper=validColor(data.theme.paper) || '#f5f5f5';
+    document.documentElement.style.setProperty('--page-paper',paper);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content',paper);
+  },[data.theme.paper]);
   const fadeWorks = useFilterFade(gridRef,motion);
   const fadeCredits = useFilterFade(creditListRef,motion);
   const t = dictionary[lang];

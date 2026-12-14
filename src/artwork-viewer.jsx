@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import { Dialog } from 'radix-ui';
 import { ArrowLeft, ArrowRight, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { useViewerZoom } from './viewer-zoom.js';
@@ -27,6 +27,14 @@ export function DetailGallery({ frames, title, alt, t, lang, placeholder, motion
   const [index,setIndex] = useState(0);
   const [open,setOpen] = useState(false);
   const origin = useRef(null);
+  useLayoutEffect(()=>{
+    if (!open) return;
+    const meta=document.querySelector('meta[name="theme-color"]');
+    if (!meta) return;
+    const previous=meta.content;
+    meta.content='#242220';
+    return ()=>{meta.content=previous;};
+  },[open]);
   const [view,close,zoomIn,zoomOut,fitLabel] = labels[lang];
   const frame = frames[index];
   const many = frames.length > 1;
