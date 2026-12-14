@@ -112,6 +112,8 @@ h1,h2,h3,h4,p{margin:0}
 .hero-image-empty .mark-svg{width:41%;max-width:225px;fill:var(--accent)}
 .hero-art figcaption{margin-top:9px;display:flex;justify-content:space-between;gap:12px;line-height:1.4;color:var(--muted);font-size:.68rem}
 .hero-art figcaption span:first-child{overflow-wrap:anywhere;white-space:pre-line}
+/* Touch feedback is supplied by the dialog fade, including on hybrid tablets. */
+.hero-trigger,.project-trigger,.project-frame,.detail-open{-webkit-tap-highlight-color:transparent}
 .hero-trigger{position:absolute;inset:0;z-index:1;width:100%;border:0;padding:0;background:transparent;color:inherit;border-radius:var(--image-radius,8px);cursor:pointer}
 .hero-trigger:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .editing .hero-trigger{pointer-events:none}
