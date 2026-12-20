@@ -1,31 +1,78 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-root="./" data-page="">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#f5f5f5">
-    <meta name="description" content="Bowen Liu 劉博文 — artist and researcher. Selected work, curriculum vitae, and research credits.">
+    <style>
+      html[data-boot] #prerender { display: none }
+      html[data-boot] #root { visibility: hidden }
+    </style>
+    <!--metadata-->
+    <title>Bowen Liu 劉博文 刘博文 | Artist, Researcher &amp; Designer</title>
+    <link rel="preload" href="./content/site.json" as="fetch" crossorigin>
+    <meta name="description" content="Bowen Liu 劉博文 刘博文 — Exploring the possibilities of art and technology through generative art, installation and visual experiments.">
     <link rel="canonical" href="https://looher.art/">
     <meta property="og:url" content="https://looher.art/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Bowen Liu 劉博文 刘博文">
+    <meta property="og:title" content="Bowen Liu 劉博文 刘博文 | Artist, Researcher &amp; Designer">
+    <meta property="og:description" content="Bowen Liu 劉博文 刘博文 — Exploring the possibilities of art and technology through generative art, installation and visual experiments.">
+    <meta property="og:image" content="https://looher.art/media/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Bowen Liu · 劉博文 · Artist, Researcher &amp; Designer">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://looher.art/","name":"Bowen Liu 劉博文 刘博文 | Artist, Researcher & Designer","description":"Bowen Liu 劉博文 刘博文 — Exploring the possibilities of art and technology through generative art, installation and visual experiments.","image":"https://looher.art/media/share.jpg","mainEntity":{"@type":"Person","name":"Bowen Liu","alternateName":["劉博文","刘博文"],"url":"https://looher.art/","sameAs":["https://orcid.org/0009-0001-9314-0373"]}}</script>
+    <!--end-metadata-->
     <link rel="icon" href="./media/mark.svg" type="image/svg+xml">
-    <title>Bowen Liu | Artist, Researcher &amp; Designer</title>
     <script>
       (function () {
         var tags = { zhHans: 'zh-Hans', zh: 'zh-Hant', en: 'en' };
         var saved = null;
         try { saved = localStorage.getItem('lbw.lang'); } catch (e) {}
-        var lang = Object.prototype.hasOwnProperty.call(tags, saved) ? saved : 'en';
+        // Use the primary device preference only. A manual selection wins.
+        var pref = (navigator.language || navigator.languages?.[0] || 'en').replace(/_/g,'-').toLowerCase();
+        var lang = 'en';
+        if (/^(zh|cmn|yue)(-|$)/.test(pref)) {
+          var script = pref.match(/-(hans|hant)(?:-|$)/);
+          var traditional = script ? script[1] === 'hant' : /^yue|-(hk|tw|mo)(-|$)/.test(pref);
+          lang = traditional ? 'zh' : 'zhHans';
+        }
+        if (Object.prototype.hasOwnProperty.call(tags,saved)) lang = saved;
         document.documentElement.dataset.locale = lang;
         document.documentElement.lang = tags[lang];
       })();
     </script>
-    <script type="module" crossorigin src="./assets/home-VotZo549.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/index-lEuhiYBW.js">
+    <script>
+      // Without JS the static article is visible from the first paint. Restore
+      // it if the application bundle never starts or the content request stalls.
+      document.documentElement.dataset.boot = 'loading';
+      setTimeout(function () {
+        if (document.documentElement.dataset.boot === 'loading') {
+          delete document.documentElement.dataset.boot;
+        }
+      }, 4000);
+    </script>
+    <script type="module" crossorigin src="./assets/home-BopQ9Mbi.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/index-BiirUnm3.js">
     <link rel="stylesheet" crossorigin href="./assets/index-DR27Er5q.css">
-    <link rel="stylesheet" crossorigin href="./assets/home-DBt8yyir.css">
+    <link rel="stylesheet" crossorigin href="./assets/home-CG-LkvGK.css">
   </head>
   <body>
     <div id="root"></div>
-    <noscript><main><h1>Bowen Liu · 劉博文</h1><p>Artist and researcher</p><p><a href="https://orcid.org/0009-0001-9314-0373">ORCID</a> · <a href="https://recfro.github.io/people/">Studio for Narrative Spaces</a></p></main></noscript>
+    <!--content-->
+    <div id="prerender"><nav><a href="./">Bowen Liu · 劉博文</a><a href="./work/">Work · 作品</a><a href="./cv/">CV · 履歷</a><a href="./credits/">Credits · 成果</a></nav><main><h1>Bowen Liu 劉博文 刘博文</h1><p>Artist, Researcher &amp; Designer · 藝術家、研究者與設計師</p><p>Exploring the possibilities of art and technology through generative art, installation and visual experiments.</p><p lang="zh-Hant">透過生成藝術、裝置與視覺實驗，探索科技與藝術的可能性。</p><section><h2><a href="./work/">Selected Work · 精選作品</a></h2><ul><li><a href="./work/figma-14/">I Can Neither Turn Back the Waves nor Blur the Shore · 我沒法使海浪回頭， 也沒法使海岸模糊</a> 2024</li>
+<li><a href="./work/cradle-installation/">Cradle of Success · 成功的搖籃</a> 2025–2026 · Artist and technical lead</li>
+<li><a href="./work/shadows-gmap/">Graceful Wood · 秀木</a> 2025 · Video director and generative AI video artist</li>
+<li><a href="./work/unrestrained-emotions/">Unrestrained Emotions · 難卻</a> 2026 · Artist</li>
+<li><a href="./work/nonhumotion-3/">NONHUMOTION 3.0 Cyber Gravity · 非人之感 3.0 · 賽博引力</a> 2026 · Robotic arm control and programming</li>
+<li><a href="./work/shadows-film/">Shadows of Our Actions · Exhibition Video · Shadows of Our Actions · 展覽視頻</a> 2025 · Post-production editor</li></ul></section><section><h2><a href="./cv/">Curriculum Vitae · 個人履歷</a></h2><ul><li><a href="https://recfro.github.io/people/">2024.10 – 2026.10 · Research Assistant (Full-time) · 全職研究助理 · City University of Hong Kong · School of Creative Media</a><p>Former full-time Research Assistant at the Studio for Narrative Spaces, School of Creative Media, City University of Hong Kong. Planned and documented exhibitions, made GenAI-assisted videos and publicity graphics, and developed exhibition layout prototypes. Prepared Arts Development Council funding applications, budgets and reimbursements. Coordinated artist and venue requirements, contracts, transport, installation and deinstallation. Maintained exhibition websites and the department’s camera, video and electronic equipment.</p></li>
+<li>2021.09 – 2024.06 · Master’s degree in Fine Arts · 美術學碩士 · Central Academy of Fine Arts, Beijing<p>Average mark: 85.28/100</p></li>
+<li>2017.09 – 2021.06 · Bachelor’s degree in Fine Arts · 美術學學士 · Central Academy of Fine Arts, Beijing<p>Average mark: 86.97/100</p></li></ul></section><section><h2><a href="./credits/">Credits · 成果記錄</a></h2><ul><li><a href="https://doi.org/10.1145/3803784.3809265">2026 · Cradle of Success: Fortune-Telling Stereotypes and Wishful Futures in the Age of Generative AI · ACM Creativity and Cognition · Second author</a></li>
+<li><a href="https://recfro.github.io/reconstruction/">2026.08.15–09.15 · 4th Zunyi Hailongtun International Image Culture Week · 第四屆遵義海龍屯國際影像文化周 · Recognition · Reconstruction · Zunyi, China · Exhibiting artist</a></li>
+<li><a href="https://www.thecornershophk.com/portfolio-collections/past/untitled-project-3005cc">2026.08.08–09.02 · NONHUMOTION 3.0 Cyber Gravity · 非人之感 3.0 · 賽博引力 · The Corner Shop · Mondrian Hong Kong · Robotic arm control and programming</a></li>
+<li><a href="https://cc.acm.org/2026/artexhibition/">2026.07 · ACM Creativity &amp; Cognition 2026 Art Exhibition · ACM Creativity &amp; Cognition 2026 藝術展 · Central Saint Martins, London · Artist and technical lead</a></li></ul></section></main></div>
+    <!--end-content-->
   </body>
 </html>

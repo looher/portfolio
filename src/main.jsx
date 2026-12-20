@@ -1,9 +1,13 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import {localRevision,followLocalChanges} from './local-review.js';
+import { watchHeroShadow } from './hero-shadow.js';
+import { trackViewport } from './visual-viewport.js';
+import { related } from './relations.js';
+import React, { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Copy } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Copy, Triangle } from 'lucide-react';
 import { Button, DetailDialog, Dialog, DialogTrigger, ToggleGroup, ToggleGroupItem } from './components/ui.jsx';
-import { baseURL, cssNumber, elementProps, kinds, loadContent, localized, newProjectLayout, previewMode, projectImages, publicItems, safeURL, sections, siteVariables, validColor } from './shared.js';
+import { frameSession, baseURL, projectURL, cssNumber, elementProps, kinds, loadContent, localized, newProjectLayout, previewMode, projectImages, publicItems, safeURL, sections, siteVariables, validColor } from './shared.js';
 import { useWorkGrid, useWorkLight } from './work-grid.js';
 import { useSectionMotion } from './section-motion.js';
 import { useSectionFold } from './section-fold.js';
@@ -40,6 +44,11 @@ function External({ href, children, ...props }) {
   return <a href={url} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} {...props}>{children}</a>;
 }
 
+// Keep an inline fragment inside flex links so the underline follows each line of text.
+function LinkText({ children }) {
+  return <span><span className="link-ink">{children}</span></span>;
+}
+
 function AboutMe({ data, lang, motion }) {
   const { about,links,text } = data;
   const t = aboutLabels[lang];
@@ -68,10 +77,10 @@ function AboutMe({ data, lang, motion }) {
         </div>
       </div>}
       <dl className="contact-details">
-        {email && <div><dt>{t.email}</dt><dd><a href={`mailto:${email}`}>{email}</a>
+        {email && <div><dt>{t.email}</dt><dd><a href={`mailto:${email}`}><LinkText>{email}</LinkText></a>
           <button className="copy-email" type="button" onClick={copyEmail}><Copy size={15} aria-hidden="true" />{t.copy}</button>
         </dd></div>}
-        {phones.map(([label,number]) => <div key={label}><dt>{label}</dt><dd><a href={`tel:${number.replace(/[^\d+]/g,'')}`}>{number}</a></dd></div>)}
+        {phones.map(([label,number]) => <div key={label}><dt>{label}</dt><dd><a href={`tel:${number.replace(/[^\d+]/g,'')}`}><LinkText>{number}</LinkText></a></dd></div>)}
       </dl>
       <p className="contact-copy-status" role="status">{copyStatus && t[copyStatus]}</p>
     </DetailDialog>
@@ -120,8 +129,13 @@ function HeroArt({ edit, item, data, t, lang }) {
     gallery:projectImages(item).map(src=>src===item.image ? path : src) } : item;
   const {src:image, variants} = projectFrame(detail,detail?.image);
   const title = item ? localized(item.title,lang) : '';
+  const shadow=useRef(null);
+  useEffect(()=>{
+    if(shadow.current)return watchHeroShadow(shadow.current);
+  },[image,lang]);
   return <figure className="hero-art" {...edit('heroMark')}>
     {image ? <>
+      <canvas ref={shadow} className="hero-shadow" hidden aria-hidden="true" />
       <Dialog>
         <DialogTrigger asChild>
           <button type="button" className="hero-trigger" aria-label={`${t.view} · ${title}`} />
@@ -154,36 +168,167 @@ function PreviewThumbnail({ frame, atlas, onLoad, near }) {
   return <img src={frame.thumbnail || frame.src} alt="" loading="lazy" decoding="async" fetchPriority="low" onLoad={onLoad} />;
 }
 
-function ProjectInfo({ details, role, url, title, t }) {
+function ProjectInfo({ details, role, url, title, t, lang, pendingVideo }) {
   const label = [details, role && `${t.role} · ${role}`].filter(Boolean).join('   /   ');
   const href = safeURL(url);
-  if (!label && !href) return null;
-  const source = t.source ?? t.links;
+  if (!label && !href && !pendingVideo) return null;
+  const video = href && /^(?:www\.)?(?:youtube\.com|youtu\.be|vimeo\.com)$/.test(new URL(href).hostname);
+  const source = video ? relationLabels[lang].watch : t.source ?? t.links;
   return <div className="project-info detail-meta">
     <span className="mono">{label}</span>
+    {!href && pendingVideo && <span className="video-pending">{relationLabels[lang].pending}</span>}
     {href && <External className="project-source" href={href} aria-label={`${source} · ${title}`}>
-      {source}<ArrowUpRight size={15} strokeWidth={1.7} aria-hidden="true" />
+      <LinkText>{source}</LinkText><ArrowUpRight size={15} strokeWidth={1.7} aria-hidden="true" />
     </External>}
   </div>;
 }
 
-function ProjectDetail({ item, data, lang, t }) {
+const relationLabels = {
+  zh:{ watch:'觀看影片', pending:'影片待補充', works:'關聯項', page:'作品頁面', sources:'延伸資料', timeline:'項目經歷', back:'返回上一件作品' },
+  zhHans:{ watch:'观看影片', pending:'影片待补充', works:'关联项', page:'作品页面', sources:'延伸资料', timeline:'项目经历', back:'返回上一件作品' },
+  en:{ watch:'Watch video', pending:'Video pending', works:'Related items', page:'Project page', sources:'Further reading', timeline:'Project history', back:'Previous work' },
+};
+
+function sourceLabel(source,lang) {
+  return localized({en:source.label,zh:source.labelZh},lang);
+}
+
+function TimelineLinks({item,lang}) {
+  const title=localized(item.title,lang);
+  const links=[
+    {url:item.url,label:title},
+    ...(item.sources || []).filter(source=>source.url!==item.url)
+  ].filter(source=>safeURL(source.url));
+  if (!links.length) return null;
+  return <div className="timeline-links">{links.map((source,i)=>{
+    const label=sourceLabel(source,lang) || dictionary[lang].links+' '+(i+1);
+    return <External className="icon-link" key={source.url} href={source.url}
+      aria-label={label===title ? title : title+' · '+label} title={label}>
+      <ArrowUpRight size={19} aria-hidden="true" />
+    </External>;
+  })}</div>;
+}
+
+function recordName(item,lang) {
+  return localized(item.title,item.kind==='publication' ? 'en' : lang);
+}
+
+function RecordTitle({item,lang}) {
+  const url=item.url || (item.year && item.sources?.[0]?.url);
+  const title=recordName(item,lang);
+  return safeURL(url) ? <External className="record-title-link" href={url}>{title}</External> : title;
+}
+
+function RecordWorks({ origin, data, lang, t }) {
+  const [expanded,setExpanded]=useState(false);
+  const id=useId();
+  const items = related(data,origin,'projects');
+  if (!items.length) return null;
+  return <div className="record-works">
+    <button type="button" className="record-toggle" aria-expanded={expanded}
+      aria-controls={id} onClick={()=>setExpanded(open=>!open)}>
+      <Triangle size={11} fill="currentColor" aria-hidden="true" />
+      {relationLabels[lang].works} ({items.length})
+    </button>
+    <div id={id} className="record-panel" inert={!expanded}>
+      <div className="record-items">
+        {items.map(item => <Dialog key={item.id}>
+          <DialogTrigger className="related-trigger"><span>{localized(item.title,lang)}</span>
+            {localized(item.role,lang) && <small>{localized(item.role,lang)}</small>}
+          </DialogTrigger>
+          <ProjectDetail item={item} data={data} lang={lang} t={t} />
+        </Dialog>)}
+      </div>
+    </div>
+  </div>;
+}
+
+function ProjectRelations({ item, data, lang, t, navigate }) {
+  const labels=relationLabels[lang];
+  const origin='projects.'+item.id;
+  const works=related(data,origin,'projects');
+  const records=related(data,origin,'credits');
+  const rows=[];
+  function group(label,entries,render) {
+    if (entries.length) rows.push(<div key={label}><dt>{label}</dt>
+      <dd>{entries.map((entry,i)=><div key={entry.id ?? i}>{render(entry)}</div>)}</dd></div>);
+  }
+  function link(label,url,details) {
+    const title=safeURL(url)
+      ? <External href={url}><LinkText>{label}</LinkText><ArrowUpRight size={15} aria-hidden="true" /></External>
+      : <span>{label}</span>;
+    return <>{title}{details && <small>{details}</small>}</>;
+  }
+  for (const type of kinds) {
+    group(t[type],records.filter(row=>row.kind===type),row=>{
+      const details=[row.period || row.year,localized(row.venue,lang),type==='publication' && localized(row.role,lang)].filter(Boolean).join(' · ');
+      return link(recordName(row,lang),row.url || row.sources?.[0]?.url,details);
+    });
+  }
+  const usedLinks = new Set([item.url,...records.map(row=>row.url || row.sources?.[0]?.url)]
+    .map(url=>url?.split('#:~:text=')[0]));
+  // The CV covers the production team and event as a whole. Keep a
+  // deliverable's personal role separate from that exhibition-level role.
+  const history=related(data,origin,'timeline').filter(row=>!usedLinks.has(row.url) &&
+    !records.some(record=>record.period && record.period===row.date));
+  group(labels.timeline,history,row=>link(localized(row.title,lang),row.url,row.date));
+  group(labels.works,works,work=>navigate
+    ? <button type="button" onClick={()=>navigate(work.id)}><LinkText>{localized(work.title,lang)}</LinkText></button>
+    : <a href={projectURL(work.id)}><LinkText>{localized(work.title,lang)}</LinkText></a>);
+  group(labels.sources,(item.sources || []).filter(source=>safeURL(source.url) && !usedLinks.has(source.url)),source=>link(sourceLabel(source,lang) || t.links,source.url));
+  return rows.length ? <dl className="project-relations">{rows}</dl> : null;
+}
+
+// Keep a short title and its medium intact on narrow screens when each fits.
+function detailHeading(title) {
+  const parts=title.split(' · ');
+  if (parts.length===1) return title;
+  return parts.map((part,i)=><React.Fragment key={i}>
+    {i>0 && ' '}<span className="title-part">{part}{i<parts.length-1 && ' ·'}</span>
+  </React.Fragment>);
+}
+
+function ProjectDetail({ item:initial, data, lang, t, standalone=false }) {
+  const [path,setPath]=useState([]);
+  const panel=useRef(null);
+  const item = path.length ? data.projects.find(row=>row.id===path.at(-1) && !row.draft) ?? initial : initial;
+  const navigate = id => {
+    setPath(current=>id ? [...current,id] : current.slice(0,-1));
+    panel.current?.scrollTo({top:0,behavior:'instant'});
+    panel.current?.querySelector('.dialog-close')?.focus({preventScroll:true});
+  };
+
   const l = (field) => localized(item[field], lang);
   const frames = projectImages(item)
     .map(path => projectFrame(item,path))
     .filter(({ src }) => src);
   const cover = Math.max(0, frames.findIndex(({ path }) => path === item.image));
-  const title = l('title') || t.empty;
+  // Curated line breaks belong to the grid. Detail headings use the full text column.
+  const title = (l('title') || t.empty).replace(/\s*\n\s*/g,lang==='en' ? ' ' : '');
   const details = [l('category'), item.year].filter(Boolean).join(' / ');
   const radius = cssNumber(item.layout?.radius,0,40) ?? cssNumber(data.theme.imageRadius,0,40) ?? 8;
   const alt = (index) => index === cover && l('alt') ? l('alt') : `${title} · ${t.image} ${index + 1}`;
-  return <DetailDialog title={title} description={l('summary')} closeText={t.close} imageRadius={radius} motion={data.theme.motion !== false}>
-    <ProjectInfo details={details} role={l('role')} url={item.url} title={title} t={t} />
-    <DetailGallery frames={frames} title={title} alt={alt} t={t} lang={lang} placeholder={item.placeholder} motion={data.theme.motion!==false} />
+  const body=<>
+    <ProjectInfo lang={lang} pendingVideo={item.pendingVideo} details={details} role={l('role')} url={item.url} title={title} t={t} />
+    {path.length>0 && <button className="related-back" type="button" onClick={()=>navigate(null)}><ArrowLeft size={15} aria-hidden="true" /><LinkText>{relationLabels[lang].back}</LinkText></button>}
+    <ProjectRelations item={item} data={data} lang={lang} t={t} navigate={standalone?null:navigate} />
+    {!standalone && <Button asChild className="solid-button project-permalink">
+      <a href={projectURL(item.id)}>{relationLabels[lang].page}<ArrowUpRight size={16} aria-hidden="true"/></a>
+    </Button>}
+    <DetailGallery key={item.id} frames={frames} title={title} alt={alt} t={t} lang={lang} placeholder={item.placeholder} motion={data.theme.motion!==false} />
+  </>;
+  if (standalone) return <article className="work-page" style={{'--project-radius':radius+'px'}}>
+    <ReturnLinks lang={lang} work={localized(data.text.work,lang)} />
+    <h1>{detailHeading(title)}</h1>
+    {l('summary') && <p>{l('summary')}</p>}
+    {body}
+  </article>;
+  return <DetailDialog panelRef={panel} onCloseAutoFocus={()=>setPath([])} title={detailHeading(title)} description={l('summary')} closeText={t.close} imageRadius={radius} motion={data.theme.motion !== false}>
+    {body}
   </DetailDialog>;
 }
 
-function Project({ item, data, lang, t, near }) {
+function Project({ item, data, lang, t, near, direct }) {
   const l = (field) => localized(item[field], lang);
   const [open, setOpen] = useState(false);
   const [activeImage, setActiveImage] = useState(null);
@@ -256,7 +401,7 @@ function Project({ item, data, lang, t, near }) {
   }, [outgoingImage]);
 
   useEffect(() => {
-    if (data.theme.motion === false || previewMode || !frameRef.current || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (data.theme.motion === false || !frameRef.current || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       setReveal(true);
@@ -266,13 +411,27 @@ function Project({ item, data, lang, t, near }) {
     return () => observer.disconnect();
   }, [data.theme.motion]);
 
-  return <Dialog open={open} onOpenChange={setOpen}>
+  // The homepage previews a work in context. The collection is already
+  // a destination, so both its title and its image are normal page links.
+  const href=projectURL(item.id);
+  const label=t.view+' · '+title;
+  const Media=direct ? 'a' : 'div';
+  const card=(
     <article className={`project ${!frame ? 'project-without-photo' : ''} ${titleFirst ? 'title-first' : ''} ${autoRatio ? 'adaptive-project' : ''} ${layout.span === 'full' ? 'project-wide' : ''}`} {...edit('row')}>
+      {direct ? <a className="project-trigger" href={href} aria-label={label} /> :
       <DialogTrigger asChild>
-        <button className="project-trigger" type="button" aria-label={`${t.view} · ${title}`} />
-      </DialogTrigger>
+        <a className="project-trigger" href={href} aria-label={label}
+          onKeyDown={event=>{
+            if (event.key===' ') { event.preventDefault(); setOpen(true); }
+          }}
+          onClick={event=>{
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            setOpen(true);
+          }} />
+      </DialogTrigger>}
       <div className={`project-frame ${autoRatio ? 'project-frame-adaptive' : ''}`} {...imageProps} ref={frameRef}
-        onClick={event => { if (!event.target.closest('.preview-controls')) setOpen(true); }}
+        onClick={direct ? undefined : event => { if (!event.target.closest('.preview-controls')) setOpen(true); }}
         data-revealed={reveal || undefined} style={{
         '--image-width': `${imageWidth}cqw`, '--image-fade-duration': `${imageFadeDuration}ms`,
         '--image-x': `${cssNumber(layout.x,0,100) ?? 50}%`, '--image-y': `${cssNumber(layout.y,0,100) ?? 50}%`,
@@ -281,13 +440,14 @@ function Project({ item, data, lang, t, near }) {
         '--image-ratio': ratio, '--project-radius': `${radius}px`,
         justifySelf: ['start','center','end'].includes(layout.align) ? layout.align : 'center', ...imageProps.style,
       }}>
-        <div className="project-media-clip" data-switching={outgoingImage ? 'true' : undefined}>
+        <Media className="project-media-clip" {...(direct ? {href,tabIndex:-1,'aria-label':label} : {})}
+          data-switching={outgoingImage ? 'true' : undefined}>
           {frame ? [
             outgoingImage && outgoingImage !== frame.src && <WorkImage sizes={sizes} variants={frames.find(f=>f.src===outgoingImage)?.variants} key={outgoingImage} className="project-image-outgoing" src={outgoingImage} alt="" aria-hidden="true" />,
             <WorkImage sizes={sizes} variants={frame.variants} key={frame.src} className="project-image-current" src={frame.src} alt={alt(current)} onLoad={measureImage} loading={outgoingImage ? 'eager' : 'lazy'} decoding="async" />,
           ] : <div className="empty-image" aria-hidden="true"><Mark art /></div>}
           {item.placeholder && <span className="sample-label mono">{t.sample}</span>}
-        </div>
+        </Media>
         {frames.length > 1 && <div className="preview-controls" role="group" aria-label={`${title} · ${t.images}`}>
           <button type="button" className="preview-arrow" aria-label={t.previousImage} onClick={() => step(-1)}><ArrowLeft size={18} strokeWidth={1.65} aria-hidden="true" /></button>
           <button type="button" className="preview-arrow" aria-label={t.nextImage} onClick={() => step(1)}><ArrowRight size={18} strokeWidth={1.65} aria-hidden="true" /></button>
@@ -305,7 +465,7 @@ function Project({ item, data, lang, t, near }) {
         </button>)}
       </div>}
       <div className="project-caption" {...edit('meta')} style={{ textAlign:layout.titleAlign, ...edit('meta').style }}>
-        <div className="mono project-meta">{details}</div>
+        <div className="mono project-meta"><span className="link-ink">{details}</span></div>
         <div className="project-title-row" {...titleProps} style={{ '--project-title-size': cssNumber(layout.titleSize,14,90) ? `${layout.titleSize}px` : undefined, '--project-title-color':validColor(layout.titleColor), ...titleProps.style }}>
           <h3>{title}</h3>
           <External href={item.url} className="project-arrow" aria-label={`${t.source ?? t.links} · ${title}`} title={t.source ?? t.links}>
@@ -315,28 +475,59 @@ function Project({ item, data, lang, t, near }) {
         <Tags ids={item.tagIds} data={data} lang={lang} excludeLabel={l('category')} />
       </div>
     </article>
+  );
+  return direct ? card : <Dialog open={open} onOpenChange={setOpen}>
+    {card}
     <ProjectDetail item={item} data={data} lang={lang} t={t} />
   </Dialog>;
 }
 
-function PortfolioSection({ id, children, ...props }) {
+function ReturnLinks({lang,work}) {
+  const home={en:'Back to home',zh:'返回首頁',zhHans:'返回首页'};
+  return <nav className="return-links" aria-label={{en:'Breadcrumb',zh:'頁面層級',zhHans:'页面层级'}[lang]}>
+    {work ? <a className="filter" href={new URL('work/',baseURL).href}>{work}</a>
+      : <a className="filter home-button" href={baseURL.href}>{home[lang]}</a>}
+  </nav>;
+}
+
+function PortfolioSection({ id, lang, children, ...props }) {
   return <section id={id} className={`section section-${id}`} {...props}>
     <div className="section-backdrop" aria-hidden="true" />
     <div className="section-divider" aria-hidden="true" />
-    <div className="section-content">{children}</div>
+    <div className="section-content">{route && <ReturnLinks lang={lang} />}{children}</div>
   </section>;
 }
 
+const route = document.documentElement.dataset.page || '';
+const projectId = route.startsWith('work/') ? route.slice(5) : '';
+function SectionHeading({ section, children, ...props }) {
+  if (route) return <h1 {...props}>{children}</h1>;
+  return <h2 {...props}>
+    <a className="section-title-link" href={new URL(section+'/',baseURL).href}>
+      <span className="link-ink">{children}</span>
+    </a>
+  </h2>;
+}
+
 function Site({ data, interactive, touchPreview }) {
-  const [lang, setLang] = useState(() => {
-    try {
-      const saved = localStorage.getItem('lbw.lang');
-      return Object.hasOwn(languages, saved) ? saved : 'en';
-    } catch { return 'en'; }
-  });
+  useLayoutEffect(() => {
+    document.getElementById('prerender')?.remove();
+    const root=document.documentElement;
+    if (!root.hasAttribute('data-boot')) return;
+    root.dataset.boot='fonts';
+    // Force layout before asking for ready, so the actual locale and glyph
+    // ranges are known. Never wait indefinitely on an unavailable font.
+    const reveal=()=>{ delete root.dataset.boot; };
+    const timeout=setTimeout(reveal,1400);
+    document.querySelector('.site').getBoundingClientRect();
+    document.fonts.ready.then(reveal,reveal).finally(()=>clearTimeout(timeout));
+    return ()=>clearTimeout(timeout);
+  },[]);
+  useLayoutEffect(trackViewport, []);
+  const [lang, setLang] = useState(() => document.documentElement.dataset.locale || 'en');
   const [filter, setFilter] = useState('all');
   const [workFilter, setWorkFilter] = useState('all');
-  const [showWork, setShowWork] = useState(false);
+  const [showWork, setShowWork] = useState(route==='work');
   const [showCredits, setShowCredits] = useState(false);
   const [selected, setSelected] = useState('');
   const gridRef = useRef(null);
@@ -353,8 +544,8 @@ function Site({ data, interactive, touchPreview }) {
   const creditListRef = useRef(null);
   const motion = data.theme.motion !== false;
   const desktopMotion = motion && (!previewMode || (interactive && !touchPreview));
-  useSectionMotion(desktopMotion);
-  useSectionFold(desktopMotion);
+  const scrollFrame=useSectionFold(desktopMotion);
+  useSectionMotion(desktopMotion,scrollFrame);
   useLayoutEffect(() => {
     document.documentElement.toggleAttribute('data-preview-touch',touchPreview);
   },[touchPreview]);
@@ -373,6 +564,19 @@ function Site({ data, interactive, touchPreview }) {
   const categories = kinds.filter((kind) => credits.some((item) => item.kind === kind));
   const filtered = credits.filter((item) => !categories.includes(filter) || item.kind === filter);
   const projects = publicItems(data.projects);
+  const pageProject=projects.find(row=>row.id===projectId);
+  const [linkedId,setLinkedId] = useState(() => {
+    if (previewMode || route) return null;
+    const id=new URLSearchParams(location.search).get('project');
+    return id==='corner-promo' ? 'corner-film' : id;
+  });
+  const linkedProject = linkedId && projects.find(project=>project.id===linkedId);
+  const closeLinkedProject = () => {
+    const url = new URL(location.href);
+    url.searchParams.delete('project');
+    history.replaceState(history.state,'',url);
+    setLinkedId(null);
+  };
   const heroProject = projects.find(({ id }) => id === data.theme.heroProject);
   const usedTags = (data.tags ?? []).filter((tag) => projects.some((item) => item.tagIds?.includes(tag.id)));
   const activeWork = usedTags.some((tag) => tag.id === workFilter) ? workFilter : 'all';
@@ -386,7 +590,8 @@ function Site({ data, interactive, touchPreview }) {
   const secondLang = lang === 'en' ? 'zh' : 'en';
   const secondName = localized(data.text.name,secondLang);
 
-  const pageTitle = `${copy('name')}${lang === 'en' ? ' | ' : '｜'}${copy('descriptor')}`;
+  const pageTitle = !localRevision && !previewMode && lang==='en' && document.querySelector('meta[property="og:title"]')?.content ||
+    (route ? [pageProject ? localized(pageProject.title,lang) : copy(route),copy('name')].join(' | ') : `${copy('name')}${lang === 'en' ? ' | ' : '｜'}${copy('descriptor')}`);
   useEffect(() => { notifyPreview('lbw-rendered'); }, []);
   useLayoutEffect(() => {
     document.documentElement.lang = languages[lang].tag;
@@ -394,7 +599,7 @@ function Site({ data, interactive, touchPreview }) {
     document.title = pageTitle;
   }, [lang, pageTitle]);
   useEffect(() => {
-    if (previewMode) return;
+    if (previewMode && !interactive) return;
     const sync = () => {
       const id=consumeSection();
       if (id) document.getElementById(id).scrollIntoView({block:'start'});
@@ -423,7 +628,7 @@ function Site({ data, interactive, touchPreview }) {
       window.removeEventListener('resize', queueUpdate);
       cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [interactive]);
   useEffect(() => {
     if (!previewMode) return;
     const focus = (event) => {
@@ -443,14 +648,14 @@ function Site({ data, interactive, touchPreview }) {
     setSelected(key);
     parent.postMessage({ type:'lbw-select', key }, location.origin);
   };
-  const rememberPosition = useReadingPosition(lang,previewMode);
+  const rememberPosition = useReadingPosition(lang,previewMode && !interactive);
   const changeLang = (value) => {
+    if (!previewMode || interactive) {
+      try { localStorage.setItem('lbw.lang', value); } catch { /* storage disabled */ }
+    }
     if (value === lang) return;
     rememberPosition();
     setLang(value);
-    if (!previewMode) {
-      try { localStorage.setItem('lbw.lang', value); } catch { /* storage disabled */ }
-    }
   };
 
   const toggleWorks = event => {
@@ -466,20 +671,20 @@ function Site({ data, interactive, touchPreview }) {
   };
 
   const content = {
-    work:<PortfolioSection id="work" {...edit('workSection')}>
-      <div className="section-heading section-heading-download"><h2 {...edit('workHeading')}>{copy('work')}</h2><DocumentLink href={data.links.portfolioPdf} title="Bowen-Liu-Portfolio.pdf" {...edit('workDownload')}>{copy('workDownloadLabel') || t.workPdf}</DocumentLink></div>
+    work:<PortfolioSection lang={lang} id="work" {...edit('workSection')}>
+      <div className="section-heading section-heading-download"><SectionHeading section="work" {...edit('workHeading')}>{copy('work')}</SectionHeading><DocumentLink href={data.links.portfolioPdf} title="Bowen-Liu-Portfolio.pdf" {...edit('workDownload')}>{copy('workDownloadLabel') || t.workPdf}</DocumentLink></div>
       {usedTags.length > 0 && <ToggleGroup className="credit-filters work-filters" type="single" value={activeWork} onValueChange={(value) => { if (value) void fadeWorks(() => { setWorkFilter(value); setShowWork(false); }); }} aria-label={t.tags} {...edit('workFilter')}>
         <ToggleGroupItem className="filter" value="all">{t.all}</ToggleGroupItem>
         {usedTags.map((tag) => <ToggleGroupItem key={tag.id} className="filter" value={tag.id}>{localized(tag.title,lang)}</ToggleGroupItem>)}
       </ToggleGroup>}
       <div id="works-grid" className={`projects projects-${columnMode}`} ref={gridRef} {...edit('workGrid')}>
-        {visibleWorks.map((item) => <Project near={nearWorks} key={item.id} item={item} data={data} lang={lang} t={t} />)}
+        {visibleWorks.map((item) => <Project direct={route==='work'} near={nearWorks} key={item.id} item={item} data={data} lang={lang} t={t} />)}
         {!matchingProjects.length && <p>{t.noWork}</p>}
       </div>
       {matchingProjects.length > workLimit && <Button className="solid-button expand-button" aria-controls="works-grid" aria-expanded={showWork} onClick={toggleWorks}>{showWork ? t.showLess : `${t.showAll} (${matchingProjects.length})`}</Button>}
     </PortfolioSection>,
-    cv:<PortfolioSection id="cv" {...edit('cvSection')}>
-      <div className="section-heading section-heading-download"><h2 {...edit('cvHeading')}>{copy('cv')}</h2><DocumentLink href={data.links.cvPdf} title="Bowen-Liu-CV.pdf" {...edit('cvDownload')}>{copy('cvDownloadLabel') || t.cvPdf}</DocumentLink></div>
+    cv:<PortfolioSection lang={lang} id="cv" {...edit('cvSection')}>
+      <div className="section-heading section-heading-download"><SectionHeading section="cv" {...edit('cvHeading')}>{copy('cv')}</SectionHeading><DocumentLink href={data.links.cvPdf} title="Bowen-Liu-CV.pdf" {...edit('cvDownload')}>{copy('cvDownloadLabel') || t.cvPdf}</DocumentLink></div>
       <div className="timeline" {...edit('cvList')}>
         {['experience','education','project','skills'].map((kind) => {
           const rows = publicItems(data.timeline).filter((item) => item.kind === kind);
@@ -487,23 +692,23 @@ function Site({ data, interactive, touchPreview }) {
           return <div className="timeline-block" key={kind}><h3 className="mono timeline-label">{t[kind]}</h3><div>
             {rows.map((item) => <div className="timeline-row" key={item.id} {...edit(`timeline.${item.id}.row`)}>
               <div className="mono record-year">{item.date}</div>
-              <div><h4 {...edit(`timeline.${item.id}.title`)}>{localized(item.title,lang)}</h4><p>{localized(item.place,lang)}</p>{localized(item.description,lang) && <p className="record-note">{localized(item.description,lang)}</p>}<Tags ids={item.tagIds} data={data} lang={lang} /></div>
-              <External href={item.url} className="icon-link" aria-label={localized(item.place,lang)}><ArrowUpRight size={19} /></External>
+              <div><h4 {...edit(`timeline.${item.id}.title`)}><RecordTitle item={item} lang={lang}/></h4><p>{localized(item.place,lang)}</p>{localized(item.description,lang) && <p className="record-note">{localized(item.description,lang)}</p>}<Tags ids={item.tagIds} data={data} lang={lang} /><RecordWorks origin={'timeline.'+item.id} data={data} lang={lang} t={t} /></div>
+              <TimelineLinks item={item} lang={lang} />
             </div>)}
           </div></div>;
         })}
       </div>
     </PortfolioSection>,
-    credits:<PortfolioSection id="credits" {...edit('creditsSection')}>
-      <div className="section-heading"><h2 {...edit('creditsHeading')}>{copy('credits')}</h2><External href={data.links.orcid} className="inline-link orcid-section">ORCID <ArrowUpRight size={16}/></External></div>
+    credits:<PortfolioSection lang={lang} id="credits" {...edit('creditsSection')}>
+      <div className="section-heading"><SectionHeading section="credits" {...edit('creditsHeading')}>{copy('credits')}</SectionHeading><External href={data.links.orcid} className="inline-link orcid-section">ORCID <ArrowUpRight size={16}/></External></div>
       <ToggleGroup className="credit-filters" type="single" value={categories.includes(filter) ? filter : 'all'} onValueChange={(value) => { if (value) void fadeCredits(() => { setFilter(value); setShowCredits(false); }); }} aria-label={copy('credits')} {...edit('creditsFilter')}>
         {['all', ...categories].map((key) => <ToggleGroupItem className="filter" value={key} key={key}>{t[key]}</ToggleGroupItem>)}
       </ToggleGroup>
       <div className="credit-list" ref={creditListRef} {...edit('creditsList')} aria-live="polite">
         {(showCredits ? filtered : filtered.slice(0,creditLimit)).map((item) => <article className="credit-row" key={item.id} {...edit(`credits.${item.id}.row`)}>
           <div className="record-year mono">{item.year}</div>
-          <div><h3 {...edit(`credits.${item.id}.title`)}>{localized(item.title,lang)}</h3><p>{[localized(item.venue,lang),localized(item.role,lang)].filter(Boolean).join(' · ')}</p><Tags ids={item.tagIds} data={data} lang={lang} /></div>
-          <External href={item.url || item.sources?.[0]?.url} className="icon-link" aria-label={`${t.links} · ${localized(item.title,lang)}`}><ArrowUpRight size={19} /></External>
+          <div><h3 {...edit(`credits.${item.id}.title`)}><RecordTitle item={item} lang={lang}/></h3><p>{[item.period,localized(item.venue,lang),localized(item.role,lang)].filter(Boolean).join(' · ')}</p><Tags ids={item.tagIds} data={data} lang={lang} /><RecordWorks origin={'credits.'+item.id} data={data} lang={lang} t={t} /></div>
+          <External href={item.url || item.sources?.[0]?.url} className="icon-link" aria-label={`${t.links} · ${recordName(item,lang)}`}><ArrowUpRight size={19} /></External>
         </article>)}
         {!filtered.length && <p>{t.noCredits}</p>}
       </div>
@@ -517,11 +722,11 @@ function Site({ data, interactive, touchPreview }) {
     <a className="skip" href="#main">{t.skip}</a>
     <header className="topbar">
       <div className="site-width header-inner">
-        <a className="brand" href="#top" aria-label={t.back} {...edit('brand')}><Mark /><span>{copy('name')}</span></a>
+        <a className="brand" href={route?baseURL.href:"#top"} aria-label={route?t.home:t.back} {...edit('brand')}><Mark /><span>{copy('name')}</span></a>
         <nav className="primary-nav" aria-label={t.navigation} {...edit('nav')}>
           {actualSections.map((id) => {
             const label = copy(navLabels[id]);
-            return <a key={id} href={`#${id}`} aria-current={selected === id ? 'location' : undefined}>
+            return <a key={id} href={new URL(id+'/',baseURL).href} data-section={route ? undefined : id} aria-current={route ? (route.split('/')[0]===id ? 'page' : undefined) : selected===id ? 'location' : undefined}>
               <span>{label}</span>
               <span className="nav-label-active" aria-hidden="true">{label}</span>
             </a>;
@@ -541,7 +746,7 @@ function Site({ data, interactive, touchPreview }) {
       </div>
     </header>
     <main className="site-width" id="main">
-      <section className="hero" aria-labelledby="hero-name" {...edit('hero')}>
+      {!route && <section className="hero" aria-labelledby="hero-name" {...edit('hero')}>
         <div className="hero-copy">
           <p className="hero-label mono" {...edit('heroLabel')}><span aria-hidden="true" />{copy('descriptor')}</p>
           <h1 id="hero-name" {...edit('heroName')}>{copy('name')}</h1>
@@ -553,9 +758,13 @@ function Site({ data, interactive, touchPreview }) {
           </div>
         </div>
         <HeroArt edit={edit} item={heroProject} data={data} t={t} lang={lang} />
-      </section>
-      {actualSections.map((id) => <React.Fragment key={id}>{content[id]}</React.Fragment>)}
+      </section>}
+      {pageProject ? <ProjectDetail standalone item={pageProject} data={data} lang={lang} t={t}/> :
+        (route ? [route] : actualSections).map((id) => <React.Fragment key={id}>{content[id]}</React.Fragment>)}
     </main>
+    {linkedProject && <Dialog defaultOpen onOpenChange={open=>{ if(!open) closeLinkedProject(); }}>
+      <ProjectDetail item={linkedProject} data={data} lang={lang} t={t} />
+    </Dialog>}
     <footer className="footer" {...edit('footer')}>
       <div className="site-width footer-inner">
         <div><Mark /><span>{copy('footer')}</span></div>
@@ -568,7 +777,7 @@ function Site({ data, interactive, touchPreview }) {
   </div>;
 }
 
-const previewSession = new URLSearchParams(location.search).get('session');
+const previewSession = frameSession || new URLSearchParams(location.search).get('session');
 function notifyPreview(type) {
   if (previewMode) parent.postMessage({ type,session:previewSession },location.origin);
 }
@@ -600,6 +809,8 @@ function App() {
   const [touchPreview,setTouchPreview] = useState(false);
   useEffect(() => {
     let hasPreview = false;
+    let stop;
+    let disposed=false;
     const receive = (event) => {
       if (previewMode && event.origin === location.origin && event.source === parent && event.data?.type === 'lbw-preview' && (event.data.session ?? null) === previewSession) {
         hasPreview = true;
@@ -613,14 +824,26 @@ function App() {
       window.addEventListener('message', receive);
       notifyPreview('lbw-ready');
     }
-    loadContent().then((initial) => { if (!hasPreview) setData(initial); }).catch(() => {
+    loadContent().then((initial) => {
+      if(disposed)return;
+      if(!hasPreview)setData(initial);
+      if(!previewMode)stop=followLocalChanges(localRevision,async()=>{
+        const next=await loadContent();
+        if(disposed)return;
+        if(projectId&&!next.projects.some(p=>p.id===projectId))location.replace(new URL('work/',baseURL));
+        else setData(next);
+      });
+    }).catch(() => {
       if (hasPreview) return;
+      delete document.documentElement.dataset.boot;
       setError('The portfolio could not load. / 無法載入作品集。');
       notifyPreview('lbw-preview-error');
     });
-    return () => window.removeEventListener('message', receive);
+    return () => {disposed=true;stop?.();window.removeEventListener('message', receive)};
   }, []);
+  if (error && document.getElementById('prerender') && !previewMode) return null;
   if (error) return <main className="loading"><p>{error}</p><a href={baseURL.href}><ArrowLeft size={16} /> Reload / 重新載入</a></main>;
+  if (!data && document.getElementById('prerender')) return null;
   if (!data) return <p className="loading" role="status">Loading portfolio…</p>;
   const site = <Site data={data} interactive={interactive} touchPreview={touchPreview} />;
   return previewMode ? <PreviewBoundary data={data}>{site}</PreviewBoundary> : site;

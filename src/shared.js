@@ -1,17 +1,17 @@
+import { checkContent } from './content.js';
+export { checkContent, publicItems, projectImages, sections } from './content.js';
 import { localized } from './locale.js';
 export { localized };
-export const sections = ['work', 'cv', 'credits'];
 export const kinds = ['publication', 'exhibition', 'talk', 'workshop', 'award', 'other'];
 export const modes = { serif: 'var(--serif)', sans: 'var(--sans)', mono: 'var(--mono)' };
 export const bilingual = (en = '', zh = '') => ({ en, zh });
-export const publicItems = (items) => items.filter((item) => !item.draft);
-export function projectImages({ image, gallery }) {
-  const images = Array.isArray(gallery) ? gallery : [];
-  return [...new Set((images.includes(image) ? images : [image, ...images]).filter(Boolean))];
-}
-export const baseURL = new URL(location.pathname.endsWith('/admin/') || location.pathname.endsWith('/admin/index.html') ? '../' : './', location.href);
+const pageRoot = globalThis.document?.documentElement?.dataset.root;
+export const baseURL = new URL(pageRoot || (/\/admin\/(index\.html)?$/.test(location.pathname) ? '../' : './'),location.href);
+export const projectURL = id=>new URL('work/'+encodeURIComponent(id)+'/',baseURL).href;
 export const contentURL = new URL('content/site.json', baseURL);
-export const previewMode = new URLSearchParams(location.search).get('preview') === '1' && window.parent !== window;
+// The named editor iframe stays connected when following internal links.
+export const frameSession=globalThis.window?.frameElement?.getAttribute('name')?.match(/^lbw-preview-([a-z0-9-]+)$/)?.[1];
+export const previewMode = (Boolean(frameSession)||new URLSearchParams(location.search).get('preview') === '1') && window.parent !== window;
 
 export const elementNames = {
   brand: '頁首姓名與標誌', nav: '導覽欄', language: '語言切換按鈕',
@@ -55,22 +55,6 @@ export function safeURL(value, purpose = 'link') {
     if (url.protocol === 'https:' || (url.origin === location.origin && url.protocol === 'http:')) return url.href;
   } catch { return undefined; }
   return undefined;
-}
-
-export function checkContent(data) {
-  if (!data || data.version !== 1) throw new Error('網站內容版本不相容');
-  for (const key of ['text', 'theme', 'links', 'elements']) {
-    if (!data[key] || typeof data[key] !== 'object' || Array.isArray(data[key])) throw new Error(`缺少設定 ${key}`);
-  }
-  for (const key of ['sections', 'projects', 'timeline', 'credits', 'tags']) {
-    if (key === 'tags' && data[key] == null) continue;
-    if (!Array.isArray(data[key])) throw new Error(`缺少清單 ${key}`);
-    if (key === 'sections') continue;
-    if (data[key].some((item) => !item || typeof item.id !== 'string' || !/^[\w-]+$/.test(item.id)) ||
-        new Set(data[key].map((item) => item.id)).size !== data[key].length) throw new Error(`清單識別碼有誤 ${key}`);
-  }
-  const pageSections = data.sections.filter((section) => sections.includes(section));
-  return pageSections.length === data.sections.length ? data : { ...data, sections:pageSections };
 }
 
 export async function loadContent() {

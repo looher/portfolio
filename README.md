@@ -16,6 +16,16 @@
 
 公開網站可切換英文、繁體中文與簡體中文。編輯器中的簡體欄位可單獨填寫。留空時，網站會將繁體內容轉為簡體。
 
+## 關聯作品、展覽與發表
+
+在「作品」「履歷」或「成果」展開一筆資料，使用「關聯項」搜尋並勾選。每一對關聯只儲存一次，可從兩端修改。作品可連到不同展期的展覽、論文、履歷及其他作品。展覽場次可填獨立展期。論文填 DOI 網址，影片填播放網址，其他資料放在作品的「佐證連結」。作品可用 `?project=作品ID` 直接開啟，草稿不會顯示。
+
+「待補圖」表示作品暫用共用白圖。上傳該作品的封面或一組圖片即可替換，請勿替換共用 SVG 檔。「待補片」在填入有效連結後自動隱藏。這些標記會隨公開內容顯示，若需暫時隱藏整件作品可勾選「只保留於草稿」。
+
+首次部署前先匯出草稿、核對遠端變更，執行 `npm run build`，將新版程式與完整 `docs/`（含白圖與 1200 × 630 分享圖）一併部署。日後編輯器發佈會同步更新內容、附件、受影響的靜態頁及網站地圖，撤下作品時也會刪除其靜態頁。
+
+首頁保留同頁捲動與作品彈窗。獨立連結為 `/work/`、`/cv/`、`/credits/` 及 `/work/作品ID/`。預渲染由 `scripts/prerender.mjs` 和 `src/static-pages.js` 產生，僅涵蓋公開內容。保留首頁模板的 metadata、content 邊界註釋，編輯器會用來更新靜態頁。使用 `npm run preview` 驗證建置後的子頁。
+
 ## 本機開發
 
 ```sh
@@ -42,20 +52,20 @@ npm run build
 ```sh
 npm ci
 npm run check:fonts
-npm test
 npm run build
+npm test
 cmp public/content/site.json docs/content/site.json
 npm run preview -- --port 4197 --strictPort
 ```
 
 開發與建置前會自動讀取完整字型檔的字元映射，與 CSS 的 unicode-range 取交集，檢查變數字重，更新 src/font-coverage.json 並檢查公開文案。不得手改生成表。編輯器在提交前會再次核對合併後的文字。更換字型時同時更新 src/fonts.js、scripts/fonts.mjs、CSS、版本鎖及授權。連同建置後的 docs 一併交付。
 
-安裝 Ego Lite 的電腦可在另一個終端機執行 `ego-browser skill`。按當前指南取得自己的 page 後，使用 `ego-browser nodejs` 載入 tests/browser.mjs 並執行 `await regression(page,4197)`。此測試只連線本機預覽，檢查三語、斷點兩側、錨點、語言切換與鍵盤。另在編輯器測試手機欄位留空、預覽頁尾、匯入舊檔和還原快照。實際發佈須先核對最新遠端和使用者授權。
+安裝 Ego Lite 的電腦可在另一個終端機執行 `ego-browser skill`。按當前指南取得自己的 page 後，使用 `ego-browser nodejs` 載入 tests/browser.mjs 並執行 `await regression(page,4197)`。此測試只連線本機預覽，檢查三語、斷點兩側、錨點、語言切換與鍵盤。執行 `await viewerRegression(page,4197)` 核對 Chrome 全屏看圖的可視範圍。另在編輯器測試手機欄位留空、預覽頁尾、匯入舊檔和還原快照。實際發佈須先核對最新遠端和使用者授權。
 
 ### 作品圖片（2026-12-13）
 
 - 現有 128 張作品圖的公開路徑及封面、圖集順序保持不變。src/works-manifest.json 記錄分級圖，瀏覽器依顯示寬度及像素密度選用 768、1152 或 1600px，尺寸小於該檔時不放大。網頁版以高品質 AVIF 為主，按圖使用 WebP 或 PNG。WebP 相容圖在 public/media/works/，分級圖在 public/media/responsive/。
-- 要重建同一批圖時使用 npm ci、npm run images、npm test、npm run build。圖片指令額外需要工作區原有的「Figma 原圖/圖片對照.json」及其對應原件。普通建置直接用已生成的圖片。切勿從壓縮版反覆轉檔。舊檔如需清理，先比對清單及使用中的網址。
+- 要重建同一批圖時使用 npm ci、npm run images、npm run build、npm test。圖片指令額外需要工作區原有的「Figma 原圖/圖片對照.json」及其對應原件。普通建置直接用已生成的圖片。切勿從壓縮版反覆轉檔。舊檔如需清理，先比對清單及使用中的網址。
 - 編輯器上傳封面或圖集時會在瀏覽器產生縮圖和最多三檔網頁圖，發佈時會一併提交。動畫保留原檔，外部網址保留原連結。請自行保留原始母檔。一般預覽圖盡量控制在 50–150 KB，較大圖片在 500 KB 以內。上傳和發佈前先檢查文字與色彩，母檔另存於網站以外。
 
 域名、DNS、HTTPS 和舊站遷移見 [DOMAIN.md](DOMAIN.md)。

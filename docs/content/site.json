@@ -12,9 +12,9 @@
       "zhHans": "艺术家、研究者与设计师"
     },
     "intro": {
-      "en": "Generative art, installation and visual experiments at the intersection of technology and cultural heritage.",
-      "zh": "以生成藝術、裝置與視覺實驗，探索科技與文化傳承的交會。",
-      "zhHans": "通过生成艺术、装置和视觉实验，探索科技与文化传承的交汇。"
+      "en": "Exploring the possibilities of art and technology through generative art, installation and visual experiments.",
+      "zh": "透過生成藝術、裝置與視覺實驗，探索科技與藝術的可能性。",
+      "zhHans": "通过生成艺术、装置和视觉实验，探索科技与艺术的可能性。"
     },
     "work": {
       "en": "Selected Work",
@@ -83,7 +83,7 @@
     "panel": "#eae6de",
     "heading": "serif",
     "body": "sans",
-    "maxWidth": 1512,
+    "maxWidth": 1824,
     "columns": "adaptive",
     "motion": true,
     "workLimit": 6,
@@ -93,8 +93,8 @@
   },
   "elements": {},
   "sections": [
-    "cv",
     "work",
+    "cv",
     "credits"
   ],
   "projects": [
@@ -142,6 +142,833 @@
       }
     },
     {
+      "id": "cradle-installation",
+      "title": {
+        "zh": "成功的搖籃",
+        "en": "Cradle of Success"
+      },
+      "year": "2025–2026",
+      "role": {
+        "zh": "藝術家、技術負責人",
+        "en": "Artist and technical lead"
+      },
+      "summary": {
+        "zh": "觀眾選擇一張嬰兒照片和一件玩具。生成式 AI 據此推演孩子從童年到老年的樣貌，並把預言印成一張簽紙。觀眾把簽紙繫在木架上，一連串對未來的想像也逐漸顯露出職業與性別的成見。\n\n藝術指導為 RAY LC。劉博文負責技術實現，參與生成影像及簽紙製作。",
+        "en": "Visitors choose a baby photograph and a toy. A generative model imagines the child at different ages and prints a fortune on a strip of paper. As visitors tie these fortunes to a wooden frame, patterns of gender and occupational bias emerge.\n\nArt direction by RAY LC. Bowen Liu led the technical implementation and worked on the generated imagery and printed fortunes."
+      },
+      "url": "https://recfreq.wordpress.com/portfolio/cradle-of-success/",
+      "sources": [],
+      "category": {
+        "en": "Artworks",
+        "zh": "藝術作品"
+      },
+      "tagIds": [
+        "artwork"
+      ],
+      "image": "media/uploads/f88cc59e5b65592c36d12033af2e40da.webp",
+      "gallery": [
+        "media/uploads/f88cc59e5b65592c36d12033af2e40da.webp",
+        "media/uploads/69a6a280acca5a36fa984b1e68ed46ea.webp",
+        "media/uploads/559bca09f9fc2ce9f7a4fb352c33f516.webp",
+        "media/uploads/0436c9e4b0f6de24f7a96a6407b38d59.webp",
+        "media/uploads/4db02983323a1b097b8106e960268980.webp",
+        "media/uploads/0857a6d9fa9a4908fde2587ad79808a7.webp",
+        "media/uploads/6f2ba4053464b16d2ebc62c47c3d3dce.webp",
+        "media/uploads/c99b1fae91a613d0ea3a18f8d43d8b20.webp"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      },
+      "draft": false,
+      "alt": {
+        "zh": "成功的搖籃，木架、籤紙與互動裝置",
+        "en": "Cradle of Success — Wooden frame, printed fortunes and interactive installation"
+      },
+      "imageSets": {
+        "media/uploads/f88cc59e5b65592c36d12033af2e40da.webp": {
+          "width": 4040,
+          "height": 2698,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/cb42e941031872c5e7cdac95675e4b8f.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/3e55dc51c034fcc4817aa470d6e27131.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/f88cc59e5b65592c36d12033af2e40da.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/b3cb23c8215bdb2c92cfb881b98c5823.webp"
+        },
+        "media/uploads/69a6a280acca5a36fa984b1e68ed46ea.webp": {
+          "width": 3888,
+          "height": 2597,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/282b3f24f13d76b7408fd3ded2a2cffa.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/7b2b0ec8854da5968be1cafab86d4a84.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/69a6a280acca5a36fa984b1e68ed46ea.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/77585d2250a725a6cc2a4998e4f5130a.webp"
+        },
+        "media/uploads/559bca09f9fc2ce9f7a4fb352c33f516.webp": {
+          "width": 3943,
+          "height": 2634,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/cd5ac02fd57813cb64f8fe60f74a4b63.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/1ab984d212fca6930013e1e06fec284c.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/559bca09f9fc2ce9f7a4fb352c33f516.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/3de8843cc84ed8108726244e0a0ac8bd.webp"
+        },
+        "media/uploads/0436c9e4b0f6de24f7a96a6407b38d59.webp": {
+          "width": 4240,
+          "height": 2832,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/6c0201f068016fd8bc6adc92b6a81e31.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/db89825d5b4f42e73b35f18f9d8c5f07.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/0436c9e4b0f6de24f7a96a6407b38d59.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/75e9c188a7ce3748b91fb57b1b12fb51.webp"
+        },
+        "media/uploads/4db02983323a1b097b8106e960268980.webp": {
+          "width": 4240,
+          "height": 2832,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/d2feca38e2246fb873286e905ba26540.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/6311fc3d15766fc7762308adc67294a3.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/4db02983323a1b097b8106e960268980.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/d8044884d36bb6407c736a6ce0f8ef19.webp"
+        },
+        "media/uploads/0857a6d9fa9a4908fde2587ad79808a7.webp": {
+          "width": 3414,
+          "height": 2280,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/e57fcbdf440703be464c5977688eea60.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/42a577fc3411c601b0a6f4e924b6c010.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/0857a6d9fa9a4908fde2587ad79808a7.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/0e963c964cc34054ec322c22b5c1a071.webp"
+        },
+        "media/uploads/6f2ba4053464b16d2ebc62c47c3d3dce.webp": {
+          "width": 4240,
+          "height": 2832,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/c9b971c354bc54d08532babb717a1006.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/ea352356c47821a4ae62216f306b3104.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/6f2ba4053464b16d2ebc62c47c3d3dce.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/d18c15d6dbdb16395a7cb6e1123a68fb.webp"
+        },
+        "media/uploads/c99b1fae91a613d0ea3a18f8d43d8b20.webp": {
+          "width": 2777,
+          "height": 4158,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/0c8e8eb389186a9118e4b0ed2834be4f.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/e8cd315d5ed11c52280d72c6b3ada72d.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/c99b1fae91a613d0ea3a18f8d43d8b20.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/5d6408d947b60b8f074c6c0797fd0bd5.webp"
+        }
+      }
+    },
+    {
+      "id": "shadows-gmap",
+      "title": {
+        "zh": "秀木",
+        "en": "Graceful Wood"
+      },
+      "year": "2025",
+      "role": {
+        "zh": "影像導演、生成式 AI 影像創作",
+        "en": "Video director and generative AI video artist"
+      },
+      "summary": {
+        "zh": "通過生成式 AI工具探索節奏與圖像的動態關係。影像在韓國光州 G.MAP 建築外立面展出。由 AI 負責剪輯。",
+        "en": "Exploring the dynamic relationship between rhythm and image through generative AI tools. The video is exhibited on the facade of G.MAP in Gwangju, South Korea. Video editing by AI."
+      },
+      "url": "https://youtu.be/SACAnKOgSgU",
+      "sources": [],
+      "category": {
+        "en": "Artworks",
+        "zh": "藝術作品"
+      },
+      "tagIds": [
+        "artwork"
+      ],
+      "image": "media/uploads/4b1678a371c95b4710ae5f5ac2645615.webp",
+      "gallery": [
+        "media/uploads/4b1678a371c95b4710ae5f5ac2645615.webp",
+        "media/uploads/aeb4c4d0c314d7444e9713b3f753e24d.webp",
+        "media/uploads/800b47e5c3352ca367a6195548dabe2a.webp",
+        "media/uploads/fb50a3f2b3a1826dd3e64a8dee4724c7.webp",
+        "media/uploads/343700411850d1e5589c644f3b0e52e5.webp",
+        "media/uploads/7b33ef9b26c114c5623cd3a002cbfd55.webp"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      },
+      "draft": false,
+      "alt": {
+        "zh": "Shadows of Our Actions，光州 G.MAP 的夜間投影",
+        "en": "Shadows of Our Actions — Night projections at G.MAP in Gwangju"
+      },
+      "imageSets": {
+        "media/uploads/4b1678a371c95b4710ae5f5ac2645615.webp": {
+          "width": 3840,
+          "height": 840,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/e595f9f090f1373b81e5caa03b42d1a6.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/794f31949a6f6ef4464b93d5316e967b.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/4b1678a371c95b4710ae5f5ac2645615.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/cd14f35edbc40ca76910c2fb33b8e121.webp"
+        },
+        "media/uploads/aeb4c4d0c314d7444e9713b3f753e24d.webp": {
+          "width": 3840,
+          "height": 840,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/3da1ee37833161ec6a54ca8f19ffd77f.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/ef58a8066985a6fb3d0d9ca0eba19110.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/aeb4c4d0c314d7444e9713b3f753e24d.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/d142f572a78381f21ec4a6025fd61bca.webp"
+        },
+        "media/uploads/800b47e5c3352ca367a6195548dabe2a.webp": {
+          "width": 3840,
+          "height": 840,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/3b4a0e8a86fd597ae86694bb5095f8c7.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/03e8b54d5284bc33ff097a51f7dfc323.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/800b47e5c3352ca367a6195548dabe2a.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/55c712053d33b8e725222c3df5799196.webp"
+        },
+        "media/uploads/fb50a3f2b3a1826dd3e64a8dee4724c7.webp": {
+          "width": 3840,
+          "height": 840,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/a0f6d3180cabd4a75d3ab312dc923c3e.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/5721baad7df78fd58d0d0f85e8073360.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/fb50a3f2b3a1826dd3e64a8dee4724c7.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/e7399f5b44d6c17af587b24f07042f96.webp"
+        },
+        "media/uploads/343700411850d1e5589c644f3b0e52e5.webp": {
+          "width": 3840,
+          "height": 840,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/60f8cce1e1e63613a16752a3cd2c8b7a.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/10fa5390593f84461241a4aa115b892b.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/343700411850d1e5589c644f3b0e52e5.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/9892e1a8583e76e812160605f71bee9b.webp"
+        },
+        "media/uploads/7b33ef9b26c114c5623cd3a002cbfd55.webp": {
+          "width": 3840,
+          "height": 840,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/ae180b0cdb2676c4450efcf4b74285ac.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/fba139d4000cfd301591574e6c916ef7.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/7b33ef9b26c114c5623cd3a002cbfd55.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/2c3a896847e8d13428294b79057e90f4.webp"
+        }
+      }
+    },
+    {
+      "id": "unrestrained-emotions",
+      "title": {
+        "zh": "難卻",
+        "en": "Unrestrained Emotions",
+        "zhHans": "难却"
+      },
+      "year": "2026",
+      "role": {
+        "zh": "藝術家",
+        "en": "Artist"
+      },
+      "summary": {
+        "zh": "人工智能生成視頻\n\n隨機數所產生的變化，是否契合人對事物變化的印象？\n視頻通過提取、處理人工智能生成圖像相鄰幀之間的變化，對上述問題進行探索。",
+        "en": "AI-generated video\n\nDo the changes produced by random numbers correspond to our impressions of how things change?\nThe video explores this question by isolating and processing the differences between successive frames of AI-generated imagery.",
+        "zhHans": "人工智能生成视频\n\n随机数所产生的变化，是否契合人对事物变化的印象？\n视频通过提取、处理人工智能生成图像相邻帧之间的变化，对上述问题进行探索。"
+      },
+      "url": "https://www.youtube.com/watch?v=ydziQDYRtJE",
+      "sources": [
+        {
+          "label": "第四届遵义海龙屯国际影像文化周",
+          "url": "https://mp.weixin.qq.com/s/J8IWM4SY4FaXjsiBC8j2CQ"
+        }
+      ],
+      "category": {
+        "en": "Artworks",
+        "zh": "藝術作品"
+      },
+      "tagIds": [
+        "artwork"
+      ],
+      "image": "media/uploads/887d1c2cf970555146594e448745da51.webp",
+      "gallery": [
+        "media/uploads/887d1c2cf970555146594e448745da51.webp",
+        "media/uploads/16f9e2c91e2b557db0a7ee39b69e887e.webp",
+        "media/uploads/d5131286d34305af76ad67c4c9dff2dd.webp",
+        "media/uploads/a6c253fce456f1ba1c7163b7a4484c0d.webp",
+        "media/uploads/f425e82ce65ee059a1d3c6011d0ee7b0.webp"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      },
+      "draft": false,
+      "alt": {
+        "zh": "難卻，生成影像中的花朵與紋理",
+        "en": "Unrestrained Emotions — Flowers and textures in the generated imagery"
+      },
+      "imageSets": {
+        "media/uploads/887d1c2cf970555146594e448745da51.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/be1d7b7fb74103b1114f7e5a9ff3206d.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/68edc08136a39af77469eb8bb0bef024.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/887d1c2cf970555146594e448745da51.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/d7f517334b7c4d3b3669b687da5a1346.webp"
+        },
+        "media/uploads/16f9e2c91e2b557db0a7ee39b69e887e.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/18d50f9f4a95824bb78a1735841e2f00.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/77a9abd7f67e7ee0bfe99da1a7905a1a.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/16f9e2c91e2b557db0a7ee39b69e887e.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/6ad12eb0c7a1f2f0dde0fee1462d3841.webp"
+        },
+        "media/uploads/d5131286d34305af76ad67c4c9dff2dd.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/7027c6c8272dbff9c532dbd59e044483.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/c051dc3a0e57916fba27c01998f28f10.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/d5131286d34305af76ad67c4c9dff2dd.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/832d2cde5c13e289a3dfa7ff345f5bd2.webp"
+        },
+        "media/uploads/a6c253fce456f1ba1c7163b7a4484c0d.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/eae81cb7ec98a8ec377f69a884ef56ca.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/2612e09fd0d9617b6f84e0ad56b2433c.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/a6c253fce456f1ba1c7163b7a4484c0d.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/6048e34d9ee59ed46302229fccabedd5.webp"
+        },
+        "media/uploads/f425e82ce65ee059a1d3c6011d0ee7b0.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/3043d3483f9d3c008be21d6c18707cbc.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/fd04edd749c9391bea21e962f5f2d0ee.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/f425e82ce65ee059a1d3c6011d0ee7b0.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/c7c33fbf5f145d9a55610532d47d48e3.webp"
+        }
+      }
+    },
+    {
+      "id": "nonhumotion-3",
+      "title": {
+        "zh": "非人之感 3.0 · 賽博引力",
+        "en": "NONHUMOTION 3.0 Cyber Gravity"
+      },
+      "year": "2026",
+      "role": {
+        "zh": "機械臂控制與編程",
+        "en": "Robotic arm control and programming"
+      },
+      "summary": {
+        "zh": "在香港蒙德里安酒店的街角展廳，機械臂與舞者在投影之間交替引導彼此的動作。劉博文與 LCM 合作完成裝置與機械臂運動，並參與投影及燈光設置、現場排練與影像製作。",
+        "en": "At The Corner Shop in Hong Kong, robotic arms and a dancer take turns leading movements against a projected backdrop. Bowen Liu worked with LCM on installation and robotics and contributed to the projection and lighting setup, rehearsals and video production."
+      },
+      "url": "https://www.thecornershophk.com/portfolio-collections/past/untitled-project-3005cc",
+      "sources": [
+        {
+          "label": "Studio for Narrative Spaces",
+          "url": "https://recfro.github.io/nonhumotion-rain/"
+        }
+      ],
+      "category": {
+        "en": "Artworks",
+        "zh": "藝術作品"
+      },
+      "tagIds": [
+        "artwork"
+      ],
+      "image": "media/uploads/3598f51d148bafc72e8dff2f7d0f0536.webp",
+      "gallery": [
+        "media/uploads/3598f51d148bafc72e8dff2f7d0f0536.webp",
+        "media/uploads/5ee2181b6abc8d02749b0a8720cd684d.webp",
+        "media/uploads/a82c70432bd0693419e2d4acff1227a5.webp",
+        "media/uploads/1a1bc765486ff6a2c7007bd7d612a708.webp",
+        "media/uploads/2af2e2c7912e790d8243f6270414b797.webp",
+        "media/uploads/a27ba50df588b25292f922e5e756743e.webp"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      },
+      "draft": false,
+      "alt": {
+        "zh": "非人之感 3.0 · 賽博引力，街角展廳的櫥窗與投影",
+        "en": "NONHUMOTION 3.0 Cyber Gravity — Gallery windows and projections at The Corner Shop"
+      },
+      "imageSets": {
+        "media/uploads/3598f51d148bafc72e8dff2f7d0f0536.webp": {
+          "width": 2400,
+          "height": 1350,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/ac2405e85c20fd0da890b0b9079b725d.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/ee47677684a770d52a44498f9511d44e.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/3598f51d148bafc72e8dff2f7d0f0536.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/3fef62110a0523fd0ac3e7d669ef23ae.webp"
+        },
+        "media/uploads/5ee2181b6abc8d02749b0a8720cd684d.webp": {
+          "width": 3000,
+          "height": 2000,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/701e571ece2ead34408c0e1d5036bdc4.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/897dcf4ddc721deab7f24e2ccfa78ddf.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/5ee2181b6abc8d02749b0a8720cd684d.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/ec72d8fd6c00a33f795e9e248611ae7e.webp"
+        },
+        "media/uploads/a82c70432bd0693419e2d4acff1227a5.webp": {
+          "width": 3000,
+          "height": 2000,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/8e6fb32a7ba865aa00acd49cc8b24a8a.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/4bb1b9562e842ab6e39b5aa34880574f.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/a82c70432bd0693419e2d4acff1227a5.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/53a29ecc6f7eac2620719b2145685a54.webp"
+        },
+        "media/uploads/1a1bc765486ff6a2c7007bd7d612a708.webp": {
+          "width": 3000,
+          "height": 2000,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/498d949dcb80decda91e61765b868b85.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/441729ce988be0a366182158e104238c.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/1a1bc765486ff6a2c7007bd7d612a708.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/5da2da0695f0952212212ab8678b3e5c.webp"
+        },
+        "media/uploads/2af2e2c7912e790d8243f6270414b797.webp": {
+          "width": 3000,
+          "height": 2000,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/399539d80b5fc6a37b9686b679e44a16.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/7a9c6242111e11d2b41659da1c63c6b7.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/2af2e2c7912e790d8243f6270414b797.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/da2f85be3c3017a41f7e9ae6bf54e937.webp"
+        },
+        "media/uploads/a27ba50df588b25292f922e5e756743e.webp": {
+          "width": 2000,
+          "height": 3000,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/c058b1a297779250420e833c2014c459.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/3c74f8cd8f33cce332e7efc0e0a15e81.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/a27ba50df588b25292f922e5e756743e.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/d560f2f80b819b884f577988967a7657.webp"
+        }
+      }
+    },
+    {
+      "id": "shadows-film",
+      "title": {
+        "zh": "Shadows of Our Actions · 展覽視頻",
+        "en": "Shadows of Our Actions · Exhibition Video"
+      },
+      "year": "2025",
+      "role": {
+        "zh": "後期剪輯",
+        "en": "Post-production editor"
+      },
+      "summary": {
+        "zh": "為韓國光州 G.MAP「Orbit of Light」展覽中的《Shadows of Our Actions》製作的展覽視頻，記錄作品在展場中的光影變化。現場影像由 Seunghyuk Park 拍攝。影片時長2分26秒，由劉博文負責後期剪輯。",
+        "en": "This video documents the changing patterns of light and shadow in Shadows of Our Actions, shown in Orbit of Light at G.MAP in Gwangju, South Korea. Exhibition footage by Seunghyuk Park. Edited by Bowen Liu. Running time 2:26."
+      },
+      "url": "https://www.youtube.com/watch?v=LpZkNWez3ZI",
+      "sources": [],
+      "category": {
+        "en": "Video Production",
+        "zh": "視頻製作"
+      },
+      "tagIds": [
+        "video"
+      ],
+      "image": "media/uploads/a54ead8f78a32a83c19a69a28e1c8727.webp",
+      "gallery": [
+        "media/uploads/a54ead8f78a32a83c19a69a28e1c8727.webp",
+        "media/uploads/0ccb81a78e8882ebfdd3589e5f40d6d8.webp",
+        "media/uploads/1e56038aab279d1391f08c70ba03e9e8.webp",
+        "media/uploads/cb48b6bf8c803edce59d57cc7155712e.webp",
+        "media/uploads/2973a05fa56021a51adeeef1ccb082cb.webp",
+        "media/uploads/196a3d666dd72f7ef33bcc120cb9a69d.webp"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      },
+      "draft": false,
+      "alt": {
+        "zh": "Shadows of Our Actions · 展覽視頻，展覽視頻截圖",
+        "en": "Shadows of Our Actions · Exhibition Video — Exhibition video still"
+      },
+      "imageSets": {
+        "media/uploads/a54ead8f78a32a83c19a69a28e1c8727.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/922059a4c5b09d0dddec1134ed709e66.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/6f8e4c6422b8d2bc0a85a73e0538e4d9.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/a54ead8f78a32a83c19a69a28e1c8727.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/99eae604849cd762242205199faceb26.webp"
+        },
+        "media/uploads/0ccb81a78e8882ebfdd3589e5f40d6d8.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/80dc099235b2f12fcb80e21784e45acd.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/e4eb51f0e41725c2820d06eaee09dc4d.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/0ccb81a78e8882ebfdd3589e5f40d6d8.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/8e0d0bfc8133e7f1587643b1e08a1756.webp"
+        },
+        "media/uploads/1e56038aab279d1391f08c70ba03e9e8.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/641f7982b84806b49e40e4558bd20c70.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/6f2d19323d4dc91c8fa990193bc13ed8.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/1e56038aab279d1391f08c70ba03e9e8.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/572c0d2c55406f7c8154e9086b5e64be.webp"
+        },
+        "media/uploads/cb48b6bf8c803edce59d57cc7155712e.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/93afaccfcbfb00d38a118c295fcda41b.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/8f6fad0c4b46bcb8df07a79141379161.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/cb48b6bf8c803edce59d57cc7155712e.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/0ee80440bfa4e283526ef87c5a5b3b88.webp"
+        },
+        "media/uploads/2973a05fa56021a51adeeef1ccb082cb.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/4287d29319dcdbeb25cc420c36f6b20b.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/93a315b2e5f81f573f8fcea2fc97c59b.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/2973a05fa56021a51adeeef1ccb082cb.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/bdd65a6f5f18a29621ed4fae88d10afc.webp"
+        },
+        "media/uploads/196a3d666dd72f7ef33bcc120cb9a69d.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/3957108089feafc588062888f8441696.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/b7d3b1bb6b7356bbe3689c6c5b3e1d54.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/196a3d666dd72f7ef33bcc120cb9a69d.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/0f5e6df558f44063b72e0658a5be8c8f.webp"
+        }
+      }
+    },
+    {
       "id": "figma-28",
       "title": {
         "en": "Future Tense · Exhibition Posters",
@@ -157,14 +984,14 @@
         "en": "Visual materials designed for the exhibition “future tense” at the Hong Kong Arts Centre (HKAC), including a portrait poster and a banner poster."
       },
       "role": {
-        "en": "",
-        "zh": ""
+        "zh": "海報與橫幅設計",
+        "en": "Poster and banner design"
       },
       "alt": {
         "en": "Future Tense · Exhibition Posters",
         "zh": "未來文化遺產 · 展覽海報"
       },
-      "url": "",
+      "url": "https://hkac.org.hk/en/calendar_detail/?u=k051B7XoAMg",
       "image": "media/works/work-28-02.webp?src=figma",
       "gallery": [
         "media/works/work-28-01.webp?src=figma"
@@ -181,94 +1008,10 @@
       }
     },
     {
-      "id": "figma-15",
-      "title": {
-        "en": "Play It Again, For the Next Time",
-        "zh": "再戲其中，\n為再夢回"
-      },
-      "category": {
-        "en": "Artworks",
-        "zh": "藝術作品"
-      },
-      "year": "2024",
-      "summary": {
-        "zh": "作品是一組由藝術家的合作者叠代生成的生成式人工智能（GenAI）對夢境的解讀。作品通過一個旨在 每個「再次」生成時重新進入幻覺的AI程序，呈現出看似忠實卻實則誤導的、每次都不盡相同的夢境視覺。",
-        "en": "PLAY IT AGAIN, FOR THE NEXT TIME, are a set of Generative AI (GenAI) interpretations of the dreams of the artist iterated by his collaborators, showing seemingly faithful but deceptively different visions of the dreams from an AI process designed to hallucinate anew for each “next time.”"
-      },
-      "role": {
-        "en": "",
-        "zh": ""
-      },
-      "alt": {
-        "en": "",
-        "zh": ""
-      },
-      "url": "https://sites.google.com/view/dreamscapingborderlessjourney/artwork/play-it-again-for-the-next-time",
-      "image": "media/works/work-15-02.webp?src=figma",
-      "gallery": [
-        "media/works/work-15-01.webp?src=figma",
-        "media/works/work-15-03.webp?src=figma",
-        "media/works/work-15-04.webp?src=figma",
-        "media/works/work-15-05.webp?src=figma"
-      ],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 15 頁 · Figma 圖層 34:45",
-      "tagIds": [
-        "artwork"
-      ],
-      "layout": {
-        "ratio": "auto",
-        "fit": "cover"
-      }
-    },
-    {
-      "id": "figma-11",
-      "title": {
-        "en": "Beneath the Glaze: Mountain Forms",
-        "zh": "釉下山形"
-      },
-      "category": {
-        "en": "Artworks",
-        "zh": "藝術作品"
-      },
-      "year": "2022",
-      "summary": {
-        "zh": "作品為手工陶瓷雕塑，使用釉下彩技巧進行繪製，作品一共有三個 部分，分別對應、泉、葉、焰，主體呈綿延的山形。藏於景德鎮陶溪川。",
-        "en": "\"Beneath the Glaze: Mountain Forms\" is a handcrafted ceramic sculpture, painted using underglaze techniques. The work comprises three sections, corresponding respectively to the motifs of \"spring,\" \"leaf,\" and \"flame,\" with the main body taking the form of rolling mountain ranges. It is held in the collection of Taoxichuan in Jingdezhen."
-      },
-      "role": {
-        "en": "",
-        "zh": ""
-      },
-      "alt": {
-        "en": "Beneath the Glaze: Mountain Forms",
-        "zh": "釉下山形"
-      },
-      "url": "",
-      "image": "media/works/work-11-01.webp?src=figma",
-      "gallery": [
-        "media/works/work-11-02.webp?src=figma",
-        "media/works/work-11-03.webp?src=figma",
-        "media/works/work-11-04.webp?src=figma",
-        "media/works/work-11-05.webp?src=figma"
-      ],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 11 頁 · Figma 圖層 1:25",
-      "tagIds": [
-        "artwork"
-      ],
-      "layout": {
-        "ratio": "auto",
-        "fit": "cover"
-      }
-    },
-    {
       "id": "figma-36",
       "title": {
         "en": "A Constructed Response · Artwork Video",
-        "zh": "一種建構式回應 · 藝術品視頻"
+        "zh": "一種建構式回應 · 作品視頻"
       },
       "category": {
         "en": "Video Production",
@@ -280,18 +1023,19 @@
         "en": "This video documents the performance art piece A Constructed Response, capturing the interaction between dancers and a robotic arm along with their collaborative dance performance. Duration: 2 minutes 41 seconds. The production involved post-production editing."
       },
       "role": {
+        "zh": "後期剪輯",
+        "en": "Post-production editor"
+      },
+      "alt": {
         "en": "",
         "zh": ""
       },
-      "alt": {
-        "en": "A Constructed Response · Artwork Video",
-        "zh": "一種建構式回應 · 藝術品視頻"
-      },
       "url": "https://www.youtube.com/watch?v=vuhWzxz60K8",
-      "image": "media/works/work-36-03.webp?src=figma",
+      "image": "media/works/work-36-02.webp?src=figma",
       "gallery": [
-        "media/works/work-36-01.webp?src=figma",
         "media/works/work-36-02.webp?src=figma",
+        "media/works/work-36-03.webp?src=figma",
+        "media/works/work-36-01.webp?src=figma",
         "media/works/work-36-04.webp?src=figma",
         "media/works/work-36-05.webp?src=figma"
       ],
@@ -307,45 +1051,157 @@
       }
     },
     {
-      "id": "figma-16",
+      "id": "nonhumotion-2",
       "title": {
-        "en": "Time Crystal",
-        "zh": "時間之晶"
+        "zh": "非人之感 2.0",
+        "en": "NONHUMOTION 2.0"
       },
+      "year": "2026",
+      "role": {
+        "zh": "機械臂控制與編程",
+        "en": "Robotic arm control and programming"
+      },
+      "summary": {
+        "zh": "兩台機械臂在電子廢料之間重複祈雨般的動作。舞者靠近，辨認出自己熟悉的手勢。劉博文與 LCM 共同編排機械臂的運動，為展覽與演出編寫控制程序。",
+        "en": "Two robotic arms repeat a rain ritual among discarded electronics. A dancer approaches and recognises familiar gestures. Bowen Liu worked with LCM to develop and program the robotic movements for the installation and performance."
+      },
+      "url": "https://www.youtube.com/watch?v=2WE4oND1LMk",
+      "sources": [
+        {
+          "label": "RAY LC · NONHUMOTION 2.0",
+          "url": "https://recfreq.wordpress.com/portfolio/nonhumotion-2-0/",
+          "labelZh": "RAY LC · 非人之感 2.0"
+        },
+        {
+          "label": "Korean Cultural Center · PMQ",
+          "url": "https://www.youtube.com/watch?v=Ms5M0Nq9nnY"
+        },
+        {
+          "label": "Speculative Visions of a Post-Climate Future · Exhibition",
+          "url": "https://exhibitionarchive.github.io/kcc-post-climate-future/artwork-nonhumotion-2.html",
+          "labelZh": "氣候未來式 · 展覽"
+        }
+      ],
       "category": {
         "en": "Artworks",
         "zh": "藝術作品"
       },
-      "year": "2025",
-      "summary": {
-        "zh": "AI生成視頻，3分12秒。作品展現了相空間結構的雙重面向：鏡面振蕩被誇張呈現，而相空間則 經過了非正則變換。繼而，我們運用生成式人工智能（Stable Diffusion Deform）來闡釋此類系統 存在之於人類社會體系演化的假設性意義——正如我們從對稱步入混沌，又重返對稱。",
-        "en": "AI-generated video, 3 minutes 12 seconds. In this two-video visualization, we show the two sides of this phase space configuration, with the mirror oscillations exaggerated, and the phase space non-canonically transformed. We then employ Generative AI (Stable Diffusion Deform) to illustrate a hypothetic meaning of the existence of these systems for the evolution of human societal systems, as we move from symmetry to chaos and back to symmetry."
-      },
-      "role": {
-        "en": "",
-        "zh": ""
-      },
-      "alt": {
-        "en": "Time Crystal",
-        "zh": "時間之晶"
-      },
-      "url": "https://www.youtube.com/watch?v=XtZXnG8CxBI&t=13s",
-      "image": "media/works/work-16-03.webp?src=figma",
-      "gallery": [
-        "media/works/work-16-01.webp?src=figma",
-        "media/works/work-16-02.webp?src=figma",
-        "media/works/work-16-04.webp?src=figma",
-        "media/works/work-16-05.webp?src=figma"
-      ],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 16 頁 · Figma 圖層 34:55",
       "tagIds": [
         "artwork"
+      ],
+      "image": "media/uploads/28fba41c8bd56b9ed821779ba21302d4.webp",
+      "gallery": [
+        "media/uploads/28fba41c8bd56b9ed821779ba21302d4.webp",
+        "media/uploads/15d95cbb344c9503338c060bd2ad0b29.webp",
+        "media/uploads/2895090075fcf8dcc7b28e3b482cf1bb.webp",
+        "media/uploads/2c0ee64f0ab3a2a93355dd0425574581.webp",
+        "media/uploads/d891de7a38f1cbaa331baad590c3954a.webp"
       ],
       "layout": {
         "ratio": "auto",
         "fit": "cover"
+      },
+      "draft": false,
+      "alt": {
+        "zh": "非人之感 2.0，電子廢料間的機械臂與舞者",
+        "en": "NONHUMOTION 2.0 — Robotic arms and a dancer among electronic waste"
+      },
+      "imageSets": {
+        "media/uploads/28fba41c8bd56b9ed821779ba21302d4.webp": {
+          "width": 4240,
+          "height": 2832,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/2e0cacea92475fc5eacba970d2a4d61e.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/be499752e2353ac8db39dfd8f788ae83.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/28fba41c8bd56b9ed821779ba21302d4.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/3eb42903971c3d4c1882505bb9608c6c.webp"
+        },
+        "media/uploads/15d95cbb344c9503338c060bd2ad0b29.webp": {
+          "width": 4240,
+          "height": 2832,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/261b9e43aefb2819352c013c7a29da76.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/d10523bd9ac294465609a554bdf0aea6.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/15d95cbb344c9503338c060bd2ad0b29.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/005ceb18054b9ee33d8f5bc04196e4c1.webp"
+        },
+        "media/uploads/2895090075fcf8dcc7b28e3b482cf1bb.webp": {
+          "width": 4240,
+          "height": 2832,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/447ba8b2875b1d909bc3eb3715d8de4a.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/b41da8f5b619bea58fbbc01e9bca66da.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/2895090075fcf8dcc7b28e3b482cf1bb.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/5bd9ffb9bdacb2e6d02c9cfdf3acc775.webp"
+        },
+        "media/uploads/2c0ee64f0ab3a2a93355dd0425574581.webp": {
+          "width": 4240,
+          "height": 2832,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/16c2640767600aea72afddaf1d2a303f.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/98054506551ea534117d414c094f9455.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/2c0ee64f0ab3a2a93355dd0425574581.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/7d5bb05e67117f79ca40b9c01dbbd60b.webp"
+        },
+        "media/uploads/d891de7a38f1cbaa331baad590c3954a.webp": {
+          "width": 4240,
+          "height": 2832,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/a7f06a06f87a763458f47d4670668be1.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/cd254a1f71a56ba6a2582ec884e9fc05.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/d891de7a38f1cbaa331baad590c3954a.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/ddd2a27064a4017c037f0e99c2eaf063.webp"
+        }
       }
     },
     {
@@ -414,130 +1270,6 @@
       }
     },
     {
-      "id": "figma-5",
-      "title": {
-        "en": "Departure of Improvisation",
-        "zh": "即興的遠離"
-      },
-      "category": {
-        "en": "Artworks",
-        "zh": "藝術作品"
-      },
-      "year": "2018",
-      "summary": {
-        "zh": "本作品在聆聽《查拉圖斯特拉如是說》Op.30 TrV 176 過程中，同步采集前額葉腦電、 眼電與心電信號。將樂曲主旋律最高與最低音之間的音階數，設定為腦電數值的映射範圍， 並以每小節為單位生成一個音符。前額葉腦電對應主旋律，心電對應低音部，眼電作為附加音軌，共同構成三條獨立音軌。所有信號采集時長與樂曲等長。最終，三條腦電音軌改編為長號演奏曲，並與原曲分別置於右左聲道，配以一部1分57秒的影像共同呈現。",
-        "en": "While listening to “Also sprach Zarathustra Op.30 TrV 176,” the artist recorded prefrontal EEG, EOG, and ECG signals. The number of scales between the highest and lowest notes of the main melody determined the output range of the brain data, with each measure simplified into one note. The prefrontal EEG formed the main melody, the ECG the bass line, and the EOG an additional track—together creating three melodic layers. The recording duration matched the piece's length. These signals were transcribed into a score performed by trombone, presented as a stereo audio work (original piece in the left channel, trombone version in the right) alongside a 1-minute 57-second video."
-      },
-      "role": {
-        "en": "",
-        "zh": ""
-      },
-      "alt": {
-        "en": "Departure of Improvisation",
-        "zh": "即興的遠離"
-      },
-      "url": "",
-      "image": "media/works/work-05-02.webp?src=figma",
-      "gallery": [
-        "media/works/work-05-01.webp?src=figma",
-        "media/works/work-05-03.webp?src=figma"
-      ],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 5 頁 · Figma 圖層 1:13",
-      "tagIds": [
-        "artwork"
-      ],
-      "layout": {
-        "ratio": "auto",
-        "fit": "cover"
-      }
-    },
-    {
-      "id": "figma-6",
-      "title": {
-        "en": "Drying",
-        "zh": "幹燥"
-      },
-      "category": {
-        "en": "Artworks",
-        "zh": "藝術作品"
-      },
-      "year": "2018",
-      "summary": {
-        "zh": "婺源在地創作，劇情片，7分33秒。故事講述一位老人在獲得「優秀家庭」 獎牌後，不慎在歸途中將其遺失，隨之見證了妻子與朋友對他態度的轉變。。。",
-        "en": "A 7-minute 33-second narrative film created in Wuyuan, Jiangxi. It tells the story of an old man who loses his \"Model Family\" plaque on the way home, after which he witnesses a shift in the attitudes of his wife and friends."
-      },
-      "role": {
-        "en": "",
-        "zh": ""
-      },
-      "alt": {
-        "en": "Drying",
-        "zh": "幹燥"
-      },
-      "url": "",
-      "image": "media/works/work-06-04.webp?src=figma",
-      "gallery": [
-        "media/works/work-06-01.webp?src=figma",
-        "media/works/work-06-02.webp?src=figma",
-        "media/works/work-06-03.webp?src=figma",
-        "media/works/work-06-05.webp?src=figma"
-      ],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 6 頁 · Figma 圖層 1:15",
-      "tagIds": [
-        "artwork"
-      ],
-      "layout": {
-        "ratio": "auto",
-        "fit": "cover"
-      }
-    },
-    {
-      "id": "figma-7",
-      "title": {
-        "en": "Please Speak Fluent",
-        "zh": "請說的通暢"
-      },
-      "category": {
-        "en": "Artworks",
-        "zh": "藝術作品"
-      },
-      "year": "2019",
-      "summary": {
-        "zh": "文字的視覺秩序——其順序與大小——是否真正支配著我們的閱讀？ 而每一句都存在語病的文本，又能否意外地抵達詩意？其成品為一部長2分32秒 的影像，全部由文字構成，且其中的每一句話都帶有語病。",
-        "en": "Does the visual order of words—their sequence and size—truly govern our reading? And can a text in which every sentence is ungrammatical accidentally arrive at poetry? The final piece is a 2-minute and 32-second video, composed entirely of text, where every single line contains a deliberate grammatical flaw."
-      },
-      "role": {
-        "en": "",
-        "zh": ""
-      },
-      "alt": {
-        "en": "Please Speak Fluent",
-        "zh": "請說的通暢"
-      },
-      "url": "",
-      "image": "media/works/work-07-03.webp?src=figma",
-      "gallery": [
-        "media/works/work-07-01.webp?src=figma",
-        "media/works/work-07-02.webp?src=figma",
-        "media/works/work-07-04.webp?src=figma",
-        "media/works/work-07-05.webp?src=figma"
-      ],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 7 頁 · Figma 圖層 1:17",
-      "tagIds": [
-        "artwork"
-      ],
-      "layout": {
-        "ratio": "auto",
-        "fit": "cover"
-      }
-    },
-    {
       "id": "figma-8",
       "title": {
         "en": "Work Chant",
@@ -570,6 +1302,133 @@
       "draft": false,
       "placeholder": false,
       "notes": "作品集第 8 頁 · Figma 圖層 1:19",
+      "tagIds": [
+        "artwork"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-11",
+      "title": {
+        "en": "Beneath the Glaze: Mountain Forms",
+        "zh": "釉下山形"
+      },
+      "category": {
+        "en": "Artworks",
+        "zh": "藝術作品"
+      },
+      "year": "2022",
+      "summary": {
+        "zh": "作品為手工陶瓷雕塑，使用釉下彩技巧進行繪製，作品一共有三個 部分，分別對應、泉、葉、焰，主體呈綿延的山形。藏於景德鎮陶溪川。",
+        "en": "\"Beneath the Glaze: Mountain Forms\" is a handcrafted ceramic sculpture, painted using underglaze techniques. The work comprises three sections, corresponding respectively to the motifs of \"spring,\" \"leaf,\" and \"flame,\" with the main body taking the form of rolling mountain ranges. It is held in the collection of Taoxichuan in Jingdezhen."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "Beneath the Glaze: Mountain Forms",
+        "zh": "釉下山形"
+      },
+      "url": "",
+      "image": "media/works/work-11-01.webp?src=figma",
+      "gallery": [
+        "media/works/work-11-02.webp?src=figma",
+        "media/works/work-11-03.webp?src=figma",
+        "media/works/work-11-04.webp?src=figma",
+        "media/works/work-11-05.webp?src=figma"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 11 頁 · Figma 圖層 1:25",
+      "tagIds": [
+        "artwork"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-17",
+      "title": {
+        "en": "Clickloc",
+        "zh": "哢噠"
+      },
+      "category": {
+        "en": "Artworks",
+        "zh": "藝術作品"
+      },
+      "year": "2025",
+      "summary": {
+        "zh": "AI生成視頻，時長4分50秒。作品基於TikTok上關於環境變化的視頻內容進行 文本可視化處理。視頻左側呈現原始影像，右側則展示通過Stable Diffusion生成的 對應畫面，試圖以幽默荒誕的方式，呈現人工智能視角下的氣候變化議題。",
+        "en": "an AI-generated video, 4 minutes 50 seconds. This work visualizes text from TikTok videos about environmental change, with the original footage on the left and the Stable Diffusion-generated version on the right.It attempts to illustrate climate change from an AI perspective through a humorously absurd approach."
+      },
+      "role": {
+        "zh": "共同創作",
+        "en": "Co-creator"
+      },
+      "alt": {
+        "en": "",
+        "zh": ""
+      },
+      "url": "https://www.youtube.com/watch?v=tb_NHMeit-k&t=6s",
+      "image": "media/works/work-17-01.webp?src=figma",
+      "gallery": [
+        "media/works/work-17-01.webp?src=figma",
+        "media/works/work-17-03.webp?src=figma",
+        "media/works/work-17-02.webp?src=figma",
+        "media/works/work-17-04.webp?src=figma",
+        "media/works/work-17-05.webp?src=figma"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 17 頁 · Figma 圖層 34:65",
+      "tagIds": [
+        "artwork"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-15",
+      "title": {
+        "en": "Play It Again, For the Next Time",
+        "zh": "再戲其中，\n為再夢回"
+      },
+      "category": {
+        "en": "Artworks",
+        "zh": "藝術作品"
+      },
+      "year": "2024",
+      "summary": {
+        "zh": "作品是一組由藝術家的合作者叠代生成的生成式人工智能（GenAI）對夢境的解讀。作品通過一個旨在 每個「再次」生成時重新進入幻覺的AI程序，呈現出看似忠實卻實則誤導的、每次都不盡相同的夢境視覺。",
+        "en": "PLAY IT AGAIN, FOR THE NEXT TIME, are a set of Generative AI (GenAI) interpretations of the dreams of the artist iterated by his collaborators, showing seemingly faithful but deceptively different visions of the dreams from an AI process designed to hallucinate anew for each “next time.”"
+      },
+      "role": {
+        "zh": "參展藝術家、AI 漫畫創作",
+        "en": "Exhibiting artist and AI comics creator"
+      },
+      "alt": {
+        "en": "",
+        "zh": ""
+      },
+      "url": "https://sites.google.com/view/dreamscapingborderlessjourney/artwork/play-it-again-for-the-next-time",
+      "image": "media/works/work-15-02.webp?src=figma",
+      "gallery": [
+        "media/works/work-15-01.webp?src=figma",
+        "media/works/work-15-03.webp?src=figma",
+        "media/works/work-15-04.webp?src=figma",
+        "media/works/work-15-05.webp?src=figma"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 15 頁 · Figma 圖層 34:45",
       "tagIds": [
         "artwork"
       ],
@@ -618,6 +1477,1897 @@
       }
     },
     {
+      "id": "figma-21",
+      "title": {
+        "en": "Event Illustration Creation",
+        "zh": "活動插畫製作"
+      },
+      "category": {
+        "en": "Graphic Design",
+        "zh": "平面設計"
+      },
+      "year": "2019",
+      "summary": {
+        "zh": "為 TGC 騰訊數字文創節繪製，結合《王者榮耀》的上官婉兒與越劇元素。",
+        "en": "This illustration was created for the TGC Tencent Digital Cultural & Creative Festival, integrating the character Shangguan Wan'er from Honor of Kings with elements of Yue Opera."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "Event Illustration Creation",
+        "zh": "活動插畫製作"
+      },
+      "url": "",
+      "image": "media/works/work-21-01.webp?src=figma",
+      "gallery": [
+        "media/works/work-21-02.webp?src=figma",
+        "media/works/work-21-03.webp?src=figma",
+        "media/works/work-21-04.webp?src=figma"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 21 頁 · Figma 圖層 1:43",
+      "tagIds": [
+        "graphic"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-18",
+      "title": {
+        "en": "EMPLO · AI-generated Dance Background Video",
+        "zh": "EMPLO · AI舞蹈背景影像"
+      },
+      "category": {
+        "en": "Artworks",
+        "zh": "藝術作品"
+      },
+      "year": "2025",
+      "summary": {
+        "zh": "此視頻是為表演展覽《Emplo》（藝術總監：Ray LC ,表演者：Janneke Leenders， AI視頻製作：劉博文，聯合呈現方：Kulturfactory 與 Domicella Italy）創作的AI舞蹈背景影像。 在沈浸式空間中，一盞主燈與兩臺投影儀共同構建出類似教堂祭壇與雙中庭的視覺場域。舞者的現實剪影隨 動作同步，逐漸墜入夢境；在現實扭曲的瞬間，她如清醒夢者般介入由AI生成的夢境意象，後者逐漸充斥整個空間。",
+        "en": "This video is an AI-generated dance background piece created for the performance exhibition Emplo (Artistic Director: Ray LC; Performer: Janneke Leenders; AI Video Artist: Liu Bowen; Co-presented by Kulturfactory and Domicella Italy). Within an immersive space defined by a central light and two video projectors—evoking a church altar flanked by two atriums —the dancer’s silhouette moves in sync with reality until she gradually descends into a dream. In the moment reality blurs, she steps into her own dream as a lucid dreamer, while AI-generated dream imagery gradually floods the entire immersive space."
+      },
+      "role": {
+        "zh": "影像導演、AI 背景影像創作",
+        "en": "Video director and AI background video artist"
+      },
+      "alt": {
+        "en": "EMPLO · AI-generated Dance Background Video",
+        "zh": "EMPLO · AI舞蹈背景影像"
+      },
+      "url": "https://www.youtube.com/watch?v=169ClmB2v14",
+      "image": "media/works/work-18-02.webp?src=figma",
+      "gallery": [
+        "media/works/work-18-01.webp?src=figma",
+        "media/works/work-18-03.webp?src=figma",
+        "media/works/work-18-04.webp?src=figma",
+        "media/works/work-18-05.webp?src=figma"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 18 頁 · Figma 圖層 34:75",
+      "tagIds": [
+        "artwork"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      },
+      "sources": [
+        {
+          "label": "EMPLO · RAY LC",
+          "url": "https://recfreq.wordpress.com/portfolio/emplo/"
+        }
+      ]
+    },
+    {
+      "id": "figma-22",
+      "title": {
+        "en": "Concert Poster · Trombone",
+        "zh": "音樂會海報 · 長號"
+      },
+      "category": {
+        "en": "Graphic Design",
+        "zh": "平面設計"
+      },
+      "year": "2020",
+      "summary": {
+        "zh": "為長號演奏家的音樂會所製作的海報， 海報中人物肖像為模仿諾貝爾獎風格的手繪插畫，另有照片版海報。",
+        "en": "Created for a trombonist's concert, this poster presents a hand-drawn portrait crafted in the tradition of Nobel Prize illustrations. An alternative version using photography was also developed."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "Concert Poster · Trombone",
+        "zh": "音樂會海報 · 長號"
+      },
+      "url": "",
+      "image": "media/works/work-22-01.webp?src=figma",
+      "gallery": [
+        "media/works/work-22-02.webp?src=figma"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 22 頁 · Figma 圖層 1:35",
+      "tagIds": [
+        "graphic"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "contain"
+      }
+    },
+    {
+      "id": "figma-27",
+      "title": {
+        "en": "Nonhumotion · Exhibition Poster",
+        "zh": "非人之感 · 展覽海報"
+      },
+      "category": {
+        "en": "Graphic Design",
+        "zh": "平面設計"
+      },
+      "year": "2025",
+      "summary": {
+        "zh": "為香港大館的《非人之感》展覽設計主海報及公開徵集物料。",
+        "en": "Visual identity designed for the exhibition \"nonhumotion\" hosted at Tai Kwun in Hong Kong, including a main exhibition poster and a public open call announcement."
+      },
+      "role": {
+        "zh": "海報與公開徵集物料設計",
+        "en": "Poster and open call design"
+      },
+      "alt": {
+        "en": "Nonhumotion · Exhibition Poster",
+        "zh": "非人之感 · 展覽海報"
+      },
+      "url": "https://recfro.github.io/nonhumotion/",
+      "image": "media/works/work-27-01.webp?src=figma",
+      "gallery": [
+        "media/works/work-27-02.webp?src=figma"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 27 頁 · Figma 圖層 1:47",
+      "tagIds": [
+        "graphic"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "contain"
+      }
+    },
+    {
+      "id": "figma-23",
+      "title": {
+        "en": "Concert Poster · Oboe",
+        "zh": "音樂會海報 · 雙簧管"
+      },
+      "category": {
+        "en": "Graphic Design",
+        "zh": "平面設計"
+      },
+      "year": "2020",
+      "summary": {
+        "zh": "為雙簧管音樂會製作兩張海報與兩張節目單。",
+        "en": "A set of promotional materials for an oboist's concert, comprising 2 posters and 2 concert programs."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "Concert Poster · Oboe",
+        "zh": "音樂會海報 · 雙簧管"
+      },
+      "url": "",
+      "image": "media/works/work-23-02.webp?src=figma",
+      "gallery": [
+        "media/works/work-23-01.webp?src=figma",
+        "media/works/work-23-03.webp?src=figma",
+        "media/works/work-23-04.webp?src=figma"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 23 頁 · Figma 圖層 1:37",
+      "tagIds": [
+        "graphic"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "contain"
+      }
+    },
+    {
+      "id": "figma-20",
+      "title": {
+        "en": "Advertising Illustration Production",
+        "zh": "廣告插畫製作"
+      },
+      "category": {
+        "en": "Graphic Design",
+        "zh": "平面設計"
+      },
+      "year": "2019",
+      "summary": {
+        "zh": "為以「后羿射日」為主題的品牌動畫廣告製作 19 幅數碼插畫。",
+        "en": "This is a series of 19 digital illustrations created for an animated advertisement themed on \"Hou Yi Shooting the Suns\" for a melon seed brand."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "",
+        "zh": ""
+      },
+      "url": "",
+      "image": "media/works/work-20-03.webp?src=figma",
+      "gallery": [
+        "media/works/work-20-03.webp?src=figma",
+        "media/works/work-20-02.webp?src=figma",
+        "media/works/work-20-01.webp?src=figma",
+        "media/works/work-20-04.webp?src=figma",
+        "media/works/work-20-05.webp?src=figma"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 20 頁 · Figma 圖層 1:33",
+      "tagIds": [
+        "graphic"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-31",
+      "title": {
+        "en": "Nonhumotion · Exhibition Trailer",
+        "zh": "非人之感 · 展覽宣傳片"
+      },
+      "category": {
+        "en": "Video Production",
+        "zh": "視頻製作"
+      },
+      "year": "2025",
+      "summary": {
+        "zh": "本片是為了於香港大館舉辦的展覽「非人之感」所製作的 預告短片，內容涵蓋了展覽前期舉辦的系列工作坊及布展籌備過程。 影片時長2分49秒，整個製作流程包含前期拍攝與後期剪輯。",
+        "en": "This teaser was created for the exhibition \"Nonhumotion\" at Tai Kwun in Hong Kong, incorporating footage from preliminary workshops and preparatory work for the exhibition. Video duration: 2 minutes 49 seconds. The production process includes both filming and editing."
+      },
+      "role": {
+        "zh": "拍攝、剪輯",
+        "en": "Filming and editing"
+      },
+      "alt": {
+        "en": "Nonhumotion · Exhibition Trailer",
+        "zh": "非人之感 · 展覽宣傳片"
+      },
+      "url": "https://www.youtube.com/watch?v=rBP_YKBfTwg&t=2s",
+      "image": "media/works/work-31-02.webp?src=figma",
+      "gallery": [
+        "media/works/work-31-01.webp?src=figma",
+        "media/works/work-31-03.webp?src=figma",
+        "media/works/work-31-04.webp?src=figma",
+        "media/works/work-31-05.webp?src=figma"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 31 頁 · Figma 圖層 1:55",
+      "tagIds": [
+        "video"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-5",
+      "title": {
+        "en": "Departure of Improvisation",
+        "zh": "即興的遠離"
+      },
+      "category": {
+        "en": "Artworks",
+        "zh": "藝術作品"
+      },
+      "year": "2018",
+      "summary": {
+        "zh": "本作品在聆聽《查拉圖斯特拉如是說》Op.30 TrV 176 過程中，同步采集前額葉腦電、 眼電與心電信號。將樂曲主旋律最高與最低音之間的音階數，設定為腦電數值的映射範圍， 並以每小節為單位生成一個音符。前額葉腦電對應主旋律，心電對應低音部，眼電作為附加音軌，共同構成三條獨立音軌。所有信號采集時長與樂曲等長。最終，三條腦電音軌改編為長號演奏曲，並與原曲分別置於右左聲道，配以一部1分57秒的影像共同呈現。",
+        "en": "While listening to “Also sprach Zarathustra Op.30 TrV 176,” the artist recorded prefrontal EEG, EOG, and ECG signals. The number of scales between the highest and lowest notes of the main melody determined the output range of the brain data, with each measure simplified into one note. The prefrontal EEG formed the main melody, the ECG the bass line, and the EOG an additional track—together creating three melodic layers. The recording duration matched the piece's length. These signals were transcribed into a score performed by trombone, presented as a stereo audio work (original piece in the left channel, trombone version in the right) alongside a 1-minute 57-second video."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "",
+        "zh": ""
+      },
+      "url": "",
+      "image": "media/works/work-05-03.webp?src=figma",
+      "gallery": [
+        "media/works/work-05-03.webp?src=figma",
+        "media/works/work-05-02.webp?src=figma",
+        "media/works/work-05-01.webp?src=figma"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 5 頁 · Figma 圖層 1:13",
+      "tagIds": [
+        "artwork"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "cradle-singing-waves-film",
+      "title": {
+        "zh": "成功的搖籃 · 濤聲畫廊展覽視頻",
+        "en": "Cradle of Success · Singing Waves Gallery Exhibition Video"
+      },
+      "year": "2025",
+      "role": {
+        "zh": "拍攝、剪輯",
+        "en": "Filming and editing"
+      },
+      "summary": {
+        "zh": "為在香港城市大學濤聲畫廊展出的互動裝置《成功的搖籃》製作的展覽視頻。觀眾挑選嬰兒照片與玩具，生成式 AI 據此推演孩子的一生。影片記錄了觀眾操作裝置、取出籤紙的過程。影片時長2分57秒，由劉博文負責拍攝與後期剪輯。",
+        "en": "This exhibition video documents Cradle of Success at the Singing Waves Gallery, City University of Hong Kong. Visitors choose a baby photograph and a toy, then collect a printed fortune imagining the child’s life through generative AI. Filmed and edited by Bowen Liu. Running time 2:57."
+      },
+      "url": "https://www.youtube.com/watch?v=pA3_efJfGf0",
+      "sources": [
+        {
+          "url": "https://recfro.github.io/fortune-telling/",
+          "label": "Cradle of Success · Studio for Narrative Spaces",
+          "labelZh": "成功的搖籃 · Studio for Narrative Spaces"
+        }
+      ],
+      "category": {
+        "en": "Video Production",
+        "zh": "視頻製作"
+      },
+      "tagIds": [
+        "video"
+      ],
+      "image": "media/uploads/434185cb80eacb5518a40303f129462a.webp",
+      "gallery": [
+        "media/uploads/434185cb80eacb5518a40303f129462a.webp",
+        "media/uploads/04d5410ec9349be42f6390ef0fa293d2.webp",
+        "media/uploads/532562624d524f8bc438b69da65fed13.webp",
+        "media/uploads/5e7b0abe62f9ddc0f58ae7c17d6ce22e.webp",
+        "media/uploads/5591bd17aabaf301cd5af7d77fa92627.webp",
+        "media/uploads/ef42aed4183ed9f321602bb2d0dc3810.webp"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      },
+      "draft": false,
+      "alt": {
+        "zh": "成功的搖籃 · 濤聲畫廊展覽視頻，展覽視頻截圖",
+        "en": "Cradle of Success · Singing Waves Gallery Exhibition Video — Exhibition video still"
+      },
+      "imageSets": {
+        "media/uploads/434185cb80eacb5518a40303f129462a.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/3d6c8ed37cbda06fb739ffb30bfe03d7.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/04f33dbd2287789277a6845f08223d54.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/434185cb80eacb5518a40303f129462a.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/642f05fb107b139a342f2cbcb4e45cfe.webp"
+        },
+        "media/uploads/04d5410ec9349be42f6390ef0fa293d2.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/1068576d8a14b4e97ebe01bc10e6269b.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/71eaf681f1efb8d86363e89199cc3ccc.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/04d5410ec9349be42f6390ef0fa293d2.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/5caa80d7ef5524dbfa1018a38e37bc97.webp"
+        },
+        "media/uploads/532562624d524f8bc438b69da65fed13.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/bdb721d84eed5f890ce15066de18e1bb.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/771e82ad745c7a547c3371e572d9ccb0.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/532562624d524f8bc438b69da65fed13.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/d2d5ab8cc74c371e763062684ba5ae81.webp"
+        },
+        "media/uploads/5e7b0abe62f9ddc0f58ae7c17d6ce22e.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/008faacdb8f34d21fdb783b906f1ab05.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/b796ca43d23e0b7aa10252e76036e95d.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/5e7b0abe62f9ddc0f58ae7c17d6ce22e.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/14352678a3bf935c8a6e74c38ca9f270.webp"
+        },
+        "media/uploads/5591bd17aabaf301cd5af7d77fa92627.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/f3dd75e7f216bde344c7098681b59077.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/07586f611c7d9840b6dc76f86547cfa5.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/5591bd17aabaf301cd5af7d77fa92627.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/e0f54d06d398cd7283e6c33f0b57dd86.webp"
+        },
+        "media/uploads/ef42aed4183ed9f321602bb2d0dc3810.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/df30e9be04da7900ca5b038d7b615bd9.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/666a1d3413defc302bff88669711e520.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/ef42aed4183ed9f321602bb2d0dc3810.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/ed5ab60dfbcf0e74d747db91eff5c492.webp"
+        }
+      }
+    },
+    {
+      "id": "figma-32",
+      "title": {
+        "en": "Future Tense · Exhibition Trailer",
+        "zh": "未來文化遺產 · 展覽宣傳片"
+      },
+      "category": {
+        "en": "Video Production",
+        "zh": "視頻製作"
+      },
+      "year": "2025",
+      "summary": {
+        "zh": "本片是為了於香港藝術中心舉辦的展覽「未來文化遺產」所製作的預告短片， 內容涵蓋了參展的藝術作品速覽與展覽信息。影片時長48秒，製作流程包含後期剪輯。",
+        "en": "This teaser was created for the exhibition \"Future Tense\" at the Hong Kong Arts Centre, featuring artwork previews and exhibition information. Duration: 48 seconds. Production involved post-production editing."
+      },
+      "role": {
+        "zh": "後期剪輯",
+        "en": "Post-production editor"
+      },
+      "alt": {
+        "en": "Future Tense · Exhibition Trailer",
+        "zh": "未來文化遺產 · 展覽宣傳片"
+      },
+      "url": "https://www.youtube.com/watch?v=3Y6HWTREfNc",
+      "image": "media/works/work-32-01.webp?src=figma",
+      "gallery": [
+        "media/works/work-32-02.webp?src=figma",
+        "media/works/work-32-03.webp?src=figma",
+        "media/works/work-32-04.webp?src=figma",
+        "media/works/work-32-05.webp?src=figma"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 32 頁 · Figma 圖層 20:18",
+      "tagIds": [
+        "video"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-33",
+      "title": {
+        "en": "Nonhumotion · Exhibition Video",
+        "zh": "非人之感 · 展覽視頻"
+      },
+      "category": {
+        "en": "Video Production",
+        "zh": "視頻製作"
+      },
+      "year": "2025",
+      "summary": {
+        "zh": "為香港大館「非人之感」展覽製作的視頻，記錄布展過程、作品呈現與觀眾互動。影片時長2分57秒，由劉博文負責拍攝與後期剪輯。",
+        "en": "This video documents the installation process, the works on display and visitors’ interactions with them at Nonhumotion, Tai Kwun, Hong Kong. Filmed and edited by Bowen Liu. Running time 2:57."
+      },
+      "role": {
+        "zh": "拍攝、剪輯",
+        "en": "Filming and editing"
+      },
+      "alt": {
+        "en": "",
+        "zh": ""
+      },
+      "url": "https://www.youtube.com/watch?v=o2iZKiJB9So&t=11s",
+      "image": "media/works/work-33-01.webp?src=figma",
+      "gallery": [
+        "media/works/work-33-01.webp?src=figma",
+        "media/works/work-33-03.webp?src=figma",
+        "media/works/work-33-02.webp?src=figma",
+        "media/works/work-33-04.webp?src=figma",
+        "media/works/work-33-05.webp?src=figma"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 33 頁 · Figma 圖層 20:27",
+      "tagIds": [
+        "video"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-34",
+      "title": {
+        "en": "The Past Is in the Future · Exhibition Video",
+        "zh": "過去已融入未來 · 展覽視頻"
+      },
+      "category": {
+        "en": "Video Production",
+        "zh": "視頻製作"
+      },
+      "year": "2025",
+      "summary": {
+        "zh": "為展出於香港藝術中心的「未來文化遺產」展覽中的藝術品《過去已融入未來》 所做的視頻，包含了作品呈現與觀眾互動。影片時長2分51秒，製作流程包含後期剪輯。",
+        "en": "This video was created for the artwork THE PAST IS IN THE FUTURE exhibited in “Future Tense” at the Hong Kong Arts Centre, featuring the work's presentation and audience interaction. Duration: 2 minutes 51 seconds. The production involved post-production editing."
+      },
+      "role": {
+        "zh": "後期剪輯",
+        "en": "Post-production editor"
+      },
+      "alt": {
+        "en": "",
+        "zh": ""
+      },
+      "url": "https://www.youtube.com/watch?v=ULV5y5Q2LGU",
+      "image": "media/works/work-34-02.webp?src=figma",
+      "gallery": [
+        "media/works/work-34-02.webp?src=figma",
+        "media/works/work-34-04.webp?src=figma",
+        "media/works/work-34-01.webp?src=figma",
+        "media/works/work-34-03.webp?src=figma",
+        "media/works/work-34-05.webp?src=figma"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 34 頁 · Figma 圖層 20:36",
+      "tagIds": [
+        "video"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-16",
+      "title": {
+        "en": "Time Crystal",
+        "zh": "時間之晶"
+      },
+      "category": {
+        "en": "Artworks",
+        "zh": "藝術作品"
+      },
+      "year": "2025",
+      "summary": {
+        "zh": "AI生成視頻，3分12秒。作品展現了相空間結構的雙重面向：鏡面振蕩被誇張呈現，而相空間則 經過了非正則變換。繼而，我們運用生成式人工智能（Stable Diffusion Deform）來闡釋此類系統 存在之於人類社會體系演化的假設性意義——正如我們從對稱步入混沌，又重返對稱。",
+        "en": "AI-generated video, 3 minutes 12 seconds. In this two-video visualization, we show the two sides of this phase space configuration, with the mirror oscillations exaggerated, and the phase space non-canonically transformed. We then employ Generative AI (Stable Diffusion Deform) to illustrate a hypothetic meaning of the existence of these systems for the evolution of human societal systems, as we move from symmetry to chaos and back to symmetry."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "Time Crystal",
+        "zh": "時間之晶"
+      },
+      "url": "https://www.youtube.com/watch?v=XtZXnG8CxBI&t=13s",
+      "image": "media/works/work-16-03.webp?src=figma",
+      "gallery": [
+        "media/works/work-16-01.webp?src=figma",
+        "media/works/work-16-02.webp?src=figma",
+        "media/works/work-16-04.webp?src=figma",
+        "media/works/work-16-05.webp?src=figma"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 16 頁 · Figma 圖層 34:55",
+      "tagIds": [
+        "artwork"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-35",
+      "title": {
+        "en": "What You See Is What You Eat · Artwork Video",
+        "zh": "所見即所食 · 作品視頻"
+      },
+      "category": {
+        "en": "Video Production",
+        "zh": "視頻製作"
+      },
+      "year": "2025",
+      "summary": {
+        "zh": "為展出於香港藝術中心的「未來文化遺產」展覽中的藝術品《所見即所食》 所做的視頻，包含了作品呈現與觀眾互動。影片時長1分36秒，整個製作流程包含後期剪輯。",
+        "en": "This video was created for the artwork WHAT YOU SEE IS WHAT YOU EAT exhibited in \"Future Tense\" at the Hong Kong Arts Centre, featuring the work's presentation and audience interaction. Duration: 1 minute 36 seconds.The production involved post-production editing."
+      },
+      "role": {
+        "zh": "共同創作、影片剪輯",
+        "en": "Co-creator and video editor"
+      },
+      "alt": {
+        "en": "",
+        "zh": ""
+      },
+      "url": "https://www.youtube.com/watch?v=OQ-HIt0aOLU",
+      "image": "media/works/work-35-01.webp?src=figma",
+      "gallery": [
+        "media/works/work-35-04.webp?src=figma",
+        "media/works/work-35-01.webp?src=figma",
+        "media/works/work-35-02.webp?src=figma",
+        "media/works/work-35-03.webp?src=figma",
+        "media/works/work-35-05.webp?src=figma"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 35 頁 · Figma 圖層 20:45",
+      "tagIds": [
+        "video"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-37",
+      "title": {
+        "en": "Arts Itoya · Exhibition Video",
+        "zh": "伊東屋藝術中心 · 展覽視頻"
+      },
+      "category": {
+        "en": "Video Production",
+        "zh": "視頻製作"
+      },
+      "year": "2025",
+      "summary": {
+        "zh": "為日本九州佐賀縣武雄市伊東屋藝術中心的多媒體展覽製作的視頻，記錄《REPLAY》《WHOPPER》《CLICKLOC》三件作品的呈現與觀眾互動。影片時長2分18秒，由劉博文負責後期剪輯。",
+        "en": "This video documents REPLAY, WHOPPER and CLICKLOC and visitors’ interactions with the three works at a multimedia exhibition at Arts Itoya in Takeo, Saga, Japan. Edited by Bowen Liu. Running time 2:18."
+      },
+      "role": {
+        "zh": "後期剪輯",
+        "en": "Post-production editor"
+      },
+      "alt": {
+        "en": "",
+        "zh": ""
+      },
+      "url": "https://www.youtube.com/watch?v=kf9dRUz1Ik8",
+      "image": "media/works/work-37-02.webp?src=figma",
+      "gallery": [
+        "media/works/work-37-02.webp?src=figma",
+        "media/works/work-37-05.webp?src=figma",
+        "media/works/work-37-01.webp?src=figma",
+        "media/works/work-37-03.webp?src=figma",
+        "media/works/work-37-04.webp?src=figma"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 37 頁 · Figma 圖層 20:63",
+      "tagIds": [
+        "video"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-26",
+      "title": {
+        "en": "Workshop Poster",
+        "zh": "工作坊海報"
+      },
+      "category": {
+        "en": "Graphic Design",
+        "zh": "平面設計"
+      },
+      "year": "2022",
+      "summary": {
+        "zh": "為景德鎮百陶會的工作坊設計宣傳海報。",
+        "en": "Promotional poster designed for the Bai Tao Hui workshop in Jingdezhen."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "Workshop Poster",
+        "zh": "工作坊海報"
+      },
+      "url": "",
+      "image": "media/works/work-26-01.webp?src=figma",
+      "gallery": [],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 26 頁 · Figma 圖層 1:45",
+      "tagIds": [
+        "graphic"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "contain"
+      }
+    },
+    {
+      "id": "figma-38",
+      "title": {
+        "en": "Down to the Holograph · Artwork Video",
+        "zh": "直至全息 · 作品視頻"
+      },
+      "category": {
+        "en": "Video Production",
+        "zh": "視頻製作"
+      },
+      "year": "2025",
+      "summary": {
+        "zh": "本視頻為意大利多米切拉文化工廠的「多米切拉藝術節」參展作品《直至全息》所 製作，記錄了作品的現場呈現及觀眾互動過程。影片時長2分01秒，整個製作流程包含後期剪輯。",
+        "en": "This video was created for the artwork DOWN TO THE HOLOGRAPH, exhibited by Kulturfactory Domicella, Italy, as part of Domicella Festival. The video documents the presentation of the artwork and its interaction with the audience. Duration: 2 minutes 1 second. The production process involved post-production editing."
+      },
+      "role": {
+        "zh": "後期剪輯",
+        "en": "Post-production editor"
+      },
+      "alt": {
+        "en": "Down to the Holograph · Artwork Video",
+        "zh": "直至全息 · 作品視頻"
+      },
+      "url": "https://www.youtube.com/watch?v=ePoZFY7qrLs",
+      "image": "media/works/work-38-01.webp?src=figma",
+      "gallery": [
+        "media/works/work-38-02.webp?src=figma",
+        "media/works/work-38-03.webp?src=figma",
+        "media/works/work-38-04.webp?src=figma",
+        "media/works/work-38-05.webp?src=figma"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 38 頁 · Figma 圖層 20:72",
+      "tagIds": [
+        "video"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "twice-land",
+      "title": {
+        "zh": "L.A.N.D TWICE..TOLD",
+        "en": "L.A.N.D TWICE..TOLD"
+      },
+      "year": "2026",
+      "role": {
+        "zh": "生成式 AI 影像創作",
+        "en": "Generative AI video artist"
+      },
+      "summary": {
+        "zh": "加泰羅尼亞的空中景象與社交媒體上關於人口遷移、消失和未來的討論交錯出現。劉博文使用 Stable Diffusion 將文字轉化為作品中的動態影像。",
+        "en": "Aerial views of Catalonia meet social media discussions of relocation, extinction and the future. Bowen Liu used Stable Diffusion to translate these accounts into moving images for the work."
+      },
+      "url": "https://www.youtube.com/watch?v=WW6kigQBpLY",
+      "sources": [
+        {
+          "label": "RAY LC · L.A.N.D",
+          "url": "https://recfreq.wordpress.com/portfolio/l-a-n-d-twice-told/"
+        }
+      ],
+      "category": {
+        "en": "Artworks",
+        "zh": "藝術作品"
+      },
+      "tagIds": [
+        "artwork"
+      ],
+      "image": "media/uploads/71b4b37053b8ecddcca77b3912154747.webp",
+      "gallery": [
+        "media/uploads/71b4b37053b8ecddcca77b3912154747.webp",
+        "media/uploads/5fc99ac4f453dbc3c0fdc6d12f2285fd.webp",
+        "media/uploads/6978671c28e1edd4c011bc5f5663dc88.webp",
+        "media/uploads/ef13624c77ab2bacad7d3d22a2775458.webp",
+        "media/uploads/d5b24a97a8c17f09da44fd179aeddbf0.webp"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      },
+      "draft": false,
+      "alt": {
+        "zh": "L.A.N.D TWICE..TOLD，人物與生成影像的並置",
+        "en": "L.A.N.D TWICE..TOLD — Portraits alongside generated imagery"
+      },
+      "imageSets": {
+        "media/uploads/71b4b37053b8ecddcca77b3912154747.webp": {
+          "width": 3836,
+          "height": 1640,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/8a0e2f9431fa772227c839bd7c631f65.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/f55eebfd641ea15b78026693e0ea85c6.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/71b4b37053b8ecddcca77b3912154747.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/8e92bfa7cea0107a69adfb0865935c5b.webp"
+        },
+        "media/uploads/5fc99ac4f453dbc3c0fdc6d12f2285fd.webp": {
+          "width": 3836,
+          "height": 1640,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/82a140239bdca9ee1e2cf255d10c8c21.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/4cf2b1f66ff0b8b958f6bc9ab99f0539.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/5fc99ac4f453dbc3c0fdc6d12f2285fd.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/ac2cf917cd3102178605cd63dc6a4b5e.webp"
+        },
+        "media/uploads/6978671c28e1edd4c011bc5f5663dc88.webp": {
+          "width": 3836,
+          "height": 1640,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/7ab7fcb548e96da5780a00702b26d46a.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/47daef3c1a41cd0e5ebef42546623a6d.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/6978671c28e1edd4c011bc5f5663dc88.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/7b246ac42cb14777741127556c081aa5.webp"
+        },
+        "media/uploads/ef13624c77ab2bacad7d3d22a2775458.webp": {
+          "width": 3836,
+          "height": 1640,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/e5eee58eefb188645dbf4d3126faf5f9.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/58d20dc432fd7448d7fdb3857588167d.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/ef13624c77ab2bacad7d3d22a2775458.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/a794668fc4652308eca3a8feb82470dd.webp"
+        },
+        "media/uploads/d5b24a97a8c17f09da44fd179aeddbf0.webp": {
+          "width": 3836,
+          "height": 1640,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/101a22a444e100dd12de8a11d1f6d2f3.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/986ab49eaef8f2158d7faf5ca98c79a0.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/d5b24a97a8c17f09da44fd179aeddbf0.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/ebc3f9497797f23402428edc47808439.webp"
+        }
+      }
+    },
+    {
+      "id": "twice-water",
+      "title": {
+        "zh": "W.A.T.E.R TWICE..TOLD",
+        "en": "W.A.T.E.R TWICE..TOLD"
+      },
+      "year": "2026",
+      "role": {
+        "zh": "生成式 AI 影像創作",
+        "en": "Generative AI video artist"
+      },
+      "summary": {
+        "zh": "人們試圖圍堵水流，水卻在各種容器之外繼續流動。作品以錄像、照片和拾得物呈現人與水的關係。劉博文將社交媒體上關於水的文字轉化為生成影像。",
+        "en": "Video, photographs and found objects trace human attempts to contain water. Bowen Liu translated social media posts about water into moving images using Stable Diffusion."
+      },
+      "url": "https://www.youtube.com/watch?v=MDIby2PlxG0",
+      "sources": [
+        {
+          "label": "RAY LC · W.A.T.E.R",
+          "url": "https://recfreq.wordpress.com/portfolio/w-a-t-e-r-twice-told/"
+        }
+      ],
+      "category": {
+        "en": "Artworks",
+        "zh": "藝術作品"
+      },
+      "tagIds": [
+        "artwork"
+      ],
+      "image": "media/uploads/9257589b81c2e254b9968e1fb79a1c40.webp",
+      "gallery": [
+        "media/uploads/9257589b81c2e254b9968e1fb79a1c40.webp",
+        "media/uploads/74bb7cd3e8588524e4aa51e5a58e2ed9.webp",
+        "media/uploads/5456349507634a2ccf84861e4463cf9f.webp",
+        "media/uploads/bed0e18a059d650f595676bb0bcf1273.webp",
+        "media/uploads/f5ddc553c6beaba62147d3f7c31da16f.webp"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      },
+      "draft": false,
+      "alt": {
+        "zh": "W.A.T.E.R TWICE..TOLD，水景、人物與生成影像",
+        "en": "W.A.T.E.R TWICE..TOLD — Water, portraits and generated imagery"
+      },
+      "imageSets": {
+        "media/uploads/9257589b81c2e254b9968e1fb79a1c40.webp": {
+          "width": 3836,
+          "height": 1640,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/de35e3911fcf28f9c2d164a3ab9862d0.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/1b8467117179667e42549671f7bcceb0.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/9257589b81c2e254b9968e1fb79a1c40.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/22f672a0464b65d28c70bf3a3b7ef6a9.webp"
+        },
+        "media/uploads/74bb7cd3e8588524e4aa51e5a58e2ed9.webp": {
+          "width": 3836,
+          "height": 1640,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/aff3966426400a6645697c4b857ea715.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/2c3b2c533d0fe029a4b8c926f3bb5a56.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/74bb7cd3e8588524e4aa51e5a58e2ed9.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/0faa3ec40f2ecfd647bf2469fd409892.webp"
+        },
+        "media/uploads/5456349507634a2ccf84861e4463cf9f.webp": {
+          "width": 3836,
+          "height": 1640,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/c434aa985204a8b86aa245454997a156.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/e88c81d882bcefec7bf18d85a3cd471e.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/5456349507634a2ccf84861e4463cf9f.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/e4ca5764fe59022ef394b07101b1959a.webp"
+        },
+        "media/uploads/bed0e18a059d650f595676bb0bcf1273.webp": {
+          "width": 3836,
+          "height": 1640,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/7718e47d76b028ad54603e37d1eee384.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/1553cf78e2ae330bbb93f1b97de15978.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/bed0e18a059d650f595676bb0bcf1273.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/41b7478a75bf6b31a92812ce2ec1bbdf.webp"
+        },
+        "media/uploads/f5ddc553c6beaba62147d3f7c31da16f.webp": {
+          "width": 3836,
+          "height": 1640,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/1d5f128bebc4db96cdf51fa92dd49ab2.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/5dc598fb19a4b0c1644059ccc5100ae3.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/f5ddc553c6beaba62147d3f7c31da16f.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/ac4908f658a833bcbec05d6bb126ef5b.webp"
+        }
+      }
+    },
+    {
+      "id": "recognition-film",
+      "title": {
+        "zh": "辨認重塑 · 展覽視頻",
+        "en": "Recognition · Reconstruction · Exhibition Video",
+        "zhHans": "辨认重塑 · 展览视频"
+      },
+      "year": "2026",
+      "role": {
+        "zh": "技術、影像製作",
+        "en": "Technology and video production"
+      },
+      "summary": {
+        "zh": "為第四屆遵義海龍屯國際影像文化周「辨認重塑」單元製作的展覽視頻，記錄展廳內多屏影像的佈置與放映。展覽由 Karl Law 策劃，攝影為 RAY LC，影像署名為劉博文與 Mia Lan Yao。影片時長1分53秒，由劉博文負責後期剪輯。",
+        "en": "This video documents the multi-screen installation in Recognition · Reconstruction at the fourth Zunyi Hailongtun International Image Culture Week. Curated by Karl Law, with photography by RAY LC and video by Bowen Liu and Mia Lan Yao. Edited by Bowen Liu. Running time 1:53."
+      },
+      "url": "https://www.youtube.com/watch?v=PfjRVcvcEpY",
+      "sources": [],
+      "category": {
+        "en": "Video Production",
+        "zh": "視頻製作"
+      },
+      "tagIds": [
+        "video"
+      ],
+      "image": "media/uploads/b55923afb54e4cf3609d43eb7d45e7e9.webp",
+      "gallery": [
+        "media/uploads/b55923afb54e4cf3609d43eb7d45e7e9.webp",
+        "media/uploads/a28390e786d0e9676bf596d98c39b8ad.webp",
+        "media/uploads/1663fe43f4317c635172e62e1c4fa433.webp",
+        "media/uploads/09e32af1838fba3aaa60ea8095ac8657.webp",
+        "media/uploads/038a3d720bead2af34a63fc626881156.webp"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      },
+      "draft": false,
+      "alt": {
+        "zh": "辨認重塑 · 展覽視頻，展覽視頻截圖",
+        "en": "Recognition · Reconstruction · Exhibition Video — Exhibition video still"
+      },
+      "imageSets": {
+        "media/uploads/b55923afb54e4cf3609d43eb7d45e7e9.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/16be721b9be2b41aebd903a192bd5a08.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/d7ebb5d880fc1ac12edc4dfdfbf8e8fa.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/b55923afb54e4cf3609d43eb7d45e7e9.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/49dc02516eb518424c72ab0cc5f41912.webp"
+        },
+        "media/uploads/a28390e786d0e9676bf596d98c39b8ad.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/305b01a3934eaa43c0b2e1a9767ae2b0.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/23266042ebc23f0aeb009fd95d653f8f.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/a28390e786d0e9676bf596d98c39b8ad.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/75b1803038fdfd6667a48c2e7116783d.webp"
+        },
+        "media/uploads/1663fe43f4317c635172e62e1c4fa433.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/df3bf1fb67f457dabe640fff9c347e0e.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/6ea7d1545476b0e55691c64d0e40a468.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/1663fe43f4317c635172e62e1c4fa433.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/99162af0c1b06e6796472d5a60641eb0.webp"
+        },
+        "media/uploads/09e32af1838fba3aaa60ea8095ac8657.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/061faa60bb70321b051307345d0bda6d.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/6d7afe9be0b97941523540d96bbdc05d.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/09e32af1838fba3aaa60ea8095ac8657.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/242e0611076c871a8528755a266d1687.webp"
+        },
+        "media/uploads/038a3d720bead2af34a63fc626881156.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/c507015c5555fa4751426dfb4f34318e.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/a64de4c27f10bf10a5973d2677e34306.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/038a3d720bead2af34a63fc626881156.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/814ade43b3c86fae600f460b5bbec128.webp"
+        }
+      }
+    },
+    {
+      "id": "corner-film",
+      "title": {
+        "zh": "非人之感 3.0 · 賽博引力 · 展覽視頻",
+        "en": "NONHUMOTION 3.0 · Cyber Gravity · Exhibition Video"
+      },
+      "year": "2026",
+      "role": {
+        "zh": "影像製作、剪輯",
+        "en": "Video production and editing"
+      },
+      "summary": {
+        "zh": "為在香港蒙德里安酒店 The Corner Shop 展出的《非人之感 3.0 · 賽博引力》製作的展覽視頻。影片記錄舞者 Peggy Danzsoul 與機械臂在街角櫥窗內外的演出。影片時長55秒，由劉博文負責後期剪輯。",
+        "en": "This exhibition video documents NONHUMOTION 3.0 · Cyber Gravity at The Corner Shop, Mondrian Hong Kong. It follows Peggy Danzsoul’s performance with robotic arms, seen through the gallery’s street-facing windows. Edited by Bowen Liu. Running time 0:55."
+      },
+      "url": "https://www.youtube.com/watch?v=jLqVaUohCJY",
+      "sources": [
+        {
+          "label": "Mondrian Hong Kong · Exhibition announcement",
+          "url": "https://www.instagram.com/p/Dbc2nXIgax0/"
+        }
+      ],
+      "category": {
+        "en": "Video Production",
+        "zh": "視頻製作"
+      },
+      "tagIds": [
+        "video"
+      ],
+      "image": "media/uploads/68f4ccb4708e1c265733e1ab9a2a4fbc.webp",
+      "gallery": [
+        "media/uploads/68f4ccb4708e1c265733e1ab9a2a4fbc.webp",
+        "media/uploads/a8d34d628215f81b16950aeb22a8e379.webp",
+        "media/uploads/d09eabab318e7b5ba4c291a6028dc48d.webp",
+        "media/uploads/e5a050c2f1f5fe812d249a64c0224cce.webp",
+        "media/uploads/cb7fd6ece1f076f9e8bd67fcbab6cd72.webp"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      },
+      "draft": false,
+      "alt": {
+        "zh": "非人之感 3.0 · 賽博引力 · 展覽視頻，展覽視頻截圖",
+        "en": "NONHUMOTION 3.0 · Cyber Gravity · Exhibition Video — Exhibition video still"
+      },
+      "imageSets": {
+        "media/uploads/68f4ccb4708e1c265733e1ab9a2a4fbc.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/56859801e28496ef8a1c42f102d096d5.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/05927a2415e4e37e05ff1ed241927bd7.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/68f4ccb4708e1c265733e1ab9a2a4fbc.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/866a47ee4cefb8bb1fcd5ea9d5ded2fb.webp"
+        },
+        "media/uploads/a8d34d628215f81b16950aeb22a8e379.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/459fbfc5c73a75627cc3f39243845210.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/e0b6c39fa145bba0186f672c26963b83.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/a8d34d628215f81b16950aeb22a8e379.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/c788dec0f1dd38c5b1fcc6a07a0d34da.webp"
+        },
+        "media/uploads/d09eabab318e7b5ba4c291a6028dc48d.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/ba711912223237d43e87f210c2599eb4.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/82d1125088495941a9d9d7261a733cfe.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/d09eabab318e7b5ba4c291a6028dc48d.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/6dc60a2316360742e4de4ead4cd47896.webp"
+        },
+        "media/uploads/e5a050c2f1f5fe812d249a64c0224cce.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/da3ec76d2225ad2133e3741b5c5a2733.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/7f1264b31ff7125feafa32c97f946aa9.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/e5a050c2f1f5fe812d249a64c0224cce.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/30cff2623af0e9fd266fb3e46e9362a8.webp"
+        },
+        "media/uploads/cb7fd6ece1f076f9e8bd67fcbab6cd72.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/2abeead10328a412d6004b8f722fd97d.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/6533aac13b2471cf9d6e60e82a6e8357.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/cb7fd6ece1f076f9e8bd67fcbab6cd72.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/dd5a8dc0ac940060da3c074e2127738d.webp"
+        }
+      }
+    },
+    {
+      "id": "cradle-hkac-film",
+      "title": {
+        "zh": "成功的搖籃 · 香港藝術中心展覽視頻",
+        "en": "Cradle of Success · HKAC Exhibition Video"
+      },
+      "year": "2026",
+      "role": {
+        "zh": "拍攝、剪輯",
+        "en": "Filming and editing"
+      },
+      "summary": {
+        "zh": "為香港藝術中心「築夢」展覽中的互動裝置《成功的搖籃》製作的展覽視頻。鏡頭跟隨觀眾選取照片、讀取預言，再將籤紙繫在木架上，呈現展場中逐漸累積的未來想像。影片時長2分38秒，由劉博文負責拍攝與後期剪輯。",
+        "en": "This video documents Cradle of Success in Dreamscapes at the Hong Kong Arts Centre. It follows visitors as they select photographs, read their fortunes and tie the printed slips to a wooden frame, adding to a growing collection of imagined futures. Filmed and edited by Bowen Liu. Running time 2:38."
+      },
+      "url": "https://www.youtube.com/watch?v=I_fpgMe1u9s",
+      "sources": [
+        {
+          "url": "https://dreamscapeshk.wordpress.com/2026/01/30/cradle-of-success/",
+          "label": "Cradle of Success · Dreamscapes",
+          "labelZh": "成功的搖籃 · 築夢"
+        }
+      ],
+      "category": {
+        "en": "Video Production",
+        "zh": "視頻製作"
+      },
+      "tagIds": [
+        "video"
+      ],
+      "image": "media/uploads/27fe27bbb06090fbc8f77c36ce168e95.webp",
+      "gallery": [
+        "media/uploads/27fe27bbb06090fbc8f77c36ce168e95.webp",
+        "media/uploads/b442739f55c8fc36028cfd431bbc5b84.webp",
+        "media/uploads/febfb3e5b0365c8f92eed2fb518aab98.webp",
+        "media/uploads/9be4833ae683ed94b6f23b9fe1a3fbc2.webp",
+        "media/uploads/cffe1e2cad2517f6805962dfc07fd98b.webp",
+        "media/uploads/77343ae4cb68b31f5db28312d7eec717.webp"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      },
+      "draft": false,
+      "alt": {
+        "zh": "成功的搖籃 · 香港藝術中心（HKAC）展覽視頻，展覽視頻截圖",
+        "en": "Cradle of Success · Hong Kong Arts Centre (HKAC) Exhibition Video — Exhibition video still"
+      },
+      "imageSets": {
+        "media/uploads/27fe27bbb06090fbc8f77c36ce168e95.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/7192b260c31437642bd102b1f2b14f1f.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/f0325ade51327c585cd484f2da40cca5.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/27fe27bbb06090fbc8f77c36ce168e95.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/40ecb95ec670b2c2ddade33f328141e5.webp"
+        },
+        "media/uploads/b442739f55c8fc36028cfd431bbc5b84.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/32c12bc55ad48812c9107724dd90b1ec.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/3ca66aa45f8be9240b3772ba88de0c2f.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/b442739f55c8fc36028cfd431bbc5b84.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/53f4eaa989d43e0a7aaf9376d6808872.webp"
+        },
+        "media/uploads/febfb3e5b0365c8f92eed2fb518aab98.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/6ab4461c9bea342322f2c957b0ccdb5c.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/9317d6427b52371c4e005de68566ef78.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/febfb3e5b0365c8f92eed2fb518aab98.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/ee612b432892c77916256d14f1eca42c.webp"
+        },
+        "media/uploads/9be4833ae683ed94b6f23b9fe1a3fbc2.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/7c1d8c2d0a71b657af4b340c02cb2945.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/9ef12bcb9dddb6ed2b85d0f12ef50727.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/9be4833ae683ed94b6f23b9fe1a3fbc2.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/150af46072e1d68bd14fe4e260ecf498.webp"
+        },
+        "media/uploads/cffe1e2cad2517f6805962dfc07fd98b.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/75aa98e97bba818092a61f57e5906abc.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/73887bfff922ef912a435c45e6a9ec89.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/cffe1e2cad2517f6805962dfc07fd98b.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/d391924acb8f794a81e51e93cfd0cb9b.webp"
+        },
+        "media/uploads/77343ae4cb68b31f5db28312d7eec717.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/283acecee4310fdc94b349fa7def90f6.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/e404b1d0ade40a5923c60b0cddf0cecd.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/77343ae4cb68b31f5db28312d7eec717.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/12a2c732d818726abfc937c5fd9af3c4.webp"
+        }
+      }
+    },
+    {
+      "id": "land-film",
+      "title": {
+        "zh": "L.A.N.D TWICE..TOLD · 展覽視頻",
+        "en": "L.A.N.D TWICE..TOLD · Exhibition Video"
+      },
+      "year": "2026",
+      "role": {
+        "zh": "後期剪輯",
+        "en": "Post-production editor"
+      },
+      "summary": {
+        "zh": "為西班牙巴塞羅那 HABA Art Lab「Sitio protegido」展覽中的《L.A.N.D TWICE..TOLD》製作的展覽視頻，記錄多幅投影如何沿著展牆展開，圍繞走入展廳的觀眾。影片時長1分45秒，由劉博文負責後期剪輯。",
+        "en": "This video documents L.A.N.D TWICE..TOLD in Sitio protegido at HABA Art Lab in Barcelona, Spain. It shows projections stretching across the gallery walls and surrounding visitors as they enter. Edited by Bowen Liu. Running time 1:45."
+      },
+      "url": "https://www.youtube.com/watch?v=gW9Hxn_xlPY",
+      "sources": [],
+      "category": {
+        "en": "Video Production",
+        "zh": "視頻製作"
+      },
+      "tagIds": [
+        "video"
+      ],
+      "image": "media/uploads/cba3fae6d6110156885cdcf7828a3007.webp",
+      "gallery": [
+        "media/uploads/cba3fae6d6110156885cdcf7828a3007.webp",
+        "media/uploads/7ed4d18c43c7d03a5141e703116b1006.webp",
+        "media/uploads/82ab9ef26c9b0b69ff457215ac117cb0.webp",
+        "media/uploads/4c690570b67a174c9fc7387fbd118419.webp",
+        "media/uploads/e29c01b238515ae1eeba9bda8dbe4f4c.webp"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      },
+      "draft": false,
+      "alt": {
+        "zh": "L.A.N.D TWICE..TOLD · 展覽視頻，展覽視頻截圖",
+        "en": "L.A.N.D TWICE..TOLD · Exhibition Video — Exhibition video still"
+      },
+      "imageSets": {
+        "media/uploads/cba3fae6d6110156885cdcf7828a3007.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/b223fc9a5862bf646f4ed932ac62c03e.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/01d198da81712a943afb22f881583b58.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/cba3fae6d6110156885cdcf7828a3007.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/1a4e7fc6c721bb516e118957130da86c.webp"
+        },
+        "media/uploads/7ed4d18c43c7d03a5141e703116b1006.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/23e46232f9322a77fb0e853a3a742a20.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/39b6622b0aeb562f72d19eccca930915.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/7ed4d18c43c7d03a5141e703116b1006.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/54cec2cd2e4f0349aadd4df4a2ef2edb.webp"
+        },
+        "media/uploads/82ab9ef26c9b0b69ff457215ac117cb0.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/6946cad3b9d534ad78189d3362c2ba71.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/6070bccc30fbd6b5a370aeac0563e6e5.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/82ab9ef26c9b0b69ff457215ac117cb0.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/1187701a6895d09f93cdfb0ede48fdeb.webp"
+        },
+        "media/uploads/4c690570b67a174c9fc7387fbd118419.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/511d80e06861db1c1057807a91f74841.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/f7dcd1194ff81c71f03e359d79332366.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/4c690570b67a174c9fc7387fbd118419.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/b0e1a4ef30aa651c60a4428829b646a3.webp"
+        },
+        "media/uploads/e29c01b238515ae1eeba9bda8dbe4f4c.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/3adb68b72cb6aecf840bbbcf5b0b6999.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/30a71b712c22e304988a2e628b7af7f0.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/e29c01b238515ae1eeba9bda8dbe4f4c.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/b76bfc59a8830ecd947443729a98f091.webp"
+        }
+      }
+    },
+    {
+      "id": "water-film",
+      "title": {
+        "zh": "W.A.T.E.R TWICE..TOLD · 展覽視頻",
+        "en": "W.A.T.E.R TWICE..TOLD · Exhibition Video"
+      },
+      "year": "2026",
+      "role": {
+        "zh": "後期剪輯",
+        "en": "Post-production editor"
+      },
+      "summary": {
+        "zh": "為在台灣 TESA 創意中心展出的《W.A.T.E.R TWICE..TOLD》製作的展覽視頻，從展廳全景移至裝置細節，記錄錄像、攝影和拾得物在空間中的組合。影片時長1分49秒，由劉博文負責後期剪輯。",
+        "en": "This exhibition video documents W.A.T.E.R TWICE..TOLD at TESA Creative Center in Taiwan. Wide views of the gallery and close-ups of the installation show how video, photographs and found objects are arranged together. Edited by Bowen Liu. Running time 1:49."
+      },
+      "url": "https://www.youtube.com/watch?v=eDp8AGBrY78",
+      "sources": [],
+      "category": {
+        "en": "Video Production",
+        "zh": "視頻製作"
+      },
+      "tagIds": [
+        "video"
+      ],
+      "image": "media/uploads/06d66f21db3ff68e6142e3fa80a20dac.webp",
+      "gallery": [
+        "media/uploads/06d66f21db3ff68e6142e3fa80a20dac.webp",
+        "media/uploads/2e69eec2ff0ab819766ab15871f909b3.webp",
+        "media/uploads/eeb94380088208d2f94d48323c00c9ae.webp",
+        "media/uploads/4d16ebcd387c50a8d059d9219811a0ab.webp",
+        "media/uploads/15ae8cf816cc277b491becea2d167be8.webp"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      },
+      "draft": false,
+      "alt": {
+        "zh": "W.A.T.E.R TWICE..TOLD · 展覽視頻，展覽視頻截圖",
+        "en": "W.A.T.E.R TWICE..TOLD · Exhibition Video — Exhibition video still"
+      },
+      "imageSets": {
+        "media/uploads/06d66f21db3ff68e6142e3fa80a20dac.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/2fc1c0255790fc09b93906c9cd70566c.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/7ee5176d55bd34f8629ba37f613d15f7.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/06d66f21db3ff68e6142e3fa80a20dac.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/a4b197b1df38218522f15393ee77a5a6.webp"
+        },
+        "media/uploads/2e69eec2ff0ab819766ab15871f909b3.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/5a3d45201860a5f344dfe484291eadd6.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/29512252674fba1838e96a172a531740.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/2e69eec2ff0ab819766ab15871f909b3.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/3fa5a247b9561796f147f3220beb464f.webp"
+        },
+        "media/uploads/eeb94380088208d2f94d48323c00c9ae.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/96edcbec7e424805d7799b02eadb052c.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/c6bde8bff130159b3c7e0566cf0f7b30.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/eeb94380088208d2f94d48323c00c9ae.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/79d08132ee1c77c4d2c22857f2986279.webp"
+        },
+        "media/uploads/4d16ebcd387c50a8d059d9219811a0ab.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/6b59fedb93d4b58f8447c5e8c940dc46.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/15fc5372b7e34716727ddb08bfc8fb9f.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/4d16ebcd387c50a8d059d9219811a0ab.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/b7ca3f0a4baf40b0725a99c583561608.webp"
+        },
+        "media/uploads/15ae8cf816cc277b491becea2d167be8.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/6a4201775753dd9252bd4bde059ca0e4.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/5a88d16f890622f5f31231b8f006ced8.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/15ae8cf816cc277b491becea2d167be8.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/1c5262fa7682b67b41b4521d9ab0065b.webp"
+        }
+      }
+    },
+    {
+      "id": "figma-30",
+      "title": {
+        "en": "Play It Again, For the Next Time · Artwork Video",
+        "zh": "再戲其中，為再夢回 · 作品視頻"
+      },
+      "category": {
+        "en": "Video Production",
+        "zh": "視頻製作"
+      },
+      "year": "2024",
+      "summary": {
+        "zh": "為展覽於藝穗會的藝術品《再戲其中，為再夢回》所剪輯的短片， 包含作品介紹與觀眾體驗等場景。時長2分鐘，製作流程包含後期剪輯。",
+        "en": "This video was edited for the exhibition of the artwork PLAY IT AGAIN, FOR THE NEXT TIME at the Fringe Club, featuring scenes such as the work introduction and audience experience. Duration: 2 minutes.Production involved post-production editing."
+      },
+      "role": {
+        "zh": "後期剪輯",
+        "en": "Post-production editor"
+      },
+      "alt": {
+        "en": "Play It Again, For the Next Time · Artwork Video",
+        "zh": "再戲其中，為再夢回 · 作品視頻"
+      },
+      "url": "",
+      "image": "media/works/work-30-01.webp?src=figma",
+      "gallery": [
+        "media/works/work-30-02.webp?src=figma",
+        "media/works/work-30-03.webp?src=figma",
+        "media/works/work-30-04.webp?src=figma",
+        "media/works/work-30-05.webp?src=figma"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 30 頁 · Figma 圖層 1:53",
+      "tagIds": [
+        "video"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      }
+    },
+    {
       "id": "figma-10",
       "title": {
         "en": "Calling a Stag a Horse",
@@ -646,6 +3396,48 @@
       "draft": false,
       "placeholder": false,
       "notes": "作品集第 10 頁 · Figma 圖層 1:23",
+      "tagIds": [
+        "artwork"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-7",
+      "title": {
+        "en": "Please Speak Fluent",
+        "zh": "請說的通暢"
+      },
+      "category": {
+        "en": "Artworks",
+        "zh": "藝術作品"
+      },
+      "year": "2019",
+      "summary": {
+        "zh": "文字的視覺秩序——其順序與大小——是否真正支配著我們的閱讀？ 而每一句都存在語病的文本，又能否意外地抵達詩意？其成品為一部長2分32秒 的影像，全部由文字構成，且其中的每一句話都帶有語病。",
+        "en": "Does the visual order of words—their sequence and size—truly govern our reading? And can a text in which every sentence is ungrammatical accidentally arrive at poetry? The final piece is a 2-minute and 32-second video, composed entirely of text, where every single line contains a deliberate grammatical flaw."
+      },
+      "role": {
+        "en": "",
+        "zh": ""
+      },
+      "alt": {
+        "en": "Please Speak Fluent",
+        "zh": "請說的通暢"
+      },
+      "url": "",
+      "image": "media/works/work-07-03.webp?src=figma",
+      "gallery": [
+        "media/works/work-07-01.webp?src=figma",
+        "media/works/work-07-02.webp?src=figma",
+        "media/works/work-07-04.webp?src=figma",
+        "media/works/work-07-05.webp?src=figma"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 7 頁 · Figma 圖層 1:17",
       "tagIds": [
         "artwork"
       ],
@@ -727,253 +3519,55 @@
       "layout": {
         "ratio": "auto",
         "fit": "cover"
-      }
+      },
+      "sources": [
+        {
+          "url": "https://urbanwalkhk.wordpress.com/",
+          "label": "Project website",
+          "labelZh": "作品網站"
+        }
+      ]
     },
     {
-      "id": "figma-17",
+      "id": "figma-6",
       "title": {
-        "en": "Clickloc",
-        "zh": "哢噠"
+        "en": "Drying",
+        "zh": "幹燥"
       },
       "category": {
         "en": "Artworks",
         "zh": "藝術作品"
       },
-      "year": "2025",
+      "year": "2018",
       "summary": {
-        "zh": "AI生成視頻，時長4分50秒。作品基於TikTok上關於環境變化的視頻內容進行 文本可視化處理。視頻左側呈現原始影像，右側則展示通過Stable Diffusion生成的 對應畫面，試圖以幽默荒誕的方式，呈現人工智能視角下的氣候變化議題。",
-        "en": "an AI-generated video, 4 minutes 50 seconds. This work visualizes text from TikTok videos about environmental change, with the original footage on the left and the Stable Diffusion-generated version on the right.It attempts to illustrate climate change from an AI perspective through a humorously absurd approach."
+        "zh": "婺源在地創作，劇情片，7分33秒。故事講述一位老人在獲得「優秀家庭」 獎牌後，不慎在歸途中將其遺失，隨之見證了妻子與朋友對他態度的轉變。。。",
+        "en": "A 7-minute 33-second narrative film created in Wuyuan, Jiangxi. It tells the story of an old man who loses his \"Model Family\" plaque on the way home, after which he witnesses a shift in the attitudes of his wife and friends."
       },
       "role": {
         "en": "",
         "zh": ""
       },
       "alt": {
-        "en": "Clickloc",
-        "zh": "哢噠"
+        "en": "Drying",
+        "zh": "幹燥"
       },
-      "url": "https://www.youtube.com/watch?v=tb_NHMeit-k&t=6s",
-      "image": "media/works/work-17-03.webp?src=figma",
+      "url": "",
+      "image": "media/works/work-06-04.webp?src=figma",
       "gallery": [
-        "media/works/work-17-01.webp?src=figma",
-        "media/works/work-17-02.webp?src=figma",
-        "media/works/work-17-04.webp?src=figma",
-        "media/works/work-17-05.webp?src=figma"
+        "media/works/work-06-01.webp?src=figma",
+        "media/works/work-06-02.webp?src=figma",
+        "media/works/work-06-03.webp?src=figma",
+        "media/works/work-06-05.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
-      "notes": "作品集第 17 頁 · Figma 圖層 34:65",
+      "notes": "作品集第 6 頁 · Figma 圖層 1:15",
       "tagIds": [
         "artwork"
       ],
       "layout": {
         "ratio": "auto",
         "fit": "cover"
-      }
-    },
-    {
-      "id": "figma-18",
-      "title": {
-        "en": "EMPLO · AI-generated Dance Background Video",
-        "zh": "EMPLO · AI舞蹈背景影像"
-      },
-      "category": {
-        "en": "Artworks",
-        "zh": "藝術作品"
-      },
-      "year": "2025",
-      "summary": {
-        "zh": "此視頻是為表演展覽《Emplo》（藝術總監：Ray LC ,表演者：Janneke Leenders， AI視頻製作：劉博文，聯合呈現方：Kulturfactory 與 Domicella Italy）創作的AI舞蹈背景影像。 在沈浸式空間中，一盞主燈與兩臺投影儀共同構建出類似教堂祭壇與雙中庭的視覺場域。舞者的現實剪影隨 動作同步，逐漸墜入夢境；在現實扭曲的瞬間，她如清醒夢者般介入由AI生成的夢境意象，後者逐漸充斥整個空間。",
-        "en": "This video is an AI-generated dance background piece created for the performance exhibition Emplo (Artistic Director: Ray LC; Performer: Janneke Leenders; AI Video Artist: Liu Bowen; Co-presented by Kulturfactory and Domicella Italy). Within an immersive space defined by a central light and two video projectors—evoking a church altar flanked by two atriums —the dancer’s silhouette moves in sync with reality until she gradually descends into a dream. In the moment reality blurs, she steps into her own dream as a lucid dreamer, while AI-generated dream imagery gradually floods the entire immersive space."
-      },
-      "role": {
-        "en": "",
-        "zh": ""
-      },
-      "alt": {
-        "en": "EMPLO · AI-generated Dance Background Video",
-        "zh": "EMPLO · AI舞蹈背景影像"
-      },
-      "url": "https://www.youtube.com/watch?v=169ClmB2v14",
-      "image": "media/works/work-18-02.webp?src=figma",
-      "gallery": [
-        "media/works/work-18-01.webp?src=figma",
-        "media/works/work-18-03.webp?src=figma",
-        "media/works/work-18-04.webp?src=figma",
-        "media/works/work-18-05.webp?src=figma"
-      ],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 18 頁 · Figma 圖層 34:75",
-      "tagIds": [
-        "artwork"
-      ],
-      "layout": {
-        "ratio": "auto",
-        "fit": "cover"
-      }
-    },
-    {
-      "id": "figma-20",
-      "title": {
-        "en": "Advertising Illustration Production",
-        "zh": "廣告插畫製作"
-      },
-      "category": {
-        "en": "Graphic Design",
-        "zh": "平面設計"
-      },
-      "year": "2019",
-      "summary": {
-        "zh": "為以「后羿射日」為主題的品牌動畫廣告製作 19 幅數碼插畫。",
-        "en": "This is a series of 19 digital illustrations created for an animated advertisement themed on \"Hou Yi Shooting the Suns\" for a melon seed brand."
-      },
-      "role": {
-        "en": "",
-        "zh": ""
-      },
-      "alt": {
-        "en": "Advertising Illustration Production",
-        "zh": "廣告插畫製作"
-      },
-      "url": "",
-      "image": "media/works/work-20-02.webp?src=figma",
-      "gallery": [
-        "media/works/work-20-01.webp?src=figma",
-        "media/works/work-20-03.webp?src=figma",
-        "media/works/work-20-04.webp?src=figma",
-        "media/works/work-20-05.webp?src=figma"
-      ],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 20 頁 · Figma 圖層 1:33",
-      "tagIds": [
-        "graphic"
-      ],
-      "layout": {
-        "ratio": "auto",
-        "fit": "cover"
-      }
-    },
-    {
-      "id": "figma-21",
-      "title": {
-        "en": "Event Illustration Creation",
-        "zh": "活動插畫製作"
-      },
-      "category": {
-        "en": "Graphic Design",
-        "zh": "平面設計"
-      },
-      "year": "2019",
-      "summary": {
-        "zh": "為 TGC 騰訊數字文創節繪製，結合《王者榮耀》的上官婉兒與越劇元素。",
-        "en": "This illustration was created for the TGC Tencent Digital Cultural & Creative Festival, integrating the character Shangguan Wan'er from Honor of Kings with elements of Yue Opera."
-      },
-      "role": {
-        "en": "",
-        "zh": ""
-      },
-      "alt": {
-        "en": "Event Illustration Creation",
-        "zh": "活動插畫製作"
-      },
-      "url": "",
-      "image": "media/works/work-21-01.webp?src=figma",
-      "gallery": [
-        "media/works/work-21-02.webp?src=figma",
-        "media/works/work-21-03.webp?src=figma",
-        "media/works/work-21-04.webp?src=figma"
-      ],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 21 頁 · Figma 圖層 1:43",
-      "tagIds": [
-        "graphic"
-      ],
-      "layout": {
-        "ratio": "auto",
-        "fit": "cover"
-      }
-    },
-    {
-      "id": "figma-22",
-      "title": {
-        "en": "Concert Poster · Trombone",
-        "zh": "音樂會海報 · 長號"
-      },
-      "category": {
-        "en": "Graphic Design",
-        "zh": "平面設計"
-      },
-      "year": "2020",
-      "summary": {
-        "zh": "為長號演奏家的音樂會所製作的海報， 海報中人物肖像為模仿諾貝爾獎風格的手繪插畫，另有照片版海報。",
-        "en": "Created for a trombonist's concert, this poster presents a hand-drawn portrait crafted in the tradition of Nobel Prize illustrations. An alternative version using photography was also developed."
-      },
-      "role": {
-        "en": "",
-        "zh": ""
-      },
-      "alt": {
-        "en": "Concert Poster · Trombone",
-        "zh": "音樂會海報 · 長號"
-      },
-      "url": "",
-      "image": "media/works/work-22-01.webp?src=figma",
-      "gallery": [
-        "media/works/work-22-02.webp?src=figma"
-      ],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 22 頁 · Figma 圖層 1:35",
-      "tagIds": [
-        "graphic"
-      ],
-      "layout": {
-        "ratio": "auto",
-        "fit": "contain"
-      }
-    },
-    {
-      "id": "figma-23",
-      "title": {
-        "en": "Concert Poster · Oboe",
-        "zh": "音樂會海報 · 雙簧管"
-      },
-      "category": {
-        "en": "Graphic Design",
-        "zh": "平面設計"
-      },
-      "year": "2020",
-      "summary": {
-        "zh": "為雙簧管音樂會製作兩張海報與兩張節目單。",
-        "en": "A set of promotional materials for an oboist's concert, comprising 2 posters and 2 concert programs."
-      },
-      "role": {
-        "en": "",
-        "zh": ""
-      },
-      "alt": {
-        "en": "Concert Poster · Oboe",
-        "zh": "音樂會海報 · 雙簧管"
-      },
-      "url": "",
-      "image": "media/works/work-23-02.webp?src=figma",
-      "gallery": [
-        "media/works/work-23-01.webp?src=figma",
-        "media/works/work-23-03.webp?src=figma",
-        "media/works/work-23-04.webp?src=figma"
-      ],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 23 頁 · Figma 圖層 1:37",
-      "tagIds": [
-        "graphic"
-      ],
-      "layout": {
-        "ratio": "auto",
-        "fit": "contain"
       }
     },
     {
@@ -1054,418 +3648,6 @@
         "ratio": "auto",
         "fit": "contain"
       }
-    },
-    {
-      "id": "figma-26",
-      "title": {
-        "en": "Workshop Poster",
-        "zh": "工作坊海報"
-      },
-      "category": {
-        "en": "Graphic Design",
-        "zh": "平面設計"
-      },
-      "year": "2022",
-      "summary": {
-        "zh": "為景德鎮百陶會的工作坊設計宣傳海報。",
-        "en": "Promotional poster designed for the Bai Tao Hui workshop in Jingdezhen."
-      },
-      "role": {
-        "en": "",
-        "zh": ""
-      },
-      "alt": {
-        "en": "Workshop Poster",
-        "zh": "工作坊海報"
-      },
-      "url": "",
-      "image": "media/works/work-26-01.webp?src=figma",
-      "gallery": [],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 26 頁 · Figma 圖層 1:45",
-      "tagIds": [
-        "graphic"
-      ],
-      "layout": {
-        "ratio": "auto",
-        "fit": "contain"
-      }
-    },
-    {
-      "id": "figma-27",
-      "title": {
-        "en": "Nonhumotion · Exhibition Poster",
-        "zh": "非人之感 · 展覽海報"
-      },
-      "category": {
-        "en": "Graphic Design",
-        "zh": "平面設計"
-      },
-      "year": "2025",
-      "summary": {
-        "zh": "為香港大館的《非人之感》展覽設計主海報及公開徵集物料。",
-        "en": "Visual identity designed for the exhibition \"nonhumotion\" hosted at Tai Kwun in Hong Kong, including a main exhibition poster and a public open call announcement."
-      },
-      "role": {
-        "en": "",
-        "zh": ""
-      },
-      "alt": {
-        "en": "Nonhumotion · Exhibition Poster",
-        "zh": "非人之感 · 展覽海報"
-      },
-      "url": "",
-      "image": "media/works/work-27-01.webp?src=figma",
-      "gallery": [
-        "media/works/work-27-02.webp?src=figma"
-      ],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 27 頁 · Figma 圖層 1:47",
-      "tagIds": [
-        "graphic"
-      ],
-      "layout": {
-        "ratio": "auto",
-        "fit": "contain"
-      }
-    },
-    {
-      "id": "figma-30",
-      "title": {
-        "en": "Play It Again, For the Next Time · Artwork Video",
-        "zh": "再戲其中，為再夢回 · 藝術品視頻"
-      },
-      "category": {
-        "en": "Video Production",
-        "zh": "視頻製作"
-      },
-      "year": "2024",
-      "summary": {
-        "zh": "為展覽於藝穗會的藝術品《再戲其中，為再夢回》所剪輯的短片， 包含作品介紹與觀眾體驗等場景。時長2分鐘，製作流程包含後期剪輯。",
-        "en": "This video was edited for the exhibition of the artwork PLAY IT AGAIN, FOR THE NEXT TIME at the Fringe Club, featuring scenes such as the work introduction and audience experience. Duration: 2 minutes.Production involved post-production editing."
-      },
-      "role": {
-        "en": "",
-        "zh": ""
-      },
-      "alt": {
-        "en": "Play It Again, For the Next Time · Artwork Video",
-        "zh": "再戲其中，為再夢回 · 藝術品視頻"
-      },
-      "url": "",
-      "image": "media/works/work-30-01.webp?src=figma",
-      "gallery": [
-        "media/works/work-30-02.webp?src=figma",
-        "media/works/work-30-03.webp?src=figma",
-        "media/works/work-30-04.webp?src=figma",
-        "media/works/work-30-05.webp?src=figma"
-      ],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 30 頁 · Figma 圖層 1:53",
-      "tagIds": [
-        "video"
-      ],
-      "layout": {
-        "ratio": "auto",
-        "fit": "cover"
-      }
-    },
-    {
-      "id": "figma-31",
-      "title": {
-        "en": "Nonhumotion · Exhibition Teaser",
-        "zh": "非人之感 · 展覽預告片"
-      },
-      "category": {
-        "en": "Video Production",
-        "zh": "視頻製作"
-      },
-      "year": "2025",
-      "summary": {
-        "zh": "本片是為了於香港大館舉辦的展覽「非人之感」所製作的 預告短片，內容涵蓋了展覽前期舉辦的系列工作坊及布展籌備過程。 影片時長2分49秒，整個製作流程包含前期拍攝與後期剪輯。",
-        "en": "This teaser was created for the exhibition \"Nonhumotion\" at Tai Kwun in Hong Kong, incorporating footage from preliminary workshops and preparatory work for the exhibition. Video duration: 2 minutes 49 seconds. The production process includes both filming and editing."
-      },
-      "role": {
-        "en": "",
-        "zh": ""
-      },
-      "alt": {
-        "en": "Nonhumotion · Exhibition Teaser",
-        "zh": "非人之感 · 展覽預告片"
-      },
-      "url": "https://www.youtube.com/watch?v=rBP_YKBfTwg&t=2s",
-      "image": "media/works/work-31-02.webp?src=figma",
-      "gallery": [
-        "media/works/work-31-01.webp?src=figma",
-        "media/works/work-31-03.webp?src=figma",
-        "media/works/work-31-04.webp?src=figma",
-        "media/works/work-31-05.webp?src=figma"
-      ],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 31 頁 · Figma 圖層 1:55",
-      "tagIds": [
-        "video"
-      ],
-      "layout": {
-        "ratio": "auto",
-        "fit": "cover"
-      }
-    },
-    {
-      "id": "figma-32",
-      "title": {
-        "en": "Future Tense · Exhibition Teaser",
-        "zh": "未來文化遺產 · 展覽預告片"
-      },
-      "category": {
-        "en": "Video Production",
-        "zh": "視頻製作"
-      },
-      "year": "2025",
-      "summary": {
-        "zh": "本片是為了於香港藝術中心舉辦的展覽「未來文化遺產」所製作的預告短片， 內容涵蓋了參展的藝術作品速覽與展覽信息。影片時長48秒，製作流程包含後期剪輯。",
-        "en": "This teaser was created for the exhibition \"Future Tense\" at the Hong Kong Arts Centre, featuring artwork previews and exhibition information. Duration: 48 seconds. Production involved post-production editing."
-      },
-      "role": {
-        "en": "",
-        "zh": ""
-      },
-      "alt": {
-        "en": "Future Tense · Exhibition Teaser",
-        "zh": "未來文化遺產 · 展覽預告片"
-      },
-      "url": "https://www.youtube.com/watch?v=3Y6HWTREfNc",
-      "image": "media/works/work-32-01.webp?src=figma",
-      "gallery": [
-        "media/works/work-32-02.webp?src=figma",
-        "media/works/work-32-03.webp?src=figma",
-        "media/works/work-32-04.webp?src=figma",
-        "media/works/work-32-05.webp?src=figma"
-      ],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 32 頁 · Figma 圖層 20:18",
-      "tagIds": [
-        "video"
-      ],
-      "layout": {
-        "ratio": "auto",
-        "fit": "cover"
-      }
-    },
-    {
-      "id": "figma-33",
-      "title": {
-        "en": "Nonhumotion · Exhibition Video",
-        "zh": "非人之感 · 展覽視頻"
-      },
-      "category": {
-        "en": "Video Production",
-        "zh": "視頻製作"
-      },
-      "year": "2025",
-      "summary": {
-        "zh": "為舉辦於香港大館的展覽「非人之感」所做的展覽視頻，包含了布展現場 作品呈現與觀眾互動。影片時長2分57秒，整個製作流程包含拍攝與剪輯。",
-        "en": "This video was created for the exhibition \"Nonhumotion\" at Tai Kwun in Hong Kong, containing footage of the exhibition setup, artwork presentation, and audience interaction. Duration: 2 minutes 57 seconds. The production process includes filming and editing."
-      },
-      "role": {
-        "en": "",
-        "zh": ""
-      },
-      "alt": {
-        "en": "Nonhumotion · Exhibition Video",
-        "zh": "非人之感 · 展覽視頻"
-      },
-      "url": "https://www.youtube.com/watch?v=o2iZKiJB9So&t=11s",
-      "image": "media/works/work-33-03.webp?src=figma",
-      "gallery": [
-        "media/works/work-33-01.webp?src=figma",
-        "media/works/work-33-02.webp?src=figma",
-        "media/works/work-33-04.webp?src=figma",
-        "media/works/work-33-05.webp?src=figma"
-      ],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 33 頁 · Figma 圖層 20:27",
-      "tagIds": [
-        "video"
-      ],
-      "layout": {
-        "ratio": "auto",
-        "fit": "cover"
-      }
-    },
-    {
-      "id": "figma-34",
-      "title": {
-        "en": "The Past Is in the Future · Artwork Video",
-        "zh": "過去已融入未來 · 藝術品視頻"
-      },
-      "category": {
-        "en": "Video Production",
-        "zh": "視頻製作"
-      },
-      "year": "2025",
-      "summary": {
-        "zh": "為展出於香港藝術中心的「未來文化遺產」展覽中的藝術品《過去已融入未來》 所做的視頻，包含了作品呈現與觀眾互動。影片時長2分51秒，製作流程包含後期剪輯。",
-        "en": "This video was created for the artwork THE PAST IS IN THE FUTURE exhibited in “Future Tense” at the Hong Kong Arts Centre, featuring the work's presentation and audience interaction. Duration: 2 minutes 51 seconds. The production involved post-production editing."
-      },
-      "role": {
-        "en": "",
-        "zh": ""
-      },
-      "alt": {
-        "en": "The Past Is in the Future · Artwork Video",
-        "zh": "過去已融入未來 · 藝術品視頻"
-      },
-      "url": "https://www.youtube.com/watch?v=ULV5y5Q2LGU",
-      "image": "media/works/work-34-04.webp?src=figma",
-      "gallery": [
-        "media/works/work-34-01.webp?src=figma",
-        "media/works/work-34-02.webp?src=figma",
-        "media/works/work-34-03.webp?src=figma",
-        "media/works/work-34-05.webp?src=figma"
-      ],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 34 頁 · Figma 圖層 20:36",
-      "tagIds": [
-        "video"
-      ],
-      "layout": {
-        "ratio": "auto",
-        "fit": "cover"
-      }
-    },
-    {
-      "id": "figma-35",
-      "title": {
-        "en": "What You See Is What You Eat · Artwork Video",
-        "zh": "所見即所食 · 藝術品視頻"
-      },
-      "category": {
-        "en": "Video Production",
-        "zh": "視頻製作"
-      },
-      "year": "2025",
-      "summary": {
-        "zh": "為展出於香港藝術中心的「未來文化遺產」展覽中的藝術品《所見即所食》 所做的視頻，包含了作品呈現與觀眾互動。影片時長1分36秒，整個製作流程包含後期剪輯。",
-        "en": "This video was created for the artwork WHAT YOU SEE IS WHAT YOU EAT exhibited in \"Future Tense\" at the Hong Kong Arts Centre, featuring the work's presentation and audience interaction. Duration: 1 minute 36 seconds.The production involved post-production editing."
-      },
-      "role": {
-        "en": "",
-        "zh": ""
-      },
-      "alt": {
-        "en": "What You See Is What You Eat · Artwork Video",
-        "zh": "所見即所食 · 藝術品視頻"
-      },
-      "url": "https://www.youtube.com/watch?v=OQ-HIt0aOLU",
-      "image": "media/works/work-35-04.webp?src=figma",
-      "gallery": [
-        "media/works/work-35-01.webp?src=figma",
-        "media/works/work-35-02.webp?src=figma",
-        "media/works/work-35-03.webp?src=figma",
-        "media/works/work-35-05.webp?src=figma"
-      ],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 35 頁 · Figma 圖層 20:45",
-      "tagIds": [
-        "video"
-      ],
-      "layout": {
-        "ratio": "auto",
-        "fit": "cover"
-      }
-    },
-    {
-      "id": "figma-37",
-      "title": {
-        "en": "Arts Itoya · Exhibition Video",
-        "zh": "伊東屋藝術中心 · 展覽視頻"
-      },
-      "category": {
-        "en": "Video Production",
-        "zh": "視頻製作"
-      },
-      "year": "2025",
-      "summary": {
-        "zh": "為舉辦於日本九州佐賀縣武雄市伊東屋藝術中心的多媒體展覽所做的視頻， 包含了三個作品的呈現與觀眾互動。影片時長2分18秒，整個製作流程包含後期剪輯。",
-        "en": "This video was created for the multimedia exhibition held at Arts Itoya in Takeo City, Saga Prefecture, Kyushu, Japan. It features the presentation of three artworks and audience interaction. Duration: 2 minutes 18 seconds. The production process involved post-production editing."
-      },
-      "role": {
-        "en": "",
-        "zh": ""
-      },
-      "alt": {
-        "en": "Arts Itoya · Exhibition Video",
-        "zh": "伊東屋藝術中心 · 展覽視頻"
-      },
-      "url": "https://www.youtube.com/watch?v=kf9dRUz1Ik8",
-      "image": "media/works/work-37-04.webp?src=figma",
-      "gallery": [
-        "media/works/work-37-01.webp?src=figma",
-        "media/works/work-37-02.webp?src=figma",
-        "media/works/work-37-03.webp?src=figma",
-        "media/works/work-37-05.webp?src=figma"
-      ],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 37 頁 · Figma 圖層 20:63",
-      "tagIds": [
-        "video"
-      ],
-      "layout": {
-        "ratio": "auto",
-        "fit": "cover"
-      }
-    },
-    {
-      "id": "figma-38",
-      "title": {
-        "en": "Down to the Holograph · Artwork Video",
-        "zh": "直至全息 · 藝術品視頻"
-      },
-      "category": {
-        "en": "Video Production",
-        "zh": "視頻製作"
-      },
-      "year": "2025",
-      "summary": {
-        "zh": "本視頻為意大利多米切拉文化工廠的「多米切拉藝術節」參展作品《直至全息》所 製作，記錄了作品的現場呈現及觀眾互動過程。影片時長2分01秒，整個製作流程包含後期剪輯。",
-        "en": "This video was created for the artwork DOWN TO THE HOLOGRAPH, exhibited by Kulturfactory Domicella, Italy, as part of Domicella Festival. The video documents the presentation of the artwork and its interaction with the audience. Duration: 2 minutes 1 second. The production process involved post-production editing."
-      },
-      "role": {
-        "en": "",
-        "zh": ""
-      },
-      "alt": {
-        "en": "Down to the Holograph · Artwork Video",
-        "zh": "直至全息 · 藝術品視頻"
-      },
-      "url": "https://www.youtube.com/watch?v=ePoZFY7qrLs",
-      "image": "media/works/work-38-01.webp?src=figma",
-      "gallery": [
-        "media/works/work-38-02.webp?src=figma",
-        "media/works/work-38-03.webp?src=figma",
-        "media/works/work-38-04.webp?src=figma",
-        "media/works/work-38-05.webp?src=figma"
-      ],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 38 頁 · Figma 圖層 20:72",
-      "tagIds": [
-        "video"
-      ],
-      "layout": {
-        "ratio": "auto",
-        "fit": "cover"
-      }
     }
   ],
   "timeline": [
@@ -1486,7 +3668,7 @@
         "zh": "曾任香港城市大學創意媒體學院 Studio for Narrative Spaces 全職研究助理。\n策劃與記錄展覽及藝術活動，製作生成式 AI 影像、宣傳物料與展覽佈局原型。\n對接香港藝術發展局的資助申請，處理預算、報銷及統計。協調場地、藝術家、合約、作品運輸及佈撤展。\n設計維護展覽資訊網站，管理攝影、攝像及電子設備。",
         "zhHans": "曾任香港城市大学创意媒体学院 Studio for Narrative Spaces 全职研究助理。\n策划与记录展览及艺术活动，制作生成式 AI 影像、宣传物料与展览布局原型。\n对接香港艺术发展局的资助申请，处理预算、报销及统计。协调场地、艺术家、合约、作品运输及布撤展。\n设计维护展览资讯网站，管理摄影、摄像及电子设备。"
       },
-      "url": "",
+      "url": "https://recfro.github.io/people/",
       "draft": false
     },
     {
@@ -1528,11 +3710,70 @@
       "draft": false
     },
     {
+      "id": "reception-77th",
+      "title": {
+        "zh": "香港文化藝術界慶祝中華人民共和國成立 77 周年酒會",
+        "en": "Hong Kong Arts and Cultural Sector 77th National Day Reception"
+      },
+      "kind": "project",
+      "date": "2026.10.12",
+      "place": {
+        "zh": "太古廣場 · 香港 JW 萬豪酒店",
+        "en": "JW Marriott Hotel Hong Kong, Pacific Place"
+      },
+      "description": {
+        "en": "Art installation planning",
+        "zh": "藝術裝置策劃"
+      },
+      "url": "https://webcast.info.gov.hk/revamp/chi/news/0000011140_mp4.html",
+      "draft": false
+    },
+    {
+      "id": "recognition-cv",
+      "title": {
+        "zh": "第四屆遵義海龍屯國際影像文化周",
+        "en": "4th Zunyi Hailongtun International Image Culture Week",
+        "zhHans": "第四届遵义海龙屯国际影像文化周"
+      },
+      "kind": "project",
+      "date": "2026.08.15–09.15",
+      "place": {
+        "zh": "辨認重塑 · 中國遵義",
+        "en": "Recognition · Reconstruction · Zunyi, China",
+        "zhHans": "辨认重塑 · 中国遵义"
+      },
+      "description": {
+        "zh": "以人工智能生成視頻《難卻》參展，並負責展覽技術及參與影像製作。",
+        "en": "Exhibited the AI-generated video Unrestrained Emotions and contributed exhibition technology and video production."
+      },
+      "url": "https://recfro.github.io/reconstruction/",
+      "draft": false
+    },
+    {
+      "id": "corner-cv",
+      "title": {
+        "zh": "非人之感 3.0 · 賽博引力",
+        "en": "NONHUMOTION 3.0 Cyber Gravity"
+      },
+      "kind": "project",
+      "date": "2026.08.08–09.02",
+      "place": {
+        "zh": "The Corner Shop · 香港蒙德里安酒店",
+        "en": "The Corner Shop · Mondrian Hong Kong"
+      },
+      "description": {
+        "zh": "機械臂控制與編程、裝置搭建、作品視頻製作與剪輯",
+        "en": "Robotic arm control and programming, installation, video production and editing"
+      },
+      "url": "https://www.thecornershophk.com/portfolio-collections/past/untitled-project-3005cc",
+      "draft": false
+    },
+    {
       "id": "cyber-self-portrait",
       "kind": "project",
       "date": "2026.06.14",
       "title": {
-        "en": "GenAI Cyber Self-Portrait Workshop",
+        "en": "GenAI Cyber Self-Portrait Workshop · PONG! Zhang Dali Art Exhibition",
         "zh": "張達利藝術展公共教育 GenAI 賽博自畫像工作坊"
       },
       "place": {
@@ -1544,6 +3785,56 @@
         "zh": "工作坊策劃與導師"
       },
       "url": "",
+      "draft": false,
+      "sources": [
+        {
+          "label": "Session 1",
+          "labelZh": "第一期",
+          "url": "https://mp.weixin.qq.com/s/CB5y6_23hkIIAYar1Qe_KA"
+        },
+        {
+          "label": "Session 2",
+          "labelZh": "第二期",
+          "url": "https://mp.weixin.qq.com/s/zI6YkFKv73R60E9MXpuefg"
+        }
+      ]
+    },
+    {
+      "id": "kcc-cv",
+      "title": {
+        "en": "Speculative Visions of a Post-Climate Future",
+        "zh": "氣候未來式"
+      },
+      "kind": "project",
+      "date": "2026.06.04–07.04",
+      "place": {
+        "zh": "駐香港韓國文化院 · PMQ 元創方",
+        "en": "Korean Cultural Center in Hong Kong · PMQ"
+      },
+      "description": {
+        "zh": "展覽製作與執行策展。負責《非人之感 2.0》的機械臂控制與編程。",
+        "en": "Produced and coordinated the exhibition and programmed the robotic arms for NONHUMOTION 2.0."
+      },
+      "url": "https://exhibitionarchive.github.io/kcc-post-climate-future/",
+      "draft": false
+    },
+    {
+      "id": "dreamscapes-cv",
+      "title": {
+        "en": "Dreamscapes",
+        "zh": "築夢（Dreamscapes）"
+      },
+      "kind": "project",
+      "date": "2026.02.27–03.10",
+      "place": {
+        "zh": "香港藝術中心",
+        "en": "Hong Kong Arts Centre"
+      },
+      "description": {
+        "zh": "展覽製作、參展藝術家。《成功的搖籃》技術負責人。",
+        "en": "Exhibition producer and participating artist. Technical lead for Cradle of Success."
+      },
+      "url": "https://dreamscapeshk.wordpress.com/",
       "draft": false
     },
     {
@@ -1555,14 +3846,14 @@
         "zh": "慶祝中華人民共和國成立 76 周年圖書館進校系列工作坊"
       },
       "place": {
-        "en": "Participating schools in Hong Kong",
-        "zh": "皇后山學校、馬鞍山中學、信禮小學"
+        "zh": "救世軍中原慈善基金皇后山學校、明愛馬鞍山中學、迦密愛禮信小學",
+        "en": "The Salvation Army Centaline Charity Fund Queen’s Hill School, Caritas Ma On Shan Secondary School and Carmel Alison Lam Primary School"
       },
       "description": {
-        "en": "Workshop planning and instruction",
-        "zh": "工作坊策劃與導師"
+        "zh": "繩結編織工作坊策劃與導師",
+        "en": "Knot-tying workshop planning and instruction"
       },
-      "url": "",
+      "url": "https://www.orangenews.hk/culturevideo/V34yNb6/%E6%9C%89%E7%89%87-2025-%E8%A1%8C%E8%B5%B0%E7%9A%84%E5%9C%96%E6%9B%B8%E9%A4%A8-%E5%85%AC%E7%9B%8A%E6%B4%BB%E5%8B%95%E7%B5%90%E6%9D%9F-%E7%B5%90%E5%90%88%E9%96%B1%E8%AE%80%E5%92%8C%E5%89%B5%E4%BD%9C%E7%82%BA%E6%A0%A1%E5%9C%92-%E6%9B%B8-%E9%80%81%E5%BF%AB%E6%A8%82.shtml",
       "draft": false
     },
     {
@@ -1581,7 +3872,7 @@
         "en": "Art installation planning",
         "zh": "藝術裝置策劃"
       },
-      "url": "",
+      "url": "https://www.info.gov.hk/gia/general/202510/09/P2025100900558p.htm",
       "draft": false
     },
     {
@@ -1600,7 +3891,7 @@
         "en": "Executive exhibition production, filming and editing, design and coordination",
         "zh": "執行策展、影像拍攝與製作、宣傳與網站設計、協調聯絡"
       },
-      "url": "https://scholars.cityu.edu.hk/en/publications/future-tense-a-groundbreaking-exploration-of-the-intangible-cultu/",
+      "url": "https://hkac.org.hk/en/calendar_detail/?u=k051B7XoAMg",
       "draft": false
     },
     {
@@ -1616,10 +3907,10 @@
         "zh": "香港大館"
       },
       "description": {
-        "en": "Executive exhibition production, filming and editing, design and coordination",
-        "zh": "執行策展、影像拍攝與製作、宣傳與網站設計、協調聯絡"
+        "zh": "執行策展、技術支援、影像拍攝與剪輯、宣傳與網站設計、協調聯絡",
+        "en": "Executive exhibition production, technical support, filming and editing, publicity and website design, and coordination"
       },
-      "url": "https://scholars.cityu.edu.hk/en/publications/nonhumotion-participatory-art-for-climate-action/",
+      "url": "https://nonhumotion.wordpress.com/",
       "draft": false
     },
     {
@@ -1628,17 +3919,17 @@
       "date": "2024.10.15–19",
       "title": {
         "en": "Dreamscaping",
-        "zh": ""
+        "zh": "築夢：無垠之旅（Dreamscaping）"
       },
       "place": {
         "en": "Fringe Club, Hong Kong",
         "zh": "香港藝穗會"
       },
       "description": {
-        "en": "Exhibition technology planning and participating artist",
-        "zh": "展覽技術方案規劃及參展藝術家"
+        "zh": "展覽設備與 AI 技術方案規劃、參展藝術家、AI 漫畫創作",
+        "en": "Exhibition technology planning, exhibiting artist and AI comics creator"
       },
-      "url": "",
+      "url": "https://sites.google.com/view/dreamscapingborderlessjourney/",
       "draft": false
     },
     {
@@ -1657,7 +3948,7 @@
         "en": "Executive exhibition production, filming and editing",
         "zh": "執行策展、影像拍攝與製作"
       },
-      "url": "",
+      "url": "https://www.cafa.com.cn/cn/news/details/8331302",
       "draft": false
     },
     {
@@ -1713,8 +4004,8 @@
         "zh": ""
       },
       "role": {
-        "en": "Co-author",
-        "zh": "共同作者"
+        "en": "Second author",
+        "zh": "第二作者"
       },
       "url": "https://doi.org/10.1145/3803784.3809265",
       "cityu": true,
@@ -1731,6 +4022,189 @@
       "draft": false
     },
     {
+      "id": "recognition",
+      "title": {
+        "zh": "第四屆遵義海龍屯國際影像文化周",
+        "en": "4th Zunyi Hailongtun International Image Culture Week",
+        "zhHans": "第四届遵义海龙屯国际影像文化周"
+      },
+      "kind": "exhibition",
+      "year": "2026",
+      "venue": {
+        "zh": "辨認重塑 · 中國遵義",
+        "en": "Recognition · Reconstruction · Zunyi, China",
+        "zhHans": "辨认重塑 · 中国遵义"
+      },
+      "role": {
+        "zh": "參展藝術家",
+        "en": "Exhibiting artist"
+      },
+      "url": "https://recfro.github.io/reconstruction/",
+      "sources": [
+        {
+          "url": "https://mp.weixin.qq.com/s/J8IWM4SY4FaXjsiBC8j2CQ",
+          "label": "Project reference"
+        }
+      ],
+      "draft": false,
+      "period": "2026.08.15–09.15"
+    },
+    {
+      "id": "corner-3",
+      "title": {
+        "zh": "非人之感 3.0 · 賽博引力",
+        "en": "NONHUMOTION 3.0 Cyber Gravity"
+      },
+      "kind": "exhibition",
+      "year": "2026",
+      "venue": {
+        "zh": "The Corner Shop · 香港蒙德里安酒店",
+        "en": "The Corner Shop · Mondrian Hong Kong"
+      },
+      "role": {
+        "zh": "機械臂控制與編程",
+        "en": "Robotic arm control and programming"
+      },
+      "url": "https://www.thecornershophk.com/portfolio-collections/past/untitled-project-3005cc",
+      "sources": [],
+      "draft": false,
+      "period": "2026.08.08–09.02"
+    },
+    {
+      "id": "cradle-london",
+      "title": {
+        "en": "ACM Creativity & Cognition 2026 Art Exhibition",
+        "zh": "ACM Creativity & Cognition 2026 藝術展"
+      },
+      "kind": "exhibition",
+      "year": "2026",
+      "venue": {
+        "zh": "中央聖馬丁學院 · 倫敦",
+        "en": "Central Saint Martins, London"
+      },
+      "role": {
+        "zh": "藝術家、技術負責人",
+        "en": "Artist and technical lead"
+      },
+      "url": "https://cc.acm.org/2026/artexhibition/",
+      "sources": [
+        {
+          "url": "https://recfreq.wordpress.com/portfolio/cradle-of-success/",
+          "label": "Project reference"
+        }
+      ],
+      "draft": false,
+      "period": "2026.07"
+    },
+    {
+      "id": "post-climate",
+      "title": {
+        "en": "Speculative Visions of a Post-Climate Future",
+        "zh": "氣候未來式"
+      },
+      "kind": "exhibition",
+      "year": "2026",
+      "venue": {
+        "zh": "駐香港韓國文化院 · PMQ 元創方",
+        "en": "Korean Cultural Center in Hong Kong · PMQ"
+      },
+      "role": {
+        "zh": "製作人、機械臂編程",
+        "en": "Producer and robot programmer"
+      },
+      "url": "https://exhibitionarchive.github.io/kcc-post-climate-future/",
+      "sources": [
+        {
+          "url": "https://scholars.cityu.edu.hk/en/publications/speculative-visions-of-a-post-climate-future/",
+          "label": "CityUHK Scholars"
+        }
+      ],
+      "draft": false,
+      "period": "2026.06.04–07.04"
+    },
+    {
+      "id": "land-barcelona",
+      "title": {
+        "en": "Sitio protegido",
+        "zh": "Sitio protegido"
+      },
+      "kind": "exhibition",
+      "year": "2026",
+      "venue": {
+        "zh": "HABA Art Lab · 西班牙巴塞羅那",
+        "en": "HABA Art Lab, Barcelona, Spain"
+      },
+      "role": {
+        "zh": "生成式 AI 影像創作",
+        "en": "Generative AI video artist"
+      },
+      "url": "https://www.instagram.com/p/DXpTScYDnBS/?utm_source=ig_web_copy_link",
+      "sources": [
+        {
+          "url": "https://recfreq.wordpress.com/portfolio/l-a-n-d-twice-told/",
+          "label": "Project reference"
+        }
+      ],
+      "draft": false,
+      "period": "2026.04.22–05.01"
+    },
+    {
+      "id": "dreamscapes-hk",
+      "title": {
+        "en": "Dreamscapes",
+        "zh": "築夢（Dreamscapes）"
+      },
+      "kind": "exhibition",
+      "year": "2026",
+      "venue": {
+        "zh": "香港藝術中心",
+        "en": "Hong Kong Arts Centre"
+      },
+      "role": {
+        "zh": "製作人、參展藝術家",
+        "en": "Producer and exhibiting artist"
+      },
+      "url": "https://dreamscapeshk.wordpress.com/",
+      "sources": [
+        {
+          "url": "https://dreamscapeshk.wordpress.com/2026/01/30/cradle-of-success/",
+          "label": "Project reference"
+        },
+        {
+          "url": "https://hkac.org.hk/en/calendar_detail/?u=zLjmr_Q2yOc",
+          "label": "Hong Kong Arts Centre"
+        }
+      ],
+      "draft": false,
+      "period": "2026.02.27–03.10"
+    },
+    {
+      "id": "water-taiwan",
+      "title": {
+        "zh": "W.A.T.E.R TWICE..TOLD",
+        "en": "W.A.T.E.R TWICE..TOLD"
+      },
+      "kind": "exhibition",
+      "year": "2026",
+      "venue": {
+        "zh": "TESA 創意中心 · 台灣",
+        "en": "TESA Creative Center, Taiwan"
+      },
+      "role": {
+        "zh": "生成式 AI 影像創作",
+        "en": "Generative AI video artist"
+      },
+      "url": "https://www.tesacc.com/exhibition#:~:text=RAY%20LC%20%E9%A7%90%E6%9D%91%E5%89%B5%E4%BD%9C%E5%B1%95",
+      "sources": [
+        {
+          "url": "https://recfreq.wordpress.com/portfolio/w-a-t-e-r-twice-told/",
+          "label": "Project reference"
+        }
+      ],
+      "draft": false,
+      "period": "2026.01.10–11"
+    },
+    {
       "id": "dream-paper",
       "title": {
         "en": "Play It Again, For the Next Time: Iteratively Reinterpreting Dreams with Generative AI",
@@ -1743,8 +4217,8 @@
         "zh": ""
       },
       "role": {
-        "en": "Co-author",
-        "zh": "共同作者"
+        "en": "Second author",
+        "zh": "第二作者"
       },
       "url": "https://doi.org/10.1145/3775021.3787083",
       "cityu": true,
@@ -1764,7 +4238,7 @@
       "id": "nonhumotion",
       "title": {
         "en": "NONHUMOTION: Participatory Art for Climate Action",
-        "zh": ""
+        "zh": "非人之感"
       },
       "kind": "exhibition",
       "year": "2025",
@@ -1776,7 +4250,7 @@
         "en": "Artist",
         "zh": "參展藝術家"
       },
-      "url": "https://scholars.cityu.edu.hk/en/publications/nonhumotion-participatory-art-for-climate-action/",
+      "url": "https://nonhumotion.wordpress.com/",
       "cityu": true,
       "sources": [
         {
@@ -1788,7 +4262,8 @@
           "url": "https://orcid.org/0009-0001-9314-0373"
         }
       ],
-      "draft": false
+      "draft": false,
+      "period": "2025.03.09"
     },
     {
       "id": "future-tense",
@@ -1806,7 +4281,7 @@
         "en": "Producer",
         "zh": "製作人"
       },
-      "url": "https://scholars.cityu.edu.hk/en/publications/future-tense-a-groundbreaking-exploration-of-the-intangible-cultu/",
+      "url": "https://hkac.org.hk/en/calendar_detail/?u=k051B7XoAMg",
       "cityu": true,
       "sources": [
         {
@@ -1818,12 +4293,13 @@
           "url": "https://orcid.org/0009-0001-9314-0373"
         }
       ],
-      "draft": false
+      "draft": false,
+      "period": "2025.03.01–15"
     },
     {
       "id": "hakka",
       "title": {
-        "en": "“Salt is the Soul of Hakka Baked Chicken”: Reimagining Traditional Chinese Culinary ICH for Modern Contexts Without Losing Tradition",
+        "en": "\"Salt is the Soul of Hakka Baked Chicken\": Reimagining Traditional Chinese Culinary ICH for Modern Contexts Without Losing Tradition",
         "zh": ""
       },
       "kind": "publication",
@@ -1851,9 +4327,109 @@
       "draft": false
     },
     {
+      "id": "cradle-cityu",
+      "title": {
+        "zh": "成功的搖籃",
+        "en": "Cradle of Success"
+      },
+      "kind": "exhibition",
+      "year": "2025",
+      "venue": {
+        "zh": "香港城市大學 · 濤聲畫廊",
+        "en": "Singing Waves Gallery, City University of Hong Kong",
+        "zhHans": "香港城市大学 · 涛声画廊"
+      },
+      "role": {
+        "zh": "藝術家、技術負責人",
+        "en": "Artist and technical lead"
+      },
+      "url": "https://recfreq.wordpress.com/portfolio/cradle-of-success/",
+      "sources": [],
+      "draft": false,
+      "period": "2025.12.19–26"
+    },
+    {
+      "id": "sensing-light",
+      "title": {
+        "en": "Orbit of Light",
+        "zh": "Orbit of Light"
+      },
+      "kind": "exhibition",
+      "year": "2025",
+      "venue": {
+        "zh": "G.MAP · 韓國光州",
+        "en": "G.MAP · Gwangju, South Korea"
+      },
+      "role": {
+        "zh": "影像導演",
+        "en": "Video director"
+      },
+      "url": "https://gmap.gwangju.go.kr/bbs/board.php?bo_table=exhibition&wr_id=201",
+      "sources": [
+        {
+          "url": "https://recfreq.wordpress.com/portfolio/shadows-of-our-actions/",
+          "label": "Project reference"
+        }
+      ],
+      "draft": false,
+      "period": "2025.12.09–21"
+    },
+    {
+      "id": "itoya-takeo",
+      "title": {
+        "en": "Arts Itoya Residency Exhibition",
+        "zh": "Arts Itoya 駐留成果展"
+      },
+      "kind": "exhibition",
+      "year": "2025",
+      "venue": {
+        "zh": "日本佐賀縣武雄市",
+        "en": "Takeo, Saga, Japan"
+      },
+      "role": {
+        "zh": "《哢噠》共同創作、展覽視頻剪輯",
+        "en": "Clickloc co-creator and exhibition video editor"
+      },
+      "url": "https://www.instagram.com/p/DLEhi9tP6bT/",
+      "sources": [
+        {
+          "url": "https://www.youtube.com/watch?v=kf9dRUz1Ik8",
+          "label": "Exhibition video"
+        }
+      ],
+      "draft": false,
+      "period": "2025.06.22–26"
+    },
+    {
+      "id": "emplo-italy",
+      "title": {
+        "en": "Domicella Festival 2025",
+        "zh": "多米切拉藝術節 2025"
+      },
+      "kind": "exhibition",
+      "year": "2025",
+      "venue": {
+        "zh": "Kulturfactory · 意大利多米切拉",
+        "en": "Kulturfactory, Domicella, Italy"
+      },
+      "role": {
+        "zh": "影像導演、AI 舞蹈背景影像、作品視頻剪輯",
+        "en": "Video direction, AI dance projections and artwork video editing"
+      },
+      "url": "https://recfreq.wordpress.com/portfolio/emplo/#:~:text=Performed%20at%20Kulturfactory%20as%20part%20of%20Domicella%20Festival",
+      "sources": [
+        {
+          "url": "https://recfreq.wordpress.com/portfolio/emplo/",
+          "label": "Project reference"
+        }
+      ],
+      "draft": false,
+      "period": "2025.07.26"
+    },
+    {
       "id": "eroded",
       "title": {
-        "en": "“Being Eroded, Piece by Piece”: Enhancing Engagement and Storytelling in Cultural Heritage Dissemination by Exhibiting GenAI Co-Creation Artifacts",
+        "en": "\"Being Eroded, Piece by Piece\": Enhancing Engagement and Storytelling in Cultural Heritage Dissemination by Exhibiting GenAI Co-Creation Artifacts",
         "zh": ""
       },
       "kind": "publication",
@@ -1881,31 +4457,114 @@
       "draft": false
     },
     {
+      "id": "chinese-chi-24",
+      "title": {
+        "zh": "Chinese CHI 2024 藝術展",
+        "en": "Chinese CHI 2024 Art Gallery"
+      },
+      "kind": "exhibition",
+      "year": "2024",
+      "venue": {
+        "zh": "南方科技大學 · 深圳",
+        "en": "Southern University of Science and Technology, Shenzhen"
+      },
+      "role": {
+        "zh": "參展藝術家",
+        "en": "Exhibiting artist"
+      },
+      "url": "https://www.icachi.org/news/2025-01-30-art#play-it-again-for-the-next-time",
+      "sources": [
+        {
+          "url": "https://scholars.cityu.edu.hk/en/publications/play-it-again-for-the-next-time-chinese-chi-2024-art-gallery/",
+          "label": "CityUHK Scholars"
+        }
+      ],
+      "draft": false,
+      "period": "2024.11.22–25"
+    },
+    {
+      "id": "dreamscaping-fringe",
+      "title": {
+        "en": "Dreamscaping",
+        "zh": "築夢：無垠之旅（Dreamscaping）"
+      },
+      "kind": "exhibition",
+      "year": "2024",
+      "venue": {
+        "zh": "香港藝穗會",
+        "en": "Hong Kong Fringe Club"
+      },
+      "role": {
+        "zh": "參展藝術家",
+        "en": "Exhibiting artist"
+      },
+      "url": "https://sites.google.com/view/dreamscapingborderlessjourney/",
+      "sources": [
+        {
+          "url": "https://sites.google.com/view/dreamscapingborderlessjourney/artwork/play-it-again-for-the-next-time",
+          "label": "Project reference"
+        }
+      ],
+      "draft": false,
+      "period": "2024.10.15–19"
+    },
+    {
+      "id": "future-of-reality",
+      "kind": "exhibition",
+      "title": {
+        "en": "The Future of Reality",
+        "zh": "The Future of Reality"
+      },
+      "venue": {
+        "en": "ACM SIGGRAPH Digital Arts Community · Online exhibition",
+        "zh": "ACM SIGGRAPH Digital Arts Community · 線上展覽"
+      },
+      "year": "2024",
+      "period": "2024.07",
+      "role": {
+        "en": "AI video artist for the exhibited work",
+        "zh": "參展作品 AI 影像創作"
+      },
+      "url": "https://dac.siggraph.org/the-future-of-reality/",
+      "sources": [
+        {
+          "label": "Artwork entry",
+          "url": "https://dac.siggraph.org/artwork/present-future-past/"
+        }
+      ],
+      "draft": false
+    },
+    {
       "id": "present",
       "title": {
-        "en": "The Present in the Future is the Past",
-        "zh": ""
+        "en": "URBAN WALKS · Hong Kong",
+        "zh": "URBAN WALKS 香港站"
       },
       "kind": "exhibition",
       "year": "2023",
       "venue": {
-        "en": "Goethe-Institut Hongkong · Hong Kong Arts Centre",
-        "zh": "歌德學院 · 香港藝術中心"
+        "en": "Goethe-Gallery & Black Box Studio · Goethe-Institut Hongkong",
+        "zh": "香港歌德學院 · 歌德藝廊及黑盒子劇場"
       },
       "role": {
         "en": "AI Video Artist",
         "zh": "AI 影像創作者",
         "zhHans": "AI 影像创作者"
       },
-      "url": "https://scholars.cityu.edu.hk/en/publications/the-present-in-the-future-is-the-past/",
+      "url": "https://www.goethe.de/ins/hon/en/ver.cfm?event_id=25124383",
       "cityu": true,
       "sources": [
         {
           "label": "CityUHK Scholars",
           "url": "https://scholars.cityu.edu.hk/en/publications/the-present-in-the-future-is-the-past/"
+        },
+        {
+          "url": "https://urbanwalkhk.wordpress.com/",
+          "label": "Project reference"
         }
       ],
-      "draft": false
+      "draft": false,
+      "period": "2023.11.04–19"
     },
     {
       "id": "cafa-award-1",
@@ -2280,5 +4939,78 @@
       "media/works/work-38-05.webp?src=figma": 127
     }
   },
-  "archive": []
+  "archive": [],
+  "relations": {
+    "credits.recognition|projects.unrestrained-emotions": true,
+    "credits.recognition|projects.recognition-film": true,
+    "credits.corner-3|projects.nonhumotion-3": true,
+    "credits.corner-3|projects.corner-film": true,
+    "credits.cradle-london|projects.cradle-installation": true,
+    "credits.post-climate|projects.nonhumotion-2": true,
+    "credits.land-barcelona|projects.twice-land": true,
+    "credits.land-barcelona|projects.land-film": true,
+    "credits.dreamscapes-hk|projects.cradle-installation": true,
+    "credits.water-taiwan|projects.twice-water": true,
+    "credits.water-taiwan|projects.water-film": true,
+    "credits.cradle-cityu|projects.cradle-installation": true,
+    "credits.sensing-light|projects.shadows-gmap": true,
+    "credits.sensing-light|projects.shadows-film": true,
+    "credits.itoya-takeo|projects.figma-17": true,
+    "credits.itoya-takeo|projects.figma-37": true,
+    "credits.emplo-italy|projects.figma-18": true,
+    "credits.chinese-chi-24|projects.figma-15": true,
+    "credits.dreamscaping-fringe|projects.figma-15": true,
+    "credits.dreamscaping-fringe|projects.figma-30": true,
+    "projects.unrestrained-emotions|timeline.recognition-cv": true,
+    "projects.recognition-film|timeline.recognition-cv": true,
+    "projects.nonhumotion-3|timeline.corner-cv": true,
+    "projects.corner-film|timeline.corner-cv": true,
+    "projects.nonhumotion-2|timeline.kcc-cv": true,
+    "projects.cradle-installation|timeline.dreamscapes-cv": true,
+    "credits.cradle|projects.cradle-installation": true,
+    "credits.dream-paper|projects.figma-15": true,
+    "credits.dream-paper|projects.figma-30": true,
+    "credits.nonhumotion|projects.figma-27": true,
+    "credits.nonhumotion|projects.figma-31": true,
+    "credits.nonhumotion|projects.figma-33": true,
+    "credits.future-tense|projects.figma-28": true,
+    "credits.future-tense|projects.figma-32": true,
+    "credits.future-tense|projects.figma-34": true,
+    "credits.future-tense|projects.figma-35": true,
+    "credits.present|projects.figma-13": true,
+    "projects.figma-28|timeline.future-tense-cv": true,
+    "projects.figma-32|timeline.future-tense-cv": true,
+    "projects.figma-34|timeline.future-tense-cv": true,
+    "projects.figma-35|timeline.future-tense-cv": true,
+    "projects.figma-27|timeline.nonhumotion-cv": true,
+    "projects.figma-31|timeline.nonhumotion-cv": true,
+    "projects.figma-33|timeline.nonhumotion-cv": true,
+    "projects.figma-15|timeline.dreamscaping-cv": true,
+    "projects.figma-30|timeline.dreamscaping-cv": true,
+    "projects.figma-15|projects.figma-30": true,
+    "projects.figma-17|projects.figma-37": true,
+    "projects.figma-27|projects.figma-31": true,
+    "projects.figma-27|projects.figma-33": true,
+    "projects.figma-31|projects.figma-33": true,
+    "projects.figma-28|projects.figma-32": true,
+    "projects.figma-28|projects.figma-34": true,
+    "projects.figma-28|projects.figma-35": true,
+    "projects.nonhumotion-2|projects.nonhumotion-3": true,
+    "projects.figma-33|projects.nonhumotion-2": true,
+    "projects.corner-film|projects.nonhumotion-3": true,
+    "projects.recognition-film|projects.unrestrained-emotions": true,
+    "projects.shadows-film|projects.shadows-gmap": true,
+    "projects.land-film|projects.twice-land": true,
+    "projects.twice-land|projects.twice-water": true,
+    "projects.twice-water|projects.water-film": true,
+    "credits.recognition|projects.figma-13": true,
+    "credits.emplo-italy|projects.figma-38": true,
+    "credits.future-of-reality|projects.figma-13": true,
+    "projects.cradle-installation|projects.cradle-singing-waves-film": true,
+    "projects.cradle-hkac-film|projects.cradle-installation": true,
+    "projects.cradle-hkac-film|projects.cradle-singing-waves-film": true,
+    "credits.cradle-cityu|projects.cradle-singing-waves-film": true,
+    "credits.dreamscapes-hk|projects.cradle-hkac-film": true,
+    "projects.cradle-hkac-film|timeline.dreamscapes-cv": true
+  }
 }

@@ -30,7 +30,10 @@ export function missingGlyphs(data, coverage) {
       const title = group === 'tags' ? body : group === 'projects' ? mode(data.theme.heading) : 'serif';
       check(item.title,path+'.title',style(path+'.title',title));
       if (group === 'projects') check(item.title,path+'.dialog','serif');
-      for (const key of ['summary','category','place','venue','role','description','date','year']) {
+      if (group!=='tags') for (const [index,source] of (item.sources ?? []).entries()) {
+        if (source.label || source.labelZh) check({en:source.label,zh:source.labelZh},path+'.sources.'+index+'.label','sans');
+      }
+      for (const key of ['summary','category','place','venue','role','description','date','year','period']) {
         if (item[key]) check(item[key],path+'.'+key,group === 'projects' ? 'sans' : body);
       }
     }

@@ -13,13 +13,13 @@ function brakeDistance(offset) {
   return brakeRadius / 2 * (t + 1 + Math.sin(Math.PI * t) / Math.PI);
 }
 
-export function useSectionMotion(enabled) {
+export function useSectionMotion(enabled,scrollFrame) {
   useLayoutEffect(() => {
     const site = document.querySelector('.site');
     const header = site?.querySelector('.topbar');
     if (!header) return;
     const alignAnchors = () => {
-      site.style.setProperty('--section-anchor-offset',`${header.getBoundingClientRect().height}px`);
+      site.style.setProperty('--section-anchor-offset',`${header.offsetHeight}px`);
     };
     alignAnchors();
     const observer = window.ResizeObserver ? new ResizeObserver(alignAnchors) : null;
@@ -64,6 +64,9 @@ export function useSectionMotion(enabled) {
       if (enabled && !reducedMotion.matches && finePointer.matches) {
         lenis = new Lenis({ autoRaf:true, lerp:scrollLerp, virtualScroll:slowAtDivider,
           prevent:(node) => node.matches(dialogSelector) });
+        lenis.on('scroll',instance=>{
+          if (instance.isScrolling==='smooth') scrollFrame.current?.();
+        });
       }
     };
 
@@ -77,5 +80,5 @@ export function useSectionMotion(enabled) {
       window.removeEventListener('click',onAnchor);
       lenis?.destroy();
     };
-  }, [enabled]);
+  }, [enabled,scrollFrame]);
 }

@@ -17,6 +17,9 @@ export function useWorkGrid(gridRef, mode, itemKeys, customGap) {
         const height = heights.get(card);
         if (!height) continue;
         const wide = card.classList.contains('project-wide');
+        // Keep the curator's alternating pairs. An unpaired final work belongs
+        // in the shorter column. The grid still ends at the lower of both edges.
+        if (!wide && card===cards.at(-1) && column===0 && nextTop[1]<nextTop[0]) column=1;
         const top = wide ? Math.max(...nextTop) : nextTop[column];
         card.style.setProperty('--masonry-top', `${top}px`);
         card.style.setProperty('--masonry-column', column + 1);

@@ -106,3 +106,22 @@ h4{font-size:14px;margin:14px 0 6px}
 .import-review li div{color:var(--muted);font-size:13px}
 .import-review h2{font-size:18px}
 .upload-sizes{display:block;font-size:11px;font-weight:400;color:var(--muted);white-space:normal}
+.relations-editor{border-block:1px solid #d5cfc5;padding:10px 0;font-size:14px}
+.relations-editor summary{cursor:pointer;font-weight:600}
+.relations-options{max-height:230px;overflow:auto;overscroll-behavior:contain}
+.relations-options label{display:flex;align-items:baseline;gap:8px;padding:7px 3px;line-height:1.45;cursor:pointer;overflow-wrap:anywhere}
+.relations-options input{accent-color:#a51e38}
+.relations-options label:has(:checked){color:#961b35}
+
+/* Only the project handle captures touch. Titles still expand and scroll normally. */
+.sort-hint{font-size:12px;color:var(--muted);margin:0 0 12px}
+.edit-record-title>.project-grip{flex:none;gap:1px;padding:0 4px 0 0;height:36px;min-width:39px;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;cursor:grab;touch-action:none;user-select:none;scroll-margin-block:70px 12px}
+.edit-record-title>.project-grip:hover,.edit-record-title>.project-grip:active{color:var(--accent);background:var(--panel)}
+.edit-record-title>.project-grip:active{cursor:grabbing}
+.project-grip+button[aria-expanded]{flex:1;overflow-wrap:anywhere;padding-inline:0}
+.edit-record.sorting{opacity:.45}
+.edit-record[data-drop]{position:relative}
+.edit-record[data-drop]::before{content:"";position:absolute;inset-inline:0;height:3px;background:var(--accent);pointer-events:none}
+.edit-record[data-drop=before]::before{top:-6px}
+.edit-record[data-drop=after]::before{bottom:-6px}
+.project-drag-label{position:fixed;pointer-events:none;z-index:1000;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:7px 10px;background:var(--accent);color:white;box-shadow:0 3px 10px #221e1e22}

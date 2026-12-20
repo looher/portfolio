@@ -18,9 +18,9 @@ export function consumeSection() {
 
 export function navigateSection(event, reset) {
   if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  const link=event.target.closest?.('a[href^="#"]');
+  const link=event.target.closest?.('a[href^="#"],a[data-section]');
   if(!link || link.target || link.hasAttribute('download'))return;
-  const id=sectionId(link.hash);
+  const id=sectionId(link.dataset?.section ? '#'+link.dataset.section : link.hash);
   if(!id)return;
   const node=document.getElementById(id);
   if(!node)return;

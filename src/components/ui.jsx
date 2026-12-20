@@ -19,10 +19,10 @@ export function ToggleGroupItem(props) {
   return <ToggleGroupPrimitive.Item data-slot="toggle-group-item" {...props} />;
 }
 
-export function DetailDialog({ title, description, closeText, children, panelRef, imageRadius, motion = true, className, lang }) {
+export function DetailDialog({ title, description, closeText, children, onCloseAutoFocus, panelRef, imageRadius, motion = true, className, lang }) {
   return <DialogPrimitive.Portal>
     <DialogPrimitive.Overlay data-slot="dialog-overlay" data-motion={motion ? undefined : 'off'} />
-    <DialogPrimitive.Content onOpenAutoFocus={event=>{
+    <DialogPrimitive.Content onCloseAutoFocus={onCloseAutoFocus} onOpenAutoFocus={event=>{
       const button=event.target.querySelector('.dialog-close');
       if (button && event.target.querySelector('.detail-open')) { event.preventDefault();button.focus({preventScroll:true}); }
     }} data-slot="dialog-content" data-motion={motion ? undefined : 'off'} style={{ '--project-radius': `${imageRadius ?? 8}px` }} aria-describedby={description ? undefined : null} ref={panelRef} className={className} lang={lang}>

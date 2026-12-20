@@ -1,0 +1,86 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import sharp from 'sharp';
+import { staticPages } from '../src/static-pages.js';
+globalThis.location=new URL('https://looher.art/admin/');
+globalThis.window=globalThis;
+const { pageUpdates }=await import('../src/publish.js');
+const read=path=>readFileSync(path,'utf8');
+const data=JSON.parse(read('public/content/site.json'));
+const shell=read('docs/index.html');
+const pages=staticPages(shell,data);
+
+test('the generated pages have unique canonical addresses and a complete public sitemap',async()=>{
+  const map=pages.get('sitemap.xml');
+  const expected=4+data.projects.filter(row=>!row.draft).length;
+  assert.equal(pages.size-1,expected);
+  assert.equal(map.match(/<loc>/g).length,expected);
+  assert.doesNotMatch(map.slice(map.indexOf('<urlset')),/admin|\?|#/);
+  for(const [path,html] of pages) {
+    assert.equal(read('docs/'+path),html,path+' out of date');
+    if (path==='sitemap.xml') continue;
+    const url='https://looher.art/'+path.replace(/index\.html$/,'');
+    assert.ok(map.includes('<loc>'+url+'</loc>'));
+    assert.ok(html.includes('<link rel="canonical" href="'+url+'">'));
+    assert.ok(html.includes('<meta property="og:url" content="'+url+'">'));
+    assert.match(html,/<meta name="description" content="[^"]+">/);
+    for(const tag of ['title','description','image']) assert.ok(html.includes('property="og:'+tag+'" content="'));
+    assert.match(html,/<h1>[^<]+<\/h1>/);
+    const preload=html.match(/<link rel="preload" href="([^"]+)" as="fetch" crossorigin>/);
+    assert.equal(new URL(preload[1],url).href,'https://looher.art/content/site.json');
+    assert.equal(JSON.parse(html.match(/application\/ld\+json">(.+?)<\/script>/)[1]).url,url);
+  }
+  const {width,height}=await sharp('docs/media/share.jpg').metadata();
+  assert.deepEqual([width,height],[1200,630]);
+  assert.match(read('docs/admin/index.html'),/noindex/);
+});
+test('legacy drafts and private items do not leak into HTML or sitemap',()=>{
+  const copy=structuredClone(data);
+  copy.projects.unshift({draft:true,id:'private',title:{en:'Unpublished example'}});
+  delete copy.relations;
+  const generated=staticPages(shell,copy);
+  for(const html of generated.values()) assert.doesNotMatch(html,/Unpublished example|work\/private\//);
+});
+test('edits are escaped in metadata, markup and JSON-LD, including template substitution sequences',()=>{
+  const copy=structuredClone(data);
+  copy.text.name.en='Name </script><script>problem</script> $& "';
+  const html=staticPages(shell,copy).get('index.html');
+  assert.doesNotMatch(html,/<script>problem/);
+  assert.match(html,/Name &lt;\/script&gt;&lt;script&gt;problem/);
+  assert.equal(JSON.parse(html.match(/application\/ld\+json">(.+?)<\/script>/)[1]).mainEntity.name,copy.text.name.en);
+});
+test('editor can regenerate from a built home page and remove unpublished pages in one tree',()=>{
+  assert.deepEqual(pageUpdates(shell,data,data),[]);
+  const copy=structuredClone(data);
+  const first=copy.projects.find(item=>!item.draft);
+  first.draft=true;
+  const updates=pageUpdates(shell,data,copy);
+  const url='work/'+first.id+'/';
+  assert.equal(updates.find(row=>row.path==='docs/'+url+'index.html').sha,null);
+  for(const name of ['docs/sitemap.xml','public/sitemap.xml','docs/work/index.html']){
+    assert.ok(!updates.find(row=>row.path===name).content.includes(url));
+  }
+  const fresh=pageUpdates(shell,copy,data).find(row=>row.path==='docs/'+url+'index.html');
+  assert.ok(fresh.content.includes('../../assets/'));
+});
+test('legacy translations of publication titles stay out of all public pages',()=>{
+  const copy=structuredClone(data);
+  const paper=copy.credits.find(row=>row.kind==='publication' && !row.draft);
+  if (!paper) return;
+  paper.title={en:'Original paper title',zh:'不應出現的譯名',zhHans:'不应出现的译名'};
+  const generated=staticPages(shell,copy);
+  assert.match(generated.get('credits/index.html'),/Original paper title/);
+  for(const html of generated.values()) assert.doesNotMatch(html,/不應出現的譯名|不应出现的译名/);
+});
+test('static navigation has one parent link, from details to collection and sections to home',()=>{
+  for (const [key,html] of pages) {
+    if (!key.endsWith('.html')) continue;
+    const links=[...html.matchAll(/<a class="parent-link" href="([^"]+)"/g)];
+    assert.equal(links.length,key==='index.html'?0:1,key);
+    if (links.length) {
+      const target=new URL(links[0][1],'https://looher.art/'+key);
+      assert.equal(target.pathname,/^work\/[^/]+\//.test(key)?'/work/':'/',key);
+    }
+  }
+});

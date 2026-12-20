@@ -3,9 +3,9 @@ import { baseURL, safeURL } from './shared.js';
 
 const root = new URL('media/works/',baseURL);
 export const imageSizes = {
-  hero:'(max-width: 610px) calc(100vw - 40px), (max-width: 850px) 45vw, min(43vw, 680px)',
-  card:'(max-width: 610px) calc(100vw - 40px), (max-width: 850px) 44vw, min(43vw, 680px)',
-  wide:'(max-width: 610px) calc(100vw - 40px), min(88vw, 1340px)',
+  hero:'(max-width: 610px) calc(100vw - 40px), (max-width: 850px) 45vw, min(46vw, 840px)',
+  card:'(max-width: 610px) calc(100vw - 40px), (max-width: 850px) 44vw, min(46vw, 840px)',
+  wide:'(max-width: 610px) calc(100vw - 40px), min(91vw, 1648px)',
   detail:'min(calc(90vw - 48px), 782px)',
 };
 

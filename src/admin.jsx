@@ -1,3 +1,6 @@
+import {ProjectGrip} from './project-grip.jsx';
+import {localEditor,editorState,followLocalChanges} from './local-review.js';
+import { pair, retainPrivateRelations, validRelations } from './relations.js';
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowDown, ArrowLeft, ArrowUp, ArrowUpRight, ChevronDown, ChevronUp, Download, Monitor, Plus, RotateCw, Save, Smartphone, Tablet, Upload } from 'lucide-react';
@@ -26,6 +29,7 @@ const previewText = {
 };
 const colors = { paper:'頁面底色', ink:'主要文字', muted:'次要文字', line:'分隔線', accent:'主題紅', panel:'區塊底色' };
 const fonts = { serif:'襯線', sans:'無襯線', mono:'等寬' };
+const pendingImage = 'media/image-pending.svg';
 const publicHome = baseURL.href;
 const UploadLock = React.createContext(null);
 const eligibleImages = 'image/jpeg,image/png,image/webp,image/avif,image/gif';
@@ -204,6 +208,7 @@ function ProjectFields({ item, change, changeFields, status }) {
   };
   const appendImages = uploads => updateGallery((images,cover)=>{
     const paths = uploads.map(file=>file.path);
+    if (paths.length && cover===pendingImage) return [[...new Set([...paths,...images.filter(src=>src!==pendingImage)])],paths[0]];
     return [[...new Set([...images,...paths])],cover || images[0] || paths[0]];
   },uploads);
   const removeImage = (value) => updateGallery((images,cover) => {
@@ -214,7 +219,10 @@ function ProjectFields({ item, change, changeFields, status }) {
     {text('category','類別')}{text('summary','作品介紹',true)}{text('role','參與角色')}
     <Field label="年份" value={item.year} change={(value) => change('year',value)} />
     <Field label="作品或影片網址" value={item.url} change={(value) => change('url',value)} />
+    {!safeURL(item.url) && <Check label="顯示影片待補充" checked={!!item.pendingVideo} change={value=>change('pendingVideo',value)} />}
+    <Sources list={item.sources} change={(value)=>change('sources',value)} />
     <p className="help">上傳原圖即可。靜態圖自動產生縮圖及最多三個尺寸，寬度上限 768、1152、1600 px。原檔請另行保存。靜態圖限 50 MB，動圖限 12 MB。</p>
+    {item.image===pendingImage && <p className="help">上傳封面或一組作品圖片後，白色佔位圖會自動移除。</p>}
     <FileField value={item.imageSets?.[item.image]?.sources?.at(-1)?.src || item.image} label="上傳或替換封面" change={replaceCover} status={status} />
     {text('alt','封面替代文字')}
     {gallery.length > 0 && <h4>作品圖片順序（{gallery.length} 張）</h4>}
@@ -256,6 +264,7 @@ function Sources({ list = [], change }) {
     <h4>佐證連結</h4>
     {list.map((source,index) => <div className="source-fields" key={index}>
       <Field label="來源名稱" value={source.label} change={(label) => change(list.map((item,i) => i === index ? { ...item,label } : item))} />
+      <Field label="中文名稱（選填）" value={source.labelZh ?? ''} change={(labelZh) => change(list.map((item,i) => i === index ? { ...item,labelZh } : item))} />
       <Field label="來源網址" value={source.url} change={(url) => change(list.map((item,i) => i === index ? { ...item,url } : item))} />
       <button type="button" className="text-button" onClick={() => change(list.filter((_,i) => i !== index))}>移除來源</button>
     </div>)}
@@ -271,10 +280,12 @@ function ItemFields({ kind, item, change, changeFields, status }) {
       <Field label="履歷類型" value={item.kind} options={[[ 'experience','工作經歷'],['education','教育經歷'],['project','項目經歷'],['skills','技能與語言']]} change={(value) => change('kind',value)} />
       <Field label="日期或期間" value={item.date} change={(value) => change('date',value)} />
       {text('place','機構')}{text('description','說明',true)}
+      <Sources list={item.sources} change={(value) => change('sources',value)} />
     </>}
     {kind === 'credits' && <>
-      <Field label="成果類型" value={item.kind} options={Object.entries(categoryNames)} change={(value) => change('kind',value)} />
+      <Field label="成果類型" value={item.kind} options={Object.entries(categoryNames)} change={(value) => changeFields(()=>({kind:value,period:''}))} />
       <Field label="年份" value={item.year} change={(value) => change('year',value)} />
+      {item.kind==='exhibition' && <Field label="展期（選填）" value={item.period ?? ''} change={(value)=>change('period',value)} />}
       {text('venue','會議或場地')}{text('role','參與角色')}
       <Sources list={item.sources} change={(value) => change('sources',value)} />
     </>}
@@ -303,7 +314,36 @@ function TagsPanel({ data, set }) {
   </>;
 }
 
-function Records({ kind, items, tags = [], set, move, status }) {
+function RelationsEditor({ data, kind, item, set }) {
+  const [query,search] = useState('');
+  const origin=kind+'.'+item.id;
+  const options=(kind==='projects' ? ['credits','projects','timeline'] : ['projects']).flatMap(group =>
+    data[group].map(row => {
+      const key=pair(origin,group+'.'+row.id);
+      const checked=data.relations?.[key]===true;
+      const name=localized(row.title,'zh') || '未命名';
+      const section=group==='credits' ? categoryNames[row.kind] : groups[group];
+      const label=[section,row.date || row.year,name,row.draft && '草稿'].filter(Boolean).join(' · ');
+      const match=[label,row.title?.en,row.title?.zhHans,row.id].join(' ').toLowerCase().includes(query.trim().toLowerCase());
+      return { key,checked,label,match,self:origin===group+'.'+row.id };
+    })).filter(o=>!o.self);
+  return <details className="relations-editor">
+    <summary>關聯項（{options.filter(o=>o.checked).length}）</summary>
+    <p className="help">勾選即可雙向連結。草稿關聯不會公開。</p>
+    <Field label="搜尋標題、年份或類別" value={query} change={search} />
+    <div className="relations-options">
+      {options.filter(o=>o.match).sort((a,b)=>Number(b.checked)-Number(a.checked)).map(o=>
+        <label key={o.key}><input type="checkbox" checked={o.checked} onChange={()=>set(['relations'],prev=>{
+          const next={...prev};
+          if(o.checked) delete next[o.key]; else next[o.key]=true;
+          return next;
+        })}/>{o.label}</label>)}
+      {!options.some(o=>o.match) && <p>找不到相符的記錄</p>}
+    </div>
+  </details>;
+}
+
+function Records({ data, kind, items, tags = [], set, move, status }) {
   const [expanded,setExpanded] = useState('');
   const add = () => {
     const entry = newItem(kind);
@@ -312,15 +352,19 @@ function Records({ kind, items, tags = [], set, move, status }) {
   };
   return <>
     <div className="panel-heading"><h3>{groups[kind]}</h3><Button type="button" className="outline" onClick={add}><Plus size={16} />新增</Button></div>
+    {kind==='projects' && <p className="sort-hint">拖動左側序號排序，移到列表邊緣可自動捲動。</p>}
     {items.map((item,index) => <article className="edit-record" key={item.id}>
       <div className="edit-record-title">
+        {kind==='projects' && <ProjectGrip items={items} index={index} title={localized(item.title,'zh') || '未命名'} move={offset=>move(kind,index,offset)} />}
         <button type="button" aria-expanded={item.id === expanded} onClick={() => setExpanded(item.id === expanded ? '' : item.id)}>
-          <ChevronDown size={15} /><span>{localized(item.title,'zh') || '未命名'}</span>{item.draft && <small>草稿</small>}
+          <ChevronDown size={15} /><span>{localized(item.title,item.kind==='publication'?'en':'zh') || '未命名'}</span>{item.image===pendingImage && <small>待補圖</small>}{item.pendingVideo && !safeURL(item.url) && <small>待補片</small>}{item.draft && <small>草稿</small>}
         </button>
         <OrderButtons index={index} length={items.length} move={(offset) => move(kind,index,offset)} />
       </div>
       {item.id === expanded && <div className="edit-record-body">
-        <LocalizedField label="標題（可按下 Enter 手動換行）" value={item.title} change={(value) => set([kind,index,'title'],value)} multiline />
+        {item.kind==='publication'
+          ? <Field label="論文英文原題（三語共用）" value={item.title.en} change={(value)=>set([kind,index,'title','en'],value)} />
+          : <LocalizedField label="標題（可按下 Enter 手動換行）" value={item.title} change={(value) => set([kind,index,'title'],value)} multiline />}
         <Check label="只保留於草稿" checked={item.draft} change={(value) => set([kind,index,'draft'],value)} />
         {tags.length > 0 && <fieldset className="tag-fields"><legend>標籤</legend>{tags.map((tag) => <label key={tag.id}>
           <input type="checkbox" checked={item.tagIds?.includes(tag.id) ?? false} onChange={(event) => {
@@ -328,11 +372,12 @@ function Records({ kind, items, tags = [], set, move, status }) {
             set([kind,index,'tagIds'],event.target.checked ? [...previous,tag.id] : previous.filter((id) => id !== tag.id));
           }} />{localized(tag.title,'zh')}
         </label>)}</fieldset>}
+        <RelationsEditor data={data} kind={kind} item={item} set={set} />
         <ItemFields kind={kind} item={item} change={(key,value) => set([kind,index,key],value)} changeFields={(update) => {
           set([kind],(records) => records.map((entry) => entry.id === item.id ? { ...entry,...update(entry) } : entry));
         }} status={status} />
         <button type="button" className="text-button delete" onClick={() => {
-          if (window.confirm(`移除「${localized(item.title,'zh') || '未命名'}」？`)) set([kind],items.filter(({ id }) => id !== item.id));
+          if (window.confirm(`移除「${localized(item.title,item.kind==='publication'?'en':'zh') || '未命名'}」？`)) set([kind],items.filter(({ id }) => id !== item.id));
         }}>移除條目</button>
       </div>}
     </article>)}
@@ -373,7 +418,7 @@ function Preview({ frame, send, device, setDevice, interactive, setInteractive, 
     </div>
     <div className="preview-host" ref={host}>
       <div className="preview-viewport" ref={viewport} style={{ width:width*scale,height:({mobile:844,tablet:1024,desktop:900})[device]*scale }}>
-        <iframe ref={frame} title="作品集即時預覽" src={address.href} style={{ width,height:Math.floor(height/scale),transform:`scale(${scale})` }} onLoad={send} />
+        <iframe name={`lbw-preview-${session}`} ref={frame} title="作品集即時預覽" src={address.href} style={{ width,height:Math.floor(height/scale),transform:`scale(${scale})` }} onLoad={send} />
         {/* Keep the live region mounted. Some browsers hide iframe:last-child. */}
         <div className="preview-notice" role="status" hidden={previewStatus === 'ready'}>
           {previewStatus === 'loading' && '正在載入預覽…'}
@@ -396,6 +441,7 @@ function mergePrivateDrafts(publicContent, draft) {
       if (target === group && privateIds.has(id)) result.elements[key] = style;
     }
   }
+  retainPrivateRelations(result,draft);
   const tags = new Map((draft.tags ?? []).map((tag) => [tag.id,tag]));
   for (const tag of publicContent.tags ?? []) tags.set(tag.id,tag);
   if (tags.size) result.tags = [...tags.values()];
@@ -444,7 +490,15 @@ function Editor() {
   const [tab,setTab] = useState('identity');
   const [selection,setSelection] = useState('');
   const [device,setDevice] = useState('desktop');
-  const [interactive,setInteractive] = useState(false);
+  const [interactive,setInteractive] = useState(localEditor);
+  const revision=useRef('');
+  const changing=useRef(false);
+  const edited=useRef(false);
+  const applyLocal=(next)=>{
+    revision.current=next.revision;
+    setBaseline(checkContent(next.baseline));
+    setData(checkContent(next.data));
+  };
   const [message,status] = useState('');
   const [busy,setBusy] = useState(false);
   const [commit,setCommit] = useState('');
@@ -470,6 +524,13 @@ function Editor() {
   const importFile = useRef(null);
 
   useEffect(() => {
+    if(localEditor){
+      editorState().then(next=>{
+        applyLocal(next);
+        status('本機編輯 · 儲存草稿後，電腦與手機預覽自動更新。');
+      }).catch(error=>status('無法載入本機草稿 · '+error.message));
+      return;
+    }
     hasSavedAuthorization().then(setAuthorized).catch(() => {});
     Promise.all([loadContent(),draftStorage('read').catch(() => null)]).then(async ([content,local]) => {
       const restored = await restoreDraft(content,local);
@@ -478,6 +539,22 @@ function Editor() {
       if (local?.data) status('已載入此瀏覽器的草稿');
     }).catch((error) => status(`無法載入網站內容 · ${error.message}`));
   }, []);
+  useEffect(()=>{
+    if(!localEditor || !data || busy || pending)return;
+    let cancelled=false;
+    const stop=followLocalChanges(revision.current,async next=>{
+      if(cancelled||changing.current||revision.current===next)return;
+      const other=await editorState();
+      if(cancelled||changing.current||revision.current===other.revision)return;
+      if(edited.current){
+        status('其他分頁已儲存新版。請先匯出本頁修改，再重新載入並匯入合併。');
+        return;
+      }
+      applyLocal(other);
+      status('已載入另一個分頁儲存的本機版本');
+    });
+    return ()=>{cancelled=true;stop?.()};
+  },[!!data,busy,pending,dirty]);
   const reloadPreview = () => {
     setPreviewStatus('loading');
     setPreviewSession(crypto.randomUUID());
@@ -548,13 +625,15 @@ function Editor() {
       const parent = path.slice(0,-1).reduce((obj,key) => (obj[key] ??= {}),next);
       const key = path.at(-1);
       parent[key] = typeof value === 'function' ? value(parent[key]) : value;
+      if (path.length===1 && Object.hasOwn(groups,key) && next.relations) next.relations=validRelations(next);
       return next;
     });
-    setDirty(true);
+    edited.current=true;setDirty(true);
   };
   const move = (kind,index,offset) => {
     const copy = [...data[kind]];
-    [copy[index+offset],copy[index]] = [copy[index],copy[index+offset]];
+    const [item]=copy.splice(index,1);
+    copy.splice(index+offset,0,item);
     set([kind],copy);
   };
   const choose = (key) => {
@@ -562,6 +641,20 @@ function Editor() {
     frame.current?.contentWindow?.postMessage({ type:'lbw-focus',key },location.origin);
   };
   const save = async () => {
+    if(localEditor){
+      if(changing.current||busy)return;
+      changing.current=true;
+      setBusy(true);
+      try{
+        const next=await editorState({revision:revision.current,data});
+        applyLocal(next);
+        edited.current=false;setDirty(false);
+        status('已儲存至本機 · 電腦與手機預覽已更新 · '+new Date().toLocaleTimeString());
+      }catch(error){
+        status('未能同步 · '+error.message+' · 本頁修改仍保留，可先匯出備份。');
+      }finally{changing.current=false;setBusy(false)}
+      return;
+    }
     try { await draftStorage('write',{ data,baseline });setDirty(false);status('已儲存在此瀏覽器'); }
     catch (error) { status(`無法儲存草稿 · ${error?.message ?? '儲存空間不足'}`); }
   };
@@ -596,7 +689,7 @@ function Editor() {
       await snapshot();
       setData(pending.content);
       if (pending.baseline) setBaseline(pending.baseline);
-      setConflict(null);setDirty(true);setPending(null);
+      setConflict(null);edited.current=true;setDirty(true);setPending(null);
       status('已套用至預覽，尚未發佈。可在「發佈」還原上一步。');
     } catch (error) { setPending(null);status('無法備份，已取消套用 · '+error.message); }
     finally { setBusy(false); }
@@ -617,7 +710,7 @@ function Editor() {
     } catch { status('無法清除此瀏覽器的權杖'); }
   };
   const perform = async (action, resolveHead) => {
-    if (releasing.current || pending) return;
+    if (localEditor || releasing.current || pending) return;
     if (action === 'publish') {
       try { assertGlyphs(data,coverage); }
       catch (error) { setTab('publish');status(error.message);return; }
@@ -649,7 +742,7 @@ function Editor() {
         setConflict(null);
         setData(mergePrivateDrafts(next,data));
         setBaseline(next);
-        setDirty(true);
+        edited.current=true;setDirty(true);
         status('已同步 GitHub。請儲存草稿，或在「發佈」還原上一步。');
       } else {
         const result = await publish(credential,data,baseline,resolveHead);
@@ -657,7 +750,7 @@ function Editor() {
         setConflict(null);
         setData(next);
         setBaseline(result.content);
-        setDirty(true);
+        edited.current=true;setDirty(true);
         if (result.unchanged) status('公開內容未變更，已保留草稿。');
         else {
           setCommit(result.url);
@@ -706,8 +799,9 @@ function Editor() {
         <Button className="outline" disabled={busy} onClick={exportDraft}><Download size={16} />匯出</Button>
         <Button className="outline" disabled={busy} onClick={() => importFile.current.click()}><Upload size={16} />匯入</Button>
         <input hidden ref={importFile} type="file" accept=".json,application/json" onChange={loadDraft} />
-        <Button className="outline" disabled={busy} onClick={save}><Save size={16} />儲存草稿{dirty ? ' •' : ''}</Button>
-        <Button className="primary" disabled={busy} onClick={() => perform('publish')}><ArrowUp size={16} />發佈網站</Button>
+        <Button className={localEditor?"primary":"outline"} disabled={busy} onClick={save}><Save size={16} />儲存草稿{dirty ? ' •' : ''}</Button>
+        {localEditor ? <a href={publicHome} target="_blank" rel="noopener" className="button outline">查看本機前台<ArrowUpRight size={16}/></a> :
+          <Button className="primary" disabled={busy} onClick={() => perform('publish')}><ArrowUp size={16} />發佈網站</Button>}
       </div>
     </header>
     <div className="editor-status" role="status">{message}{deploymentStatus && <span className="deployment-state">{deploymentStatus}</span>}{commit && <a href={commit} target="_blank" rel="noreferrer">查看提交 <ArrowUpRight size={14} /></a>}</div>
@@ -716,11 +810,11 @@ function Editor() {
       <aside className="workspace-side" inert={busy || undefined}>
         <Tabs value={tab} onValueChange={setTab} className="editor-tabs">
           <TabsList aria-label="編輯內容">
-            {[['identity','網站資料'],['appearance','外觀'],...Object.entries(groups),['tags','標籤'],['publish','發佈']].map(([id,label]) => <TabsTrigger key={id} value={id}>{label}</TabsTrigger>)}
+            {[['identity','網站資料'],['appearance','外觀'],...Object.entries(groups),['tags','標籤'],['publish',localEditor?'備份':'發佈']].map(([id,label]) => <TabsTrigger key={id} value={id}>{label}</TabsTrigger>)}
           </TabsList>
           <TabsContent value="identity"><Identity data={data} set={set} status={status} /></TabsContent>
           <TabsContent value="appearance"><Appearance data={data} set={set} selection={selection} choose={choose} move={move} status={status} /></TabsContent>
-          {Object.entries(groups).map(([id]) => <TabsContent value={id} key={id}><Records kind={id} items={data[id]} tags={data.tags} set={set} move={move} status={status} /></TabsContent>)}
+          {Object.entries(groups).map(([id]) => <TabsContent value={id} key={id}><Records data={data} kind={id} items={data[id]} tags={data.tags} set={set} move={move} status={status} /></TabsContent>)}
           <TabsContent value="tags"><TagsPanel data={data} set={set} /></TabsContent>
           <TabsContent value="publish">
             <h3>三語字庫檢查</h3>
@@ -736,6 +830,7 @@ function Editor() {
             {oldSite?.data && <Button className="outline" disabled={busy} onClick={()=>{
               try { reviewImport(oldSite.baseline ? exportBackup(oldSite.data,oldSite.baseline) : oldSite.data); } catch (error) { status(error.message); }
             }}>檢視舊網址草稿</Button>}
+            {localEditor ? <p className="help">此處只更新本機。完整草稿與歷史版本在「本地编辑记录」資料夾。勾選「只保留於草稿」的內容不會顯示在前台。</p> : <>
             <h3>發佈到 GitHub Pages</h3>
             {conflict && <div className="publish-conflict">
               <p>以下欄位需要選擇要保留的版本。</p>
@@ -754,7 +849,7 @@ function Editor() {
             <div className="publish-buttons">
               <Button className="outline" disabled={busy} onClick={() => perform('sync')}><ArrowDown size={16} />同步 GitHub</Button>
               <Button className="primary" disabled={busy} onClick={() => perform('publish')}><ArrowUp size={16} />發佈更新</Button>
-            </div>
+            </div></>}
           </TabsContent>
         </Tabs>
       </aside>
