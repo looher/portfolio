@@ -111,12 +111,12 @@
       },
       "year": "2024",
       "summary": {
-        "zh": "單屏4k視頻4分55秒。本視頻意圖通過人工智能生成的熱感圖像，呈現不同主體之間的爭鬥與互動。 視頻主要分為三個部分，分別是野生動物、餐桌上的人和戰爭現場。圖像和人聲部分均由人工智能生成。",
+        "zh": "單屏 4K 視頻，時長4分55秒。本視頻意圖通過人工智能生成的熱感圖像，呈現不同主體之間的爭鬥與互動。視頻主要分為三個部分，分別是野生動物、餐桌上的人和戰爭現場。圖像和人聲部分均由人工智能生成。",
         "en": "A 4K single-channel video (4:55) made with AI-generated thermal imagery and voices. Its three sequences move between wildlife, people at a dining table, and scenes of war to examine conflict and interaction between subjects."
       },
       "role": {
-        "en": "",
-        "zh": ""
+        "en": "Artist",
+        "zh": "藝術家"
       },
       "alt": {
         "en": "",
@@ -352,8 +352,8 @@
         "en": "Video director and generative AI video artist"
       },
       "summary": {
-        "zh": "通過生成式 AI工具探索節奏與圖像的動態關係。影像在韓國光州 G.MAP 建築外立面展出。由 AI 負責剪輯。",
-        "en": "Exploring the dynamic relationship between rhythm and image through generative AI tools. The video is exhibited on the facade of G.MAP in Gwangju, South Korea. Video editing by AI."
+        "zh": "影像時長13分19秒。通過生成式 AI 工具探索節奏與圖像的動態關係。影像在韓國光州 G.MAP 建築外立面展出。由 AI 負責剪輯。",
+        "en": "Video (13:19). Exploring the dynamic relationship between rhythm and image through generative AI tools. The video is exhibited on the facade of G.MAP in Gwangju, South Korea. Video editing by AI."
       },
       "url": "https://youtu.be/SACAnKOgSgU",
       "sources": [],
@@ -512,9 +512,9 @@
         "en": "Artist"
       },
       "summary": {
-        "zh": "人工智能生成視頻\n\n隨機數所產生的變化，是否契合人對事物變化的印象？\n視頻通過提取、處理人工智能生成圖像相鄰幀之間的變化，對上述問題進行探索。",
-        "en": "AI-generated video\n\nDo the changes produced by random numbers correspond to our impressions of how things change?\nThe video explores this question by isolating and processing the differences between successive frames of AI-generated imagery.",
-        "zhHans": "人工智能生成视频\n\n随机数所产生的变化，是否契合人对事物变化的印象？\n视频通过提取、处理人工智能生成图像相邻帧之间的变化，对上述问题进行探索。"
+        "zh": "人工智能生成視頻，時長2分47秒。\n\n隨機數所產生的變化，是否契合人對事物變化的印象？\n視頻通過提取、處理人工智能生成圖像相鄰幀之間的變化，對上述問題進行探索。",
+        "en": "AI-generated video (2:47).\n\nDo the changes produced by random numbers correspond to our impressions of how things change?\nThe video explores this question by isolating and processing the differences between successive frames of AI-generated imagery.",
+        "zhHans": "人工智能生成视频，时长2分47秒。\n\n随机数所产生的变化，是否契合人对事物变化的印象？\n视频通过提取、处理人工智能生成图像相邻帧之间的变化，对上述问题进行探索。"
       },
       "url": "https://www.youtube.com/watch?v=ydziQDYRtJE",
       "sources": [
@@ -821,8 +821,8 @@
         "en": "Post-production editor"
       },
       "summary": {
-        "zh": "為韓國光州 G.MAP「Orbit of Light」展覽中的《Shadows of Our Actions》製作的展覽視頻，記錄作品在展場中的光影變化。現場影像由 Seunghyuk Park 拍攝。影片時長2分26秒，由劉博文負責後期剪輯。",
-        "en": "This video documents the changing patterns of light and shadow in Shadows of Our Actions, shown in Orbit of Light at G.MAP in Gwangju, South Korea. Exhibition footage by Seunghyuk Park. Edited by Bowen Liu. Running time 2:26."
+        "zh": "為韓國光州 G.MAP「Orbit of Light」展覽中的《Shadows of Our Actions》製作的展覽視頻，記錄作品在展場中的光影變化。現場影像由 Seunghyuk Park 拍攝。影片時長2分26秒，製作流程包含後期剪輯。",
+        "en": "This video documents the changing patterns of light and shadow in Shadows of Our Actions, shown in Orbit of Light at G.MAP in Gwangju, South Korea. Exhibition footage by Seunghyuk Park. Running time 2:26. Production included editing."
       },
       "url": "https://www.youtube.com/watch?v=LpZkNWez3ZI",
       "sources": [],
@@ -1019,8 +1019,8 @@
       },
       "year": "2025",
       "summary": {
-        "zh": "為行為表演藝術《一種建構式回應》所做的視頻，包含了舞者與機械臂 的互動與人機舞蹈表演。影片時長2分41秒，整個製作流程包含後期剪輯。",
-        "en": "This video documents the performance art piece A Constructed Response, capturing the interaction between dancers and a robotic arm along with their collaborative dance performance. Duration: 2 minutes 41 seconds. The production involved post-production editing."
+        "zh": "為行為表演藝術《一種建構式回應》所做的視頻，包含了舞者與機械臂的互動與人機舞蹈表演。影片時長2分41秒，製作流程包含後期剪輯。",
+        "en": "This video documents the performance art piece A Constructed Response, capturing the interaction between dancers and a robotic arm along with their collaborative dance performance. Running time 2:41. Production included editing."
       },
       "role": {
         "zh": "後期剪輯",
@@ -1062,8 +1062,8 @@
         "en": "Robotic arm control and programming"
       },
       "summary": {
-        "zh": "兩台機械臂在電子廢料之間重複祈雨般的動作。舞者靠近，辨認出自己熟悉的手勢。劉博文與 LCM 共同編排機械臂的運動，為展覽與演出編寫控制程序。",
-        "en": "Two robotic arms repeat a rain ritual among discarded electronics. A dancer approaches and recognises familiar gestures. Bowen Liu worked with LCM to develop and program the robotic movements for the installation and performance."
+        "zh": "《氣候未來式》展覽紀錄影像，時長4分鐘。兩台機械臂在電子廢料之間重複祈雨般的動作。舞者靠近，辨認出自己熟悉的手勢。劉博文與 LCM 共同編排機械臂的運動，為展覽與演出編寫控制程序。",
+        "en": "Exhibition video for Speculative Visions of a Post-Climate Future (4:00). Two robotic arms repeat a rain ritual among discarded electronics. A dancer approaches and recognises familiar gestures. Bowen Liu worked with LCM to develop and program the robotic movements for the installation and performance."
       },
       "url": "https://www.youtube.com/watch?v=2WE4oND1LMk",
       "sources": [
@@ -1220,8 +1220,8 @@
         "en": "This painting series depicts an imagined owl-shaped constellation visible from Earth. The works document my visual interpretation of that distant world, which may contain extraordinary scenes or ordinary life beyond our current perception."
       },
       "role": {
-        "en": "",
-        "zh": ""
+        "en": "Artist",
+        "zh": "藝術家"
       },
       "alt": {
         "en": "",
@@ -1285,8 +1285,8 @@
         "en": "The artwork consists of a Chladni figures generation section and an upper mechanical transmission section. The upper machinery rotates slowly, while the clay below continuously changes shape, and labor tools vibrate to produce sound. The Chladni figures section is composed of an iron plate, labor tools, and a bottom sound-producing component. When the sound-producing device generates sounds of different frequencies, the connected iron plate vibrates accordingly, thereby altering the shape of the clay placed on it. This also causes the labor tools to produce sound together, forming a rhythm reminiscent of a work chant.The mechanical transmission section consists of special-shaped gears and a metal main frame. The machine is covered with gears, and the main drive shaft below drives the entire mechanism to operate."
       },
       "role": {
-        "en": "",
-        "zh": ""
+        "en": "Artist",
+        "zh": "藝術家"
       },
       "alt": {
         "en": "Work Chant",
@@ -1326,8 +1326,8 @@
         "en": "\"Beneath the Glaze: Mountain Forms\" is a handcrafted ceramic sculpture, painted using underglaze techniques. The work comprises three sections, corresponding respectively to the motifs of \"spring,\" \"leaf,\" and \"flame,\" with the main body taking the form of rolling mountain ranges. It is held in the collection of Taoxichuan in Jingdezhen."
       },
       "role": {
-        "en": "",
-        "zh": ""
+        "en": "Artist",
+        "zh": "藝術家"
       },
       "alt": {
         "en": "Beneath the Glaze: Mountain Forms",
@@ -1364,8 +1364,8 @@
       },
       "year": "2025",
       "summary": {
-        "zh": "AI生成視頻，時長4分50秒。作品基於TikTok上關於環境變化的視頻內容進行 文本可視化處理。視頻左側呈現原始影像，右側則展示通過Stable Diffusion生成的 對應畫面，試圖以幽默荒誕的方式，呈現人工智能視角下的氣候變化議題。",
-        "en": "an AI-generated video, 4 minutes 50 seconds. This work visualizes text from TikTok videos about environmental change, with the original footage on the left and the Stable Diffusion-generated version on the right.It attempts to illustrate climate change from an AI perspective through a humorously absurd approach."
+        "zh": "AI 生成視頻，時長4分50秒。作品基於TikTok上關於環境變化的視頻內容進行文本可視化處理。視頻左側呈現原始影像，右側則展示通過Stable Diffusion生成的對應畫面，試圖以幽默荒誕的方式，呈現人工智能視角下的氣候變化議題。",
+        "en": "AI-generated video (4:50). This work visualizes text from TikTok videos about environmental change, with the original footage on the left and the Stable Diffusion-generated version on the right. It attempts to illustrate climate change from an AI perspective through a humorously absurd approach."
       },
       "role": {
         "zh": "共同創作",
@@ -1449,12 +1449,12 @@
       },
       "year": "2021",
       "summary": {
-        "zh": "《太陽》是一場行為藝術，最終呈現為一段3分20秒的影像作品。 我們使用與逝去親人相關的物品作為拔罐的引燃材料，並在身體感到不適的部位進行拔罐， 試圖以此與已故親人建立連接，並希望他們能夠治愈我們身體的病痛。我們將逝去的親人稱為「太陽」。",
-        "en": "\"Sun\" is a performance piece, with a final presentation in the form of a 3-minute and 20-second video. We used objects associated with departed loved ones as the ignition material for cupping therapy, applying the cups to areas of physical discomfort in an attempt to connect with the deceased and in the hope that they might heal our physical ailments. We refer to our lost loved ones as the \"sun.\""
+        "zh": "《太陽》是一場行為藝術，最終以影像呈現，時長3分20秒。我們使用與逝去親人相關的物品作為拔罐的引燃材料，並在身體感到不適的部位進行拔罐， 試圖以此與已故親人建立連接，並希望他們能夠治愈我們身體的病痛。我們將逝去的親人稱為「太陽」。",
+        "en": "\"Sun\" is a performance piece, presented as a video (3:20). We used objects associated with departed loved ones as the ignition material for cupping therapy, applying the cups to areas of physical discomfort in an attempt to connect with the deceased and in the hope that they might heal our physical ailments. We refer to our lost loved ones as the \"sun.\""
       },
       "role": {
-        "en": "",
-        "zh": ""
+        "en": "Artist",
+        "zh": "藝術家"
       },
       "alt": {
         "en": "Sun (Utopia Group)",
@@ -1492,8 +1492,8 @@
         "en": "This illustration was created for the TGC Tencent Digital Cultural & Creative Festival, integrating the character Shangguan Wan'er from Honor of Kings with elements of Yue Opera."
       },
       "role": {
-        "en": "",
-        "zh": ""
+        "en": "Illustrator",
+        "zh": "插畫師"
       },
       "alt": {
         "en": "Event Illustration Creation",
@@ -1529,8 +1529,8 @@
       },
       "year": "2025",
       "summary": {
-        "zh": "此視頻是為表演展覽《Emplo》（藝術總監：Ray LC ,表演者：Janneke Leenders， AI視頻製作：劉博文，聯合呈現方：Kulturfactory 與 Domicella Italy）創作的AI舞蹈背景影像。 在沈浸式空間中，一盞主燈與兩臺投影儀共同構建出類似教堂祭壇與雙中庭的視覺場域。舞者的現實剪影隨 動作同步，逐漸墜入夢境；在現實扭曲的瞬間，她如清醒夢者般介入由AI生成的夢境意象，後者逐漸充斥整個空間。",
-        "en": "This video is an AI-generated dance background piece created for the performance exhibition Emplo (Artistic Director: Ray LC; Performer: Janneke Leenders; AI Video Artist: Liu Bowen; Co-presented by Kulturfactory and Domicella Italy). Within an immersive space defined by a central light and two video projectors—evoking a church altar flanked by two atriums —the dancer’s silhouette moves in sync with reality until she gradually descends into a dream. In the moment reality blurs, she steps into her own dream as a lucid dreamer, while AI-generated dream imagery gradually floods the entire immersive space."
+        "zh": "演出影像時長6分58秒。此視頻是為表演展覽《Emplo》（藝術總監：Ray LC ,表演者：Janneke Leenders， AI視頻製作：劉博文，聯合呈現方：Kulturfactory 與 Domicella Italy）創作的AI舞蹈背景影像。在沈浸式空間中，一盞主燈與兩臺投影儀共同構建出類似教堂祭壇與雙中庭的視覺場域。舞者的現實剪影隨動作同步，逐漸墜入夢境；在現實扭曲的瞬間，她如清醒夢者般介入由AI生成的夢境意象，後者逐漸充斥整個空間。",
+        "en": "Performance video (6:58). This video is an AI-generated dance background piece created for the performance exhibition Emplo (Artistic Director: Ray LC; Performer: Janneke Leenders; AI Video Artist: Liu Bowen; Co-presented by Kulturfactory and Domicella Italy). Within an immersive space defined by a central light and two video projectors—evoking a church altar flanked by two atriums —the dancer’s silhouette moves in sync with reality until she gradually descends into a dream. In the moment reality blurs, she steps into her own dream as a lucid dreamer, while AI-generated dream imagery gradually floods the entire immersive space."
       },
       "role": {
         "zh": "影像導演、AI 背景影像創作",
@@ -1581,8 +1581,8 @@
         "en": "Created for a trombonist's concert, this poster presents a hand-drawn portrait crafted in the tradition of Nobel Prize illustrations. An alternative version using photography was also developed."
       },
       "role": {
-        "en": "",
-        "zh": ""
+        "en": "Poster designer and illustrator",
+        "zh": "海報設計師、插畫師"
       },
       "alt": {
         "en": "Concert Poster · Trombone",
@@ -1659,8 +1659,8 @@
         "en": "A set of promotional materials for an oboist's concert, comprising 2 posters and 2 concert programs."
       },
       "role": {
-        "en": "",
-        "zh": ""
+        "en": "Graphic designer",
+        "zh": "平面設計師"
       },
       "alt": {
         "en": "Concert Poster · Oboe",
@@ -1700,8 +1700,8 @@
         "en": "This is a series of 19 digital illustrations created for an animated advertisement themed on \"Hou Yi Shooting the Suns\" for a melon seed brand."
       },
       "role": {
-        "en": "",
-        "zh": ""
+        "en": "Illustrator",
+        "zh": "插畫師"
       },
       "alt": {
         "en": "",
@@ -1739,8 +1739,8 @@
       },
       "year": "2025",
       "summary": {
-        "zh": "本片是為了於香港大館舉辦的展覽「非人之感」所製作的 預告短片，內容涵蓋了展覽前期舉辦的系列工作坊及布展籌備過程。 影片時長2分49秒，整個製作流程包含前期拍攝與後期剪輯。",
-        "en": "This teaser was created for the exhibition \"Nonhumotion\" at Tai Kwun in Hong Kong, incorporating footage from preliminary workshops and preparatory work for the exhibition. Video duration: 2 minutes 49 seconds. The production process includes both filming and editing."
+        "zh": "本片是為了於香港大館舉辦的展覽「非人之感」所製作的預告短片，內容涵蓋了展覽前期舉辦的系列工作坊及布展籌備過程。影片時長2分49秒，製作流程包含拍攝與後期剪輯。",
+        "en": "This teaser was created for the exhibition \"Nonhumotion\" at Tai Kwun in Hong Kong, incorporating footage from preliminary workshops and preparatory work for the exhibition. Running time 2:49. Production included filming and editing."
       },
       "role": {
         "zh": "拍攝、剪輯",
@@ -1781,12 +1781,12 @@
       },
       "year": "2018",
       "summary": {
-        "zh": "本作品在聆聽《查拉圖斯特拉如是說》Op.30 TrV 176 過程中，同步采集前額葉腦電、 眼電與心電信號。將樂曲主旋律最高與最低音之間的音階數，設定為腦電數值的映射範圍， 並以每小節為單位生成一個音符。前額葉腦電對應主旋律，心電對應低音部，眼電作為附加音軌，共同構成三條獨立音軌。所有信號采集時長與樂曲等長。最終，三條腦電音軌改編為長號演奏曲，並與原曲分別置於右左聲道，配以一部1分57秒的影像共同呈現。",
-        "en": "While listening to “Also sprach Zarathustra Op.30 TrV 176,” the artist recorded prefrontal EEG, EOG, and ECG signals. The number of scales between the highest and lowest notes of the main melody determined the output range of the brain data, with each measure simplified into one note. The prefrontal EEG formed the main melody, the ECG the bass line, and the EOG an additional track—together creating three melodic layers. The recording duration matched the piece's length. These signals were transcribed into a score performed by trombone, presented as a stereo audio work (original piece in the left channel, trombone version in the right) alongside a 1-minute 57-second video."
+        "zh": "影像時長1分57秒。本作品在聆聽《查拉圖斯特拉如是說》Op.30 TrV 176 過程中，同步采集前額葉腦電、 眼電與心電信號。將樂曲主旋律最高與最低音之間的音階數，設定為腦電數值的映射範圍， 並以每小節為單位生成一個音符。前額葉腦電對應主旋律，心電對應低音部，眼電作為附加音軌，共同構成三條獨立音軌。所有信號采集時長與樂曲等長。最終，三條腦電音軌改編為長號演奏曲，並與原曲分別置於右左聲道，配以影像共同呈現。",
+        "en": "Video (1:57). While listening to “Also sprach Zarathustra Op.30 TrV 176,” the artist recorded prefrontal EEG, EOG, and ECG signals. The number of scales between the highest and lowest notes of the main melody determined the output range of the brain data, with each measure simplified into one note. The prefrontal EEG formed the main melody, the ECG the bass line, and the EOG an additional track—together creating three melodic layers. The recording duration matched the piece's length. These signals were transcribed into a score performed by trombone, presented as a stereo audio work (original piece in the left channel, trombone version in the right) alongside the video."
       },
       "role": {
-        "en": "",
-        "zh": ""
+        "en": "Artist",
+        "zh": "藝術家"
       },
       "alt": {
         "en": "",
@@ -1822,8 +1822,8 @@
         "en": "Filming and editing"
       },
       "summary": {
-        "zh": "為在香港城市大學濤聲畫廊展出的互動裝置《成功的搖籃》製作的展覽視頻。觀眾挑選嬰兒照片與玩具，生成式 AI 據此推演孩子的一生。影片記錄了觀眾操作裝置、取出籤紙的過程。影片時長2分57秒，由劉博文負責拍攝與後期剪輯。",
-        "en": "This exhibition video documents Cradle of Success at the Singing Waves Gallery, City University of Hong Kong. Visitors choose a baby photograph and a toy, then collect a printed fortune imagining the child’s life through generative AI. Filmed and edited by Bowen Liu. Running time 2:57."
+        "zh": "為在香港城市大學濤聲畫廊展出的互動裝置《成功的搖籃》製作的展覽視頻。觀眾挑選嬰兒照片與玩具，生成式 AI 據此推演孩子的一生。影片記錄了觀眾操作裝置、取出籤紙的過程。影片時長2分57秒，製作流程包含拍攝與後期剪輯。",
+        "en": "This exhibition video documents Cradle of Success at the Singing Waves Gallery, City University of Hong Kong. Visitors choose a baby photograph and a toy, then collect a printed fortune imagining the child’s life through generative AI. Running time 2:57. Production included filming and editing."
       },
       "url": "https://www.youtube.com/watch?v=pA3_efJfGf0",
       "sources": [
@@ -1987,8 +1987,8 @@
       },
       "year": "2025",
       "summary": {
-        "zh": "本片是為了於香港藝術中心舉辦的展覽「未來文化遺產」所製作的預告短片， 內容涵蓋了參展的藝術作品速覽與展覽信息。影片時長48秒，製作流程包含後期剪輯。",
-        "en": "This teaser was created for the exhibition \"Future Tense\" at the Hong Kong Arts Centre, featuring artwork previews and exhibition information. Duration: 48 seconds. Production involved post-production editing."
+        "zh": "本片是為了於香港藝術中心舉辦的展覽「未來文化遺產」所製作的預告短片，內容涵蓋了參展的藝術作品速覽與展覽信息。影片時長48秒，製作流程包含後期剪輯。",
+        "en": "This teaser was created for the exhibition \"Future Tense\" at the Hong Kong Arts Centre, featuring artwork previews and exhibition information. Running time 0:48. Production included editing."
       },
       "role": {
         "zh": "後期剪輯",
@@ -2029,8 +2029,8 @@
       },
       "year": "2025",
       "summary": {
-        "zh": "為香港大館「非人之感」展覽製作的視頻，記錄布展過程、作品呈現與觀眾互動。影片時長2分57秒，由劉博文負責拍攝與後期剪輯。",
-        "en": "This video documents the installation process, the works on display and visitors’ interactions with them at Nonhumotion, Tai Kwun, Hong Kong. Filmed and edited by Bowen Liu. Running time 2:57."
+        "zh": "為香港大館「非人之感」展覽製作的視頻，記錄布展過程、作品呈現與觀眾互動。影片時長2分57秒，製作流程包含拍攝與後期剪輯。",
+        "en": "This video documents the installation process, the works on display and visitors’ interactions with them at Nonhumotion, Tai Kwun, Hong Kong. Running time 2:57. Production included filming and editing."
       },
       "role": {
         "zh": "拍攝、剪輯",
@@ -2072,8 +2072,8 @@
       },
       "year": "2025",
       "summary": {
-        "zh": "為展出於香港藝術中心的「未來文化遺產」展覽中的藝術品《過去已融入未來》 所做的視頻，包含了作品呈現與觀眾互動。影片時長2分51秒，製作流程包含後期剪輯。",
-        "en": "This video was created for the artwork THE PAST IS IN THE FUTURE exhibited in “Future Tense” at the Hong Kong Arts Centre, featuring the work's presentation and audience interaction. Duration: 2 minutes 51 seconds. The production involved post-production editing."
+        "zh": "為展出於香港藝術中心的「未來文化遺產」展覽中的藝術品《過去已融入未來》所做的視頻，包含了作品呈現與觀眾互動。影片時長2分51秒，製作流程包含後期剪輯。",
+        "en": "This video was created for the artwork THE PAST IS IN THE FUTURE exhibited in “Future Tense” at the Hong Kong Arts Centre, featuring the work's presentation and audience interaction. Running time 2:51. Production included editing."
       },
       "role": {
         "zh": "後期剪輯",
@@ -2115,12 +2115,12 @@
       },
       "year": "2025",
       "summary": {
-        "zh": "AI生成視頻，3分12秒。作品展現了相空間結構的雙重面向：鏡面振蕩被誇張呈現，而相空間則 經過了非正則變換。繼而，我們運用生成式人工智能（Stable Diffusion Deform）來闡釋此類系統 存在之於人類社會體系演化的假設性意義——正如我們從對稱步入混沌，又重返對稱。",
-        "en": "AI-generated video, 3 minutes 12 seconds. In this two-video visualization, we show the two sides of this phase space configuration, with the mirror oscillations exaggerated, and the phase space non-canonically transformed. We then employ Generative AI (Stable Diffusion Deform) to illustrate a hypothetic meaning of the existence of these systems for the evolution of human societal systems, as we move from symmetry to chaos and back to symmetry."
+        "zh": "AI 生成視頻，時長3分12秒。作品展現了相空間結構的雙重面向：鏡面振蕩被誇張呈現，而相空間則 經過了非正則變換。繼而，我們運用生成式人工智能（Stable Diffusion Deform）來闡釋此類系統 存在之於人類社會體系演化的假設性意義——正如我們從對稱步入混沌，又重返對稱。",
+        "en": "AI-generated video (3:12). In this two-video visualization, we show the two sides of this phase space configuration, with the mirror oscillations exaggerated, and the phase space non-canonically transformed. We then employ Generative AI (Stable Diffusion Deform) to illustrate a hypothetic meaning of the existence of these systems for the evolution of human societal systems, as we move from symmetry to chaos and back to symmetry."
       },
       "role": {
-        "en": "",
-        "zh": ""
+        "en": "Artist",
+        "zh": "藝術家"
       },
       "alt": {
         "en": "Time Crystal",
@@ -2157,8 +2157,8 @@
       },
       "year": "2025",
       "summary": {
-        "zh": "為展出於香港藝術中心的「未來文化遺產」展覽中的藝術品《所見即所食》 所做的視頻，包含了作品呈現與觀眾互動。影片時長1分36秒，整個製作流程包含後期剪輯。",
-        "en": "This video was created for the artwork WHAT YOU SEE IS WHAT YOU EAT exhibited in \"Future Tense\" at the Hong Kong Arts Centre, featuring the work's presentation and audience interaction. Duration: 1 minute 36 seconds.The production involved post-production editing."
+        "zh": "為展出於香港藝術中心的「未來文化遺產」展覽中的藝術品《所見即所食》所做的視頻，包含了作品呈現與觀眾互動。影片時長1分36秒，製作流程包含後期剪輯。",
+        "en": "This video was created for the artwork WHAT YOU SEE IS WHAT YOU EAT exhibited in \"Future Tense\" at the Hong Kong Arts Centre, featuring the work's presentation and audience interaction. Running time 1:36. Production included editing."
       },
       "role": {
         "zh": "共同創作、影片剪輯",
@@ -2200,8 +2200,8 @@
       },
       "year": "2025",
       "summary": {
-        "zh": "為日本九州佐賀縣武雄市伊東屋藝術中心的多媒體展覽製作的視頻，記錄《REPLAY》《WHOPPER》《CLICKLOC》三件作品的呈現與觀眾互動。影片時長2分18秒，由劉博文負責後期剪輯。",
-        "en": "This video documents REPLAY, WHOPPER and CLICKLOC and visitors’ interactions with the three works at a multimedia exhibition at Arts Itoya in Takeo, Saga, Japan. Edited by Bowen Liu. Running time 2:18."
+        "zh": "為日本九州佐賀縣武雄市伊東屋藝術中心的多媒體展覽製作的視頻，記錄《REPLAY》《WHOPPER》《CLICKLOC》三件作品的呈現與觀眾互動。影片時長2分18秒，製作流程包含後期剪輯。",
+        "en": "This video documents REPLAY, WHOPPER and CLICKLOC and visitors’ interactions with the three works at a multimedia exhibition at Arts Itoya in Takeo, Saga, Japan. Running time 2:18. Production included editing."
       },
       "role": {
         "zh": "後期剪輯",
@@ -2247,8 +2247,8 @@
         "en": "Promotional poster designed for the Bai Tao Hui workshop in Jingdezhen."
       },
       "role": {
-        "en": "",
-        "zh": ""
+        "en": "Poster designer",
+        "zh": "海報設計師"
       },
       "alt": {
         "en": "Workshop Poster",
@@ -2280,8 +2280,8 @@
       },
       "year": "2025",
       "summary": {
-        "zh": "本視頻為意大利多米切拉文化工廠的「多米切拉藝術節」參展作品《直至全息》所 製作，記錄了作品的現場呈現及觀眾互動過程。影片時長2分01秒，整個製作流程包含後期剪輯。",
-        "en": "This video was created for the artwork DOWN TO THE HOLOGRAPH, exhibited by Kulturfactory Domicella, Italy, as part of Domicella Festival. The video documents the presentation of the artwork and its interaction with the audience. Duration: 2 minutes 1 second. The production process involved post-production editing."
+        "zh": "本視頻為意大利多米切拉文化工廠的「多米切拉藝術節」參展作品《直至全息》所製作，記錄了作品的現場呈現及觀眾互動過程。影片時長2分01秒，製作流程包含後期剪輯。",
+        "en": "This video was created for the artwork DOWN TO THE HOLOGRAPH, exhibited by Kulturfactory Domicella, Italy, as part of Domicella Festival. The video documents the presentation of the artwork and its interaction with the audience. Running time 2:01. Production included editing."
       },
       "role": {
         "zh": "後期剪輯",
@@ -2322,8 +2322,8 @@
         "en": "Generative AI video artist"
       },
       "summary": {
-        "zh": "加泰羅尼亞的空中景象與社交媒體上關於人口遷移、消失和未來的討論交錯出現。劉博文使用 Stable Diffusion 將文字轉化為作品中的動態影像。",
-        "en": "Aerial views of Catalonia meet social media discussions of relocation, extinction and the future. Bowen Liu used Stable Diffusion to translate these accounts into moving images for the work."
+        "zh": "影像時長17分鐘。加泰羅尼亞的空中景象與社交媒體上關於人口遷移、消失和未來的討論交錯出現。劉博文使用 Stable Diffusion 將文字轉化為作品中的動態影像。",
+        "en": "Video (17:00). Aerial views of Catalonia meet social media discussions of relocation, extinction and the future. Bowen Liu used Stable Diffusion to translate these accounts into moving images for the work."
       },
       "url": "https://www.youtube.com/watch?v=WW6kigQBpLY",
       "sources": [
@@ -2466,8 +2466,8 @@
         "en": "Generative AI video artist"
       },
       "summary": {
-        "zh": "人們試圖圍堵水流，水卻在各種容器之外繼續流動。作品以錄像、照片和拾得物呈現人與水的關係。劉博文將社交媒體上關於水的文字轉化為生成影像。",
-        "en": "Video, photographs and found objects trace human attempts to contain water. Bowen Liu translated social media posts about water into moving images using Stable Diffusion."
+        "zh": "影像時長17分鐘。人們試圖圍堵水流，水卻在各種容器之外繼續流動。作品以錄像、照片和拾得物呈現人與水的關係。劉博文將社交媒體上關於水的文字轉化為生成影像。",
+        "en": "Video (17:00). Video, photographs and found objects trace human attempts to contain water. Bowen Liu translated social media posts about water into moving images using Stable Diffusion."
       },
       "url": "https://www.youtube.com/watch?v=MDIby2PlxG0",
       "sources": [
@@ -2611,8 +2611,8 @@
         "en": "Technology and video production"
       },
       "summary": {
-        "zh": "為第四屆遵義海龍屯國際影像文化周「辨認重塑」單元製作的展覽視頻，記錄展廳內多屏影像的佈置與放映。展覽由 Karl Law 策劃，攝影為 RAY LC，影像署名為劉博文與 Mia Lan Yao。影片時長1分53秒，由劉博文負責後期剪輯。",
-        "en": "This video documents the multi-screen installation in Recognition · Reconstruction at the fourth Zunyi Hailongtun International Image Culture Week. Curated by Karl Law, with photography by RAY LC and video by Bowen Liu and Mia Lan Yao. Edited by Bowen Liu. Running time 1:53."
+        "zh": "為第四屆遵義海龍屯國際影像文化周「辨認重塑」單元製作的展覽視頻，記錄展廳內多屏影像的佈置與放映。展覽由 Karl Law 策劃，攝影為 RAY LC，影像署名為劉博文與 Mia Lan Yao。影片時長1分53秒，製作流程包含後期剪輯。",
+        "en": "This video documents the multi-screen installation in Recognition · Reconstruction at the fourth Zunyi Hailongtun International Image Culture Week. Curated by Karl Law, with photography by RAY LC and video by Bowen Liu and Mia Lan Yao. Running time 1:53. Production included editing."
       },
       "url": "https://www.youtube.com/watch?v=PfjRVcvcEpY",
       "sources": [],
@@ -2750,8 +2750,8 @@
         "en": "Video production and editing"
       },
       "summary": {
-        "zh": "為在香港蒙德里安酒店 The Corner Shop 展出的《非人之感 3.0 · 賽博引力》製作的展覽視頻。影片記錄舞者 Peggy Danzsoul 與機械臂在街角櫥窗內外的演出。影片時長55秒，由劉博文負責後期剪輯。",
-        "en": "This exhibition video documents NONHUMOTION 3.0 · Cyber Gravity at The Corner Shop, Mondrian Hong Kong. It follows Peggy Danzsoul’s performance with robotic arms, seen through the gallery’s street-facing windows. Edited by Bowen Liu. Running time 0:55."
+        "zh": "為在香港蒙德里安酒店 The Corner Shop 展出的《非人之感 3.0 · 賽博引力》製作的展覽視頻。影片記錄舞者 Peggy Danzsoul 與機械臂在街角櫥窗內外的演出。影片時長55秒，製作流程包含後期剪輯。",
+        "en": "This exhibition video documents NONHUMOTION 3.0 · Cyber Gravity at The Corner Shop, Mondrian Hong Kong. It follows Peggy Danzsoul’s performance with robotic arms, seen through the gallery’s street-facing windows. Running time 0:55. Production included editing."
       },
       "url": "https://www.youtube.com/watch?v=jLqVaUohCJY",
       "sources": [
@@ -2894,8 +2894,8 @@
         "en": "Filming and editing"
       },
       "summary": {
-        "zh": "為香港藝術中心「築夢」展覽中的互動裝置《成功的搖籃》製作的展覽視頻。鏡頭跟隨觀眾選取照片、讀取預言，再將籤紙繫在木架上，呈現展場中逐漸累積的未來想像。影片時長2分38秒，由劉博文負責拍攝與後期剪輯。",
-        "en": "This video documents Cradle of Success in Dreamscapes at the Hong Kong Arts Centre. It follows visitors as they select photographs, read their fortunes and tie the printed slips to a wooden frame, adding to a growing collection of imagined futures. Filmed and edited by Bowen Liu. Running time 2:38."
+        "zh": "為香港藝術中心「築夢」展覽中的互動裝置《成功的搖籃》製作的展覽視頻。鏡頭跟隨觀眾選取照片、讀取預言，再將籤紙繫在木架上，呈現展場中逐漸累積的未來想像。影片時長2分38秒，製作流程包含拍攝與後期剪輯。",
+        "en": "This video documents Cradle of Success in Dreamscapes at the Hong Kong Arts Centre. It follows visitors as they select photographs, read their fortunes and tie the printed slips to a wooden frame, adding to a growing collection of imagined futures. Running time 2:38. Production included filming and editing."
       },
       "url": "https://www.youtube.com/watch?v=I_fpgMe1u9s",
       "sources": [
@@ -3059,8 +3059,8 @@
         "en": "Post-production editor"
       },
       "summary": {
-        "zh": "為西班牙巴塞羅那 HABA Art Lab「Sitio protegido」展覽中的《L.A.N.D TWICE..TOLD》製作的展覽視頻，記錄多幅投影如何沿著展牆展開，圍繞走入展廳的觀眾。影片時長1分45秒，由劉博文負責後期剪輯。",
-        "en": "This video documents L.A.N.D TWICE..TOLD in Sitio protegido at HABA Art Lab in Barcelona, Spain. It shows projections stretching across the gallery walls and surrounding visitors as they enter. Edited by Bowen Liu. Running time 1:45."
+        "zh": "為西班牙巴塞羅那 HABA Art Lab「Sitio protegido」展覽中的《L.A.N.D TWICE..TOLD》製作的展覽視頻，記錄多幅投影如何沿著展牆展開，圍繞走入展廳的觀眾。影片時長1分45秒，製作流程包含後期剪輯。",
+        "en": "This video documents L.A.N.D TWICE..TOLD in Sitio protegido at HABA Art Lab in Barcelona, Spain. It shows projections stretching across the gallery walls and surrounding visitors as they enter. Running time 1:45. Production included editing."
       },
       "url": "https://www.youtube.com/watch?v=gW9Hxn_xlPY",
       "sources": [],
@@ -3198,8 +3198,8 @@
         "en": "Post-production editor"
       },
       "summary": {
-        "zh": "為在台灣 TESA 創意中心展出的《W.A.T.E.R TWICE..TOLD》製作的展覽視頻，從展廳全景移至裝置細節，記錄錄像、攝影和拾得物在空間中的組合。影片時長1分49秒，由劉博文負責後期剪輯。",
-        "en": "This exhibition video documents W.A.T.E.R TWICE..TOLD at TESA Creative Center in Taiwan. Wide views of the gallery and close-ups of the installation show how video, photographs and found objects are arranged together. Edited by Bowen Liu. Running time 1:49."
+        "zh": "為在台灣 TESA 創意中心展出的《W.A.T.E.R TWICE..TOLD》製作的展覽視頻，從展廳全景移至裝置細節，記錄錄像、攝影和拾得物在空間中的組合。影片時長1分49秒，製作流程包含後期剪輯。",
+        "en": "This exhibition video documents W.A.T.E.R TWICE..TOLD at TESA Creative Center in Taiwan. Wide views of the gallery and close-ups of the installation show how video, photographs and found objects are arranged together. Running time 1:49. Production included editing."
       },
       "url": "https://www.youtube.com/watch?v=eDp8AGBrY78",
       "sources": [],
@@ -3337,8 +3337,8 @@
       },
       "year": "2024",
       "summary": {
-        "zh": "為展覽於藝穗會的藝術品《再戲其中，為再夢回》所剪輯的短片， 包含作品介紹與觀眾體驗等場景。時長2分鐘，製作流程包含後期剪輯。",
-        "en": "This video was edited for the exhibition of the artwork PLAY IT AGAIN, FOR THE NEXT TIME at the Fringe Club, featuring scenes such as the work introduction and audience experience. Duration: 2 minutes.Production involved post-production editing."
+        "zh": "為展覽於藝穗會的藝術品《再戲其中，為再夢回》所剪輯的短片，包含作品介紹與觀眾體驗等場景。影片時長2分鐘，製作流程包含後期剪輯。",
+        "en": "This video was edited for the exhibition of the artwork PLAY IT AGAIN, FOR THE NEXT TIME at the Fringe Club, featuring scenes such as the work introduction and audience experience. Running time 2:00. Production included editing."
       },
       "role": {
         "zh": "後期剪輯",
@@ -3383,8 +3383,8 @@
         "en": "I paint disruptive patterns on various porcelain objects and then scan them using Taobao's AI image recognition feature.The AI might identify a vase as a microwave or a porcelain tiger as a walking cane."
       },
       "role": {
-        "en": "",
-        "zh": ""
+        "en": "Artist",
+        "zh": "藝術家"
       },
       "alt": {
         "en": "Calling a Stag a Horse",
@@ -3416,12 +3416,12 @@
       },
       "year": "2019",
       "summary": {
-        "zh": "文字的視覺秩序——其順序與大小——是否真正支配著我們的閱讀？ 而每一句都存在語病的文本，又能否意外地抵達詩意？其成品為一部長2分32秒 的影像，全部由文字構成，且其中的每一句話都帶有語病。",
-        "en": "Does the visual order of words—their sequence and size—truly govern our reading? And can a text in which every sentence is ungrammatical accidentally arrive at poetry? The final piece is a 2-minute and 32-second video, composed entirely of text, where every single line contains a deliberate grammatical flaw."
+        "zh": "影像時長2分32秒。文字的視覺秩序——其順序與大小——是否真正支配著我們的閱讀？而每一句都存在語病的文本，又能否意外地抵達詩意？這部影像，全部由文字構成，且其中的每一句話都帶有語病。",
+        "en": "Video (2:32). Does the visual order of words—their sequence and size—truly govern our reading? And can a text in which every sentence is ungrammatical accidentally arrive at poetry? The video is composed entirely of text, where every single line contains a deliberate grammatical flaw."
       },
       "role": {
-        "en": "",
-        "zh": ""
+        "en": "Artist",
+        "zh": "藝術家"
       },
       "alt": {
         "en": "Please Speak Fluent",
@@ -3462,8 +3462,8 @@
         "en": "This installation is based on the principle of acoustic resonance. A set of water-guiding devices releases fluorescent material into water in layers and batches, synchronized with the frequencies of different musical notes, thereby visualizing the resonance phenomenon produced by sound."
       },
       "role": {
-        "en": "",
-        "zh": ""
+        "en": "Artist",
+        "zh": "藝術家"
       },
       "alt": {
         "en": "Tremor (Utopia Group)",
@@ -3495,8 +3495,8 @@
       },
       "year": "2023",
       "summary": {
-        "zh": "AI生成視頻，時長1分種。作品呈現了香港市民與海外訪客對八處文化遺產場所的個人聯系與敘事表達，以及他們對 這些場所未來如何演變與重塑的 想象。這件融合多媒體雕塑、增強現實、機器人及人工智能生成技術的作品，以此刻的 體驗記錄我們與文化遺產的聯結——這份源自當下的多維映像，將在未來成為可供追溯的過往文獻。",
-        "en": "1-minute AI-generated video.It exhibits Hong Kongers’ and foreign visitors’ expression of their connections and narratives concerning eight Cultural Heritage locations, as well as their imagination of how these sites will be transformed and adapted in the future. This multimedia sculptural, AR, robotic, and AI-generated vision of our current connection to Cultural Heritage will be remembered in the future as a document of the past through our present tense."
+        "zh": "AI 生成視頻，時長1分鐘。作品呈現了香港市民與海外訪客對八處文化遺產場所的個人聯系與敘事表達，以及他們對 這些場所未來如何演變與重塑的 想象。這件融合多媒體雕塑、增強現實、機器人及人工智能生成技術的作品，以此刻的 體驗記錄我們與文化遺產的聯結——這份源自當下的多維映像，將在未來成為可供追溯的過往文獻。",
+        "en": "AI-generated video (1:00). It exhibits Hong Kongers’ and foreign visitors’ expression of their connections and narratives concerning eight Cultural Heritage locations, as well as their imagination of how these sites will be transformed and adapted in the future. This multimedia sculptural, AR, robotic, and AI-generated vision of our current connection to Cultural Heritage will be remembered in the future as a document of the past through our present tense."
       },
       "role": {
         "en": "AI Video Artist",
@@ -3540,12 +3540,12 @@
       },
       "year": "2018",
       "summary": {
-        "zh": "婺源在地創作，劇情片，7分33秒。故事講述一位老人在獲得「優秀家庭」 獎牌後，不慎在歸途中將其遺失，隨之見證了妻子與朋友對他態度的轉變。。。",
-        "en": "A 7-minute 33-second narrative film created in Wuyuan, Jiangxi. It tells the story of an old man who loses his \"Model Family\" plaque on the way home, after which he witnesses a shift in the attitudes of his wife and friends."
+        "zh": "婺源在地創作，劇情片，時長7分33秒。故事講述一位老人在獲得「優秀家庭」 獎牌後，不慎在歸途中將其遺失，隨之見證了妻子與朋友對他態度的轉變。",
+        "en": "A narrative film (7:33) created in Wuyuan, Jiangxi. It tells the story of an old man who loses his \"Model Family\" plaque on the way home, after which he witnesses a shift in the attitudes of his wife and friends."
       },
       "role": {
-        "en": "",
-        "zh": ""
+        "en": "Artist",
+        "zh": "藝術家"
       },
       "alt": {
         "en": "Drying",
@@ -3586,8 +3586,8 @@
         "en": "A cultural and creative product designed as a phone ring, inspired by ancient Chinese door knockers. The design process included sketching, illustration, 3D modeling, and rendering."
       },
       "role": {
-        "en": "",
-        "zh": ""
+        "en": "Product designer",
+        "zh": "產品設計師"
       },
       "alt": {
         "en": "Cultural Product Design",
@@ -3628,8 +3628,8 @@
         "en": "This anime-style artwork was specifically created in response to a magazine's public call for submissions."
       },
       "role": {
-        "en": "",
-        "zh": ""
+        "en": "Illustrator",
+        "zh": "插畫師"
       },
       "alt": {
         "en": "Anime Art",

@@ -84,3 +84,31 @@ test('static navigation has one parent link, from details to collection and sect
     }
   }
 });
+
+test('home preloads the current public hero at the same responsive sizes as the picture',async()=>{
+  const { imageSizes }=await import('../src/work-images.js');
+  const copy=structuredClone(data);
+  const p=copy.projects.find(p=>!p.draft);
+  copy.theme.heroProject=p.id;
+  p.heroArt={sources:[{width:768,src:'media/example-768.webp'},{width:1600,src:'media/example-1600.webp'}]};
+  const files=staticPages(shell,copy);
+  const home=files.get('index.html');
+  assert.ok(home.includes('imagesrcset="./media/example-768.webp 768w, ./media/example-1600.webp 1600w"'));
+  assert.ok(home.includes('imagesizes="'+imageSizes.hero+'"'));
+  assert.equal(home.match(/as="image"/g)?.length,1);
+  for(const [key,html] of files)if(key!=='index.html')assert.doesNotMatch(html,/imagesrcset=/);
+  p.draft=true;
+  assert.doesNotMatch(staticPages(shell,copy).get('index.html'),/example-768|imagesrcset=/);
+  p.draft=false;
+  p.heroArt.sources[0].src='media/bad" onload="alert(1)';
+  assert.doesNotMatch(staticPages(shell,copy).get('index.html'),/imagesrcset=|alert\(1\)/);
+});
+
+test('preloaded fonts and critical stylesheet exist at every page depth',()=>{
+  for(const [key,html] of pages) {
+    if(!key.endsWith('html'))continue;
+    const links=[...html.matchAll(/<link [^>]*(?:as="font"[^>]*href="([^"]+)"|href="([^"]+first-fonts-[\w-]+\.css)")/g)];
+    assert.ok(links.length>=5,key);
+    for(const [,a,b] of links)assert.ok(readFileSync(new URL(a||b,new URL('../docs/'+key,import.meta.url))).length>0);
+  }
+});

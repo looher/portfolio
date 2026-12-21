@@ -1,5 +1,6 @@
 // Shared by the local build and the browser editor. All dynamic text is escaped.
 // Route keys use stable record IDs, so renaming a work never breaks its URL.
+import { heroPreload } from './hero-preload.js';
 import { related } from './relations.js';
 
 const origin='https://looher.art/';
@@ -44,6 +45,7 @@ export function staticPages(template,data) {
     const meta=[
       '<title>'+heading+'</title>',
       '<link rel="preload" href="'+root+'content/site.json" as="fetch" crossorigin>',
+      ...(!path ? heroPreload(projects.find(item=>item.id===data.theme.heroProject)) : []),
       '<meta name="description" content="'+desc+'">',
       '<link rel="canonical" href="'+url+'">',
       '<meta property="og:url" content="'+url+'">',

@@ -32,17 +32,24 @@ export function useWorkGrid(gridRef, mode, itemKeys, customGap) {
         }
       }
     };
+    // A font swap can resize several cards together. Batch their offsets
+    // outside the observer callback so WebKit can finish measuring the section.
+    let layoutFrame=0;
     const observer = new ResizeObserver((entries) => {
       entries.forEach(({ target, borderBoxSize, contentRect }) => {
         heights.set(target, borderBoxSize?.[0]?.blockSize ?? contentRect.height);
       });
-      placeCards();
+      if (!layoutFrame) layoutFrame=requestAnimationFrame(()=>{
+        layoutFrame=0;
+        placeCards();
+      });
     });
     placeCards();
     grid.dataset.masonry = 'true';
     cards.forEach((card) => observer.observe(card));
     desktop.addEventListener('change',placeCards);
     return () => {
+      cancelAnimationFrame(layoutFrame);
       observer.disconnect();
       desktop.removeEventListener('change',placeCards);
       delete grid.dataset.masonry;

@@ -1,9 +1,10 @@
+import { heroSizes } from './hero-preload.js';
 import manifest from './works-manifest.json' with { type:'json' };
 import { baseURL, safeURL } from './shared.js';
 
 const root = new URL('media/works/',baseURL);
 export const imageSizes = {
-  hero:'(max-width: 610px) calc(100vw - 40px), (max-width: 850px) 45vw, min(46vw, 840px)',
+  hero:heroSizes,
   card:'(max-width: 610px) calc(100vw - 40px), (max-width: 850px) 44vw, min(46vw, 840px)',
   wide:'(max-width: 610px) calc(100vw - 40px), min(91vw, 1648px)',
   detail:'min(calc(90vw - 48px), 782px)',
