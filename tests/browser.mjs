@@ -57,12 +57,25 @@ export async function regression(page,port=4197) {
               }
               return innerWidth>=1024 || Math.abs(title.top+title.bottom-button.top-button.bottom)<3;
             });
+          const rowsOK=all('.preview-thumbnails').every(strip=>{
+            const rows=[];
+            for(const button of strip.querySelectorAll('button')){
+              const {top,left}=box(button);
+              if(!rows.length || top>rows.at(-1).top+1) rows.push({top,left,count:1});
+              else {
+                const row=rows.at(-1);
+                if(Math.abs(row.top-top)>1 || left<=row.left)return false;
+                row.left=left;row.count++;
+              }
+            }
+            return rows.length<2 || (rows[0].count<=rows[1].count && rows.slice(1).every(r=>r.count===rows[1].count));
+          });
           const rects=all('.project').map(box);
           const outside=all('header button,nav a,.section-download,.section h2,.project-caption,.hero h1').filter(e=>box(e).right>innerWidth+1||box(e).left< -1||e.scrollWidth>e.clientWidth+1);
           const overlap=rects.some((r,i)=>rects.slice(i+1).some(t=>Math.min(r.right,t.right)-Math.max(r.left,t.left)>1&&Math.min(r.bottom,t.bottom)-Math.max(r.top,t.top)>1));
-          return { plainLinks,downloadsFit,mismatched:mismatched.map(e=>e.textContent),outside:outside.map(e=>e.textContent),overlap,tappable:all('.language-picker button').every(e=>box(e).width>=24),lang:document.querySelector('.language-picker [aria-pressed=true]').ariaLabel };
+          return { rowsOK,plainLinks,downloadsFit,mismatched:mismatched.map(e=>e.textContent),outside:outside.map(e=>e.textContent),overlap,tappable:all('.language-picker button').every(e=>box(e).width>=24),lang:document.querySelector('.language-picker [aria-pressed=true]').ariaLabel };
         });
-        assert.deepEqual(result,{plainLinks:true,downloadsFit:true,mismatched:[],outside:[],overlap:false,tappable:true,lang},width+' '+lang+' '+JSON.stringify(result));
+        assert.deepEqual(result,{rowsOK:true,plainLinks:true,downloadsFit:true,mismatched:[],outside:[],overlap:false,tappable:true,lang},width+' '+lang+' '+JSON.stringify(result));
         count++;
       }
     }

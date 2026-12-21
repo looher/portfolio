@@ -125,10 +125,14 @@
       "url": "https://youtu.be/babMWkH80FA?si=9qnA3BtL6YFMC-1t",
       "image": "media/works/work-14-01.webp?src=figma",
       "gallery": [
-        "media/works/work-14-04.webp?src=figma",
+        "media/works/work-14-01.webp?src=figma",
+        "media/uploads/222005063a35f9e78a97113dcf3ed81f.webp",
+        "media/works/work-14-05.webp?src=figma",
         "media/works/work-14-02.webp?src=figma",
+        "media/uploads/ba05343161d9ee0d7cdbb09080e57b6c.webp",
+        "media/works/work-14-04.webp?src=figma",
         "media/works/work-14-03.webp?src=figma",
-        "media/works/work-14-05.webp?src=figma"
+        "media/uploads/ef96161769af1e5329f267a57537d788.webp"
       ],
       "draft": false,
       "placeholder": false,
@@ -139,6 +143,65 @@
       "layout": {
         "ratio": "auto",
         "fit": "cover"
+      },
+      "imageSets": {
+        "media/uploads/222005063a35f9e78a97113dcf3ed81f.webp": {
+          "width": 1280,
+          "height": 720,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/94f86fbd98b7e67fe61688bca9593c93.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/e0cd16f4c38945eb0d2f9d16879d2f4f.webp"
+            },
+            {
+              "width": 1280,
+              "src": "media/uploads/222005063a35f9e78a97113dcf3ed81f.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/c31db188605aef3a50d0ccd35ea1ebe4.webp"
+        },
+        "media/uploads/ba05343161d9ee0d7cdbb09080e57b6c.webp": {
+          "width": 4096,
+          "height": 2303,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/ebd07d18db8d52b6b240e16d5b316707.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/14ebb605f8e2ae242f5163758f7bb792.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/ba05343161d9ee0d7cdbb09080e57b6c.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/623fded67e7ad115b9ce90a306612127.webp"
+        },
+        "media/uploads/ef96161769af1e5329f267a57537d788.webp": {
+          "width": 4096,
+          "height": 2303,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/bfbeae961edc31b18137011ca06608bc.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/b88adf13b644a01a068620569d62f9e6.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/ef96161769af1e5329f267a57537d788.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/23cd7842d0c45170aeabfaaaddb841a2.webp"
+        }
       }
     },
     {
@@ -1037,7 +1100,8 @@
         "media/works/work-36-03.webp?src=figma",
         "media/works/work-36-01.webp?src=figma",
         "media/works/work-36-04.webp?src=figma",
-        "media/works/work-36-05.webp?src=figma"
+        "media/works/work-36-05.webp?src=figma",
+        "media/uploads/bee877746a03d1a434aa107fef4ff36b.webp"
       ],
       "draft": false,
       "placeholder": false,
@@ -1048,6 +1112,27 @@
       "layout": {
         "ratio": "auto",
         "fit": "cover"
+      },
+      "imageSets": {
+        "media/uploads/bee877746a03d1a434aa107fef4ff36b.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/ed16892c5570d05a991108294ed5d72b.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/be8a4eb3500535fb8171124c37656fd8.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/bee877746a03d1a434aa107fef4ff36b.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/fd0e96f6b978846ceade5f1240332864.webp"
+        }
       }
     },
     {
@@ -1230,9 +1315,11 @@
       "url": "",
       "image": "media/works/work-04-03.webp",
       "gallery": [
-        "media/works/work-04-01.webp",
-        "media/works/work-04-02.webp",
+        "media/works/work-04-03.webp",
         "media/works/work-04-04.webp",
+        "media/works/work-04-02.webp",
+        "media/uploads/d405feaf05bf8847d5356b30265f330a.webp",
+        "media/works/work-04-01.webp",
         "media/works/work-04-05.webp"
       ],
       "draft": false,
@@ -1267,6 +1354,27 @@
           "zhHans": "《枭型座组画》画面，深绿、橙红与黑色曲线交织。",
           "en": "The Owl Constellation Series, with interwoven dark green, orange-red and black forms."
         }
+      },
+      "imageSets": {
+        "media/uploads/d405feaf05bf8847d5356b30265f330a.webp": {
+          "width": 2966,
+          "height": 4096,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/e3f90d867c1385e56960b9a3eabb5a45.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/4bf13cbe9d7f3d0b2c19025e38e90053.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/d405feaf05bf8847d5356b30265f330a.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/457a3af9540e8c3033694f0a73c87c5c.webp"
+        }
       }
     },
     {
@@ -1289,13 +1397,14 @@
         "zh": "藝術家"
       },
       "alt": {
-        "en": "Work Chant",
-        "zh": "勞動號子"
+        "en": "",
+        "zh": ""
       },
       "url": "",
-      "image": "media/works/work-08-04.webp?src=figma",
+      "image": "media/works/work-08-01.webp?src=figma",
       "gallery": [
         "media/works/work-08-01.webp?src=figma",
+        "media/works/work-08-04.webp?src=figma",
         "media/works/work-08-02.webp?src=figma",
         "media/works/work-08-03.webp?src=figma"
       ],
@@ -1308,6 +1417,71 @@
       "layout": {
         "ratio": "auto",
         "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-34",
+      "title": {
+        "en": "The Past Is in the Future · Exhibition Video",
+        "zh": "過去已融入未來 · 展覽視頻"
+      },
+      "category": {
+        "en": "Video Production",
+        "zh": "視頻製作"
+      },
+      "year": "2025",
+      "summary": {
+        "zh": "為展出於香港藝術中心的「未來文化遺產」展覽中的藝術品《過去已融入未來》所做的視頻，包含了作品呈現與觀眾互動。影片時長2分51秒，製作流程包含後期剪輯。",
+        "en": "This video was created for the artwork THE PAST IS IN THE FUTURE exhibited in “Future Tense” at the Hong Kong Arts Centre, featuring the work's presentation and audience interaction. Running time 2:51. Production included editing."
+      },
+      "role": {
+        "zh": "後期剪輯",
+        "en": "Post-production editor"
+      },
+      "alt": {
+        "en": "",
+        "zh": ""
+      },
+      "url": "https://www.youtube.com/watch?v=ULV5y5Q2LGU",
+      "image": "media/works/work-34-02.webp?src=figma",
+      "gallery": [
+        "media/works/work-34-02.webp?src=figma",
+        "media/works/work-34-04.webp?src=figma",
+        "media/works/work-34-01.webp?src=figma",
+        "media/works/work-34-03.webp?src=figma",
+        "media/works/work-34-05.webp?src=figma",
+        "media/uploads/8f9aaab50c8e4d9ae276bb045334efa2.webp"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 34 頁 · Figma 圖層 20:36",
+      "tagIds": [
+        "video"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      },
+      "imageSets": {
+        "media/uploads/8f9aaab50c8e4d9ae276bb045334efa2.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/2710755f6e8151bd291b2e620b085224.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/8f3e576f2d553e588cd18fbb0a557821.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/8f9aaab50c8e4d9ae276bb045334efa2.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/d57a69f5e7d6a30e600eeaae8c674f66.webp"
+        }
       }
     },
     {
@@ -1336,10 +1510,13 @@
       "url": "",
       "image": "media/works/work-11-01.webp?src=figma",
       "gallery": [
-        "media/works/work-11-02.webp?src=figma",
-        "media/works/work-11-03.webp?src=figma",
+        "media/works/work-11-01.webp?src=figma",
         "media/works/work-11-04.webp?src=figma",
-        "media/works/work-11-05.webp?src=figma"
+        "media/uploads/9c8ca8b5b767db06e7ede03af646712d.webp",
+        "media/works/work-11-05.webp?src=figma",
+        "media/works/work-11-02.webp?src=figma",
+        "media/uploads/c38f7accc7e2e4afcabde9a9b83877b4.webp",
+        "media/works/work-11-03.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
@@ -1350,6 +1527,46 @@
       "layout": {
         "ratio": "auto",
         "fit": "cover"
+      },
+      "imageSets": {
+        "media/uploads/9c8ca8b5b767db06e7ede03af646712d.webp": {
+          "width": 4096,
+          "height": 2303,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/72c5ebeee00ec2853c518e9676317eb8.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/da40d6b9a24517cc4df42882752399a5.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/9c8ca8b5b767db06e7ede03af646712d.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/e58452eee0ad65c9227adfc8d7fb0d03.webp"
+        },
+        "media/uploads/c38f7accc7e2e4afcabde9a9b83877b4.webp": {
+          "width": 4096,
+          "height": 2303,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/6213c120cfa91bcc89ab12eaadec308e.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/f0d9c12b137c74c5f826b00ef8a8beb0.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/c38f7accc7e2e4afcabde9a9b83877b4.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/8c0ae92c4fb57d6b4d8cf1e6536e1bf4.webp"
+        }
       }
     },
     {
@@ -1382,7 +1599,13 @@
         "media/works/work-17-03.webp?src=figma",
         "media/works/work-17-02.webp?src=figma",
         "media/works/work-17-04.webp?src=figma",
-        "media/works/work-17-05.webp?src=figma"
+        "media/works/work-17-05.webp?src=figma",
+        "media/uploads/5afc7dc279163c48d3ea8e625ae79611.webp",
+        "media/uploads/2ef1f65ebcf9da69487243bcb599895d.webp",
+        "media/uploads/5103b01ceec15de55ecafd407096b452.webp",
+        "media/uploads/541d9dea2aba75f027604b585f831b6a.webp",
+        "media/uploads/b402505a27703de578a0e6d25c7da293.webp",
+        "media/uploads/188f430ab6846c0c2d50525c8167f316.webp"
       ],
       "draft": false,
       "placeholder": false,
@@ -1393,6 +1616,122 @@
       "layout": {
         "ratio": "auto",
         "fit": "cover"
+      },
+      "imageSets": {
+        "media/uploads/5afc7dc279163c48d3ea8e625ae79611.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/64601805dd4dc844396af09f89bf8dad.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/095da3105ae36f8c2dc6b375077cffaa.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/5afc7dc279163c48d3ea8e625ae79611.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/cdd8da4693c154023e1e855164801272.webp"
+        },
+        "media/uploads/2ef1f65ebcf9da69487243bcb599895d.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/36bf8004903aaacb02d5deeb7771ddde.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/f9c2eb003c02bdbe07a7fe4d8642fa7d.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/2ef1f65ebcf9da69487243bcb599895d.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/855ae737188f7f96086d64d991f27aa4.webp"
+        },
+        "media/uploads/5103b01ceec15de55ecafd407096b452.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/36d25cc2be318c7460a531f22f9bb9c0.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/23fb72b09f2133d2ed35ce760d708c40.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/5103b01ceec15de55ecafd407096b452.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/0596b19c8111dc5b5f6e61efb0e877aa.webp"
+        },
+        "media/uploads/541d9dea2aba75f027604b585f831b6a.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/aba7c8d1eedef4c1ae7eca898f970dee.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/8c384fe46f8f2c9ff813f8931aa7d5a5.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/541d9dea2aba75f027604b585f831b6a.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/b103729140566677710ccb535372a646.webp"
+        },
+        "media/uploads/b402505a27703de578a0e6d25c7da293.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/78b6d8e0a60b07952aaffb41b13a1f83.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/c7e4ecb070db1bfa10cdcd5d29c91e7a.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/b402505a27703de578a0e6d25c7da293.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/5d300682b450fc04a085f2fe04c93554.webp"
+        },
+        "media/uploads/188f430ab6846c0c2d50525c8167f316.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/9e5c301c6f7ac48d413463af17109237.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/0199dde9683084b0d98bf759d452b112.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/188f430ab6846c0c2d50525c8167f316.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/162f9207fff2b9b354a6dfea42fd01a1.webp"
+        }
       }
     },
     {
@@ -1421,10 +1760,12 @@
       "url": "https://sites.google.com/view/dreamscapingborderlessjourney/artwork/play-it-again-for-the-next-time",
       "image": "media/works/work-15-02.webp?src=figma",
       "gallery": [
+        "media/works/work-15-02.webp?src=figma",
         "media/works/work-15-01.webp?src=figma",
         "media/works/work-15-03.webp?src=figma",
         "media/works/work-15-04.webp?src=figma",
-        "media/works/work-15-05.webp?src=figma"
+        "media/works/work-15-05.webp?src=figma",
+        "media/uploads/048961e76f9515c986e82ada9f2e9d70.webp"
       ],
       "draft": false,
       "placeholder": false,
@@ -1435,86 +1776,23 @@
       "layout": {
         "ratio": "auto",
         "fit": "cover"
-      }
-    },
-    {
-      "id": "figma-9",
-      "title": {
-        "en": "Sun (Utopia Group)",
-        "zh": "太陽（烏托邦小組作品）"
       },
-      "category": {
-        "en": "Artworks",
-        "zh": "藝術作品"
-      },
-      "year": "2021",
-      "summary": {
-        "zh": "《太陽》是一場行為藝術，最終以影像呈現，時長3分20秒。我們使用與逝去親人相關的物品作為拔罐的引燃材料，並在身體感到不適的部位進行拔罐， 試圖以此與已故親人建立連接，並希望他們能夠治愈我們身體的病痛。我們將逝去的親人稱為「太陽」。",
-        "en": "\"Sun\" is a performance piece, presented as a video (3:20). We used objects associated with departed loved ones as the ignition material for cupping therapy, applying the cups to areas of physical discomfort in an attempt to connect with the deceased and in the hope that they might heal our physical ailments. We refer to our lost loved ones as the \"sun.\""
-      },
-      "role": {
-        "en": "Artist",
-        "zh": "藝術家"
-      },
-      "alt": {
-        "en": "Sun (Utopia Group)",
-        "zh": "太陽（烏托邦小組作品）"
-      },
-      "url": "",
-      "image": "media/works/work-09-01.webp?src=figma",
-      "gallery": [
-        "media/works/work-09-02.webp?src=figma"
-      ],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 9 頁 · Figma 圖層 1:21",
-      "tagIds": [
-        "artwork"
-      ],
-      "layout": {
-        "ratio": "auto",
-        "fit": "cover"
-      }
-    },
-    {
-      "id": "figma-21",
-      "title": {
-        "en": "Event Illustration Creation",
-        "zh": "活動插畫製作"
-      },
-      "category": {
-        "en": "Graphic Design",
-        "zh": "平面設計"
-      },
-      "year": "2019",
-      "summary": {
-        "zh": "為 TGC 騰訊數字文創節繪製，結合《王者榮耀》的上官婉兒與越劇元素。",
-        "en": "This illustration was created for the TGC Tencent Digital Cultural & Creative Festival, integrating the character Shangguan Wan'er from Honor of Kings with elements of Yue Opera."
-      },
-      "role": {
-        "en": "Illustrator",
-        "zh": "插畫師"
-      },
-      "alt": {
-        "en": "Event Illustration Creation",
-        "zh": "活動插畫製作"
-      },
-      "url": "",
-      "image": "media/works/work-21-01.webp?src=figma",
-      "gallery": [
-        "media/works/work-21-02.webp?src=figma",
-        "media/works/work-21-03.webp?src=figma",
-        "media/works/work-21-04.webp?src=figma"
-      ],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 21 頁 · Figma 圖層 1:43",
-      "tagIds": [
-        "graphic"
-      ],
-      "layout": {
-        "ratio": "auto",
-        "fit": "cover"
+      "imageSets": {
+        "media/uploads/048961e76f9515c986e82ada9f2e9d70.webp": {
+          "width": 954,
+          "height": 1334,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/b52d6acabec0512de4bed7003fb88ac4.webp"
+            },
+            {
+              "width": 954,
+              "src": "media/uploads/048961e76f9515c986e82ada9f2e9d70.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/44d14b34911c555e8aee27c1403a0a7f.webp"
+        }
       }
     },
     {
@@ -1543,10 +1821,15 @@
       "url": "https://www.youtube.com/watch?v=169ClmB2v14",
       "image": "media/works/work-18-02.webp?src=figma",
       "gallery": [
-        "media/works/work-18-01.webp?src=figma",
+        "media/works/work-18-02.webp?src=figma",
+        "media/uploads/3a78ee94ab01076b72b1d4168613326f.webp",
         "media/works/work-18-03.webp?src=figma",
+        "media/works/work-18-01.webp?src=figma",
         "media/works/work-18-04.webp?src=figma",
-        "media/works/work-18-05.webp?src=figma"
+        "media/uploads/b5cdfecc9920ed22f1449fb4ec56f9b2.webp",
+        "media/works/work-18-05.webp?src=figma",
+        "media/uploads/d09b224a07667c99b17742f21962ee9d.webp",
+        "media/uploads/48702ef555f4d64759bdfed3a4b7cd2a.webp"
       ],
       "draft": false,
       "placeholder": false,
@@ -1563,251 +1846,84 @@
           "label": "EMPLO · RAY LC",
           "url": "https://recfreq.wordpress.com/portfolio/emplo/"
         }
-      ]
-    },
-    {
-      "id": "figma-22",
-      "title": {
-        "en": "Concert Poster · Trombone",
-        "zh": "音樂會海報 · 長號"
-      },
-      "category": {
-        "en": "Graphic Design",
-        "zh": "平面設計"
-      },
-      "year": "2020",
-      "summary": {
-        "zh": "為長號演奏家的音樂會所製作的海報， 海報中人物肖像為模仿諾貝爾獎風格的手繪插畫，另有照片版海報。",
-        "en": "Created for a trombonist's concert, this poster presents a hand-drawn portrait crafted in the tradition of Nobel Prize illustrations. An alternative version using photography was also developed."
-      },
-      "role": {
-        "en": "Poster designer and illustrator",
-        "zh": "海報設計師、插畫師"
-      },
-      "alt": {
-        "en": "Concert Poster · Trombone",
-        "zh": "音樂會海報 · 長號"
-      },
-      "url": "",
-      "image": "media/works/work-22-01.webp?src=figma",
-      "gallery": [
-        "media/works/work-22-02.webp?src=figma"
       ],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 22 頁 · Figma 圖層 1:35",
-      "tagIds": [
-        "graphic"
-      ],
-      "layout": {
-        "ratio": "auto",
-        "fit": "contain"
-      }
-    },
-    {
-      "id": "figma-27",
-      "title": {
-        "en": "Nonhumotion · Exhibition Poster",
-        "zh": "非人之感 · 展覽海報"
-      },
-      "category": {
-        "en": "Graphic Design",
-        "zh": "平面設計"
-      },
-      "year": "2025",
-      "summary": {
-        "zh": "為香港大館的《非人之感》展覽設計主海報及公開徵集物料。",
-        "en": "Visual identity designed for the exhibition \"nonhumotion\" hosted at Tai Kwun in Hong Kong, including a main exhibition poster and a public open call announcement."
-      },
-      "role": {
-        "zh": "海報與公開徵集物料設計",
-        "en": "Poster and open call design"
-      },
-      "alt": {
-        "en": "Nonhumotion · Exhibition Poster",
-        "zh": "非人之感 · 展覽海報"
-      },
-      "url": "https://recfro.github.io/nonhumotion/",
-      "image": "media/works/work-27-01.webp?src=figma",
-      "gallery": [
-        "media/works/work-27-02.webp?src=figma"
-      ],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 27 頁 · Figma 圖層 1:47",
-      "tagIds": [
-        "graphic"
-      ],
-      "layout": {
-        "ratio": "auto",
-        "fit": "contain"
-      }
-    },
-    {
-      "id": "figma-23",
-      "title": {
-        "en": "Concert Poster · Oboe",
-        "zh": "音樂會海報 · 雙簧管"
-      },
-      "category": {
-        "en": "Graphic Design",
-        "zh": "平面設計"
-      },
-      "year": "2020",
-      "summary": {
-        "zh": "為雙簧管音樂會製作兩張海報與兩張節目單。",
-        "en": "A set of promotional materials for an oboist's concert, comprising 2 posters and 2 concert programs."
-      },
-      "role": {
-        "en": "Graphic designer",
-        "zh": "平面設計師"
-      },
-      "alt": {
-        "en": "Concert Poster · Oboe",
-        "zh": "音樂會海報 · 雙簧管"
-      },
-      "url": "",
-      "image": "media/works/work-23-02.webp?src=figma",
-      "gallery": [
-        "media/works/work-23-01.webp?src=figma",
-        "media/works/work-23-03.webp?src=figma",
-        "media/works/work-23-04.webp?src=figma"
-      ],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 23 頁 · Figma 圖層 1:37",
-      "tagIds": [
-        "graphic"
-      ],
-      "layout": {
-        "ratio": "auto",
-        "fit": "contain"
-      }
-    },
-    {
-      "id": "figma-20",
-      "title": {
-        "en": "Advertising Illustration Production",
-        "zh": "廣告插畫製作"
-      },
-      "category": {
-        "en": "Graphic Design",
-        "zh": "平面設計"
-      },
-      "year": "2019",
-      "summary": {
-        "zh": "為以「后羿射日」為主題的品牌動畫廣告製作 19 幅數碼插畫。",
-        "en": "This is a series of 19 digital illustrations created for an animated advertisement themed on \"Hou Yi Shooting the Suns\" for a melon seed brand."
-      },
-      "role": {
-        "en": "Illustrator",
-        "zh": "插畫師"
-      },
-      "alt": {
-        "en": "",
-        "zh": ""
-      },
-      "url": "",
-      "image": "media/works/work-20-03.webp?src=figma",
-      "gallery": [
-        "media/works/work-20-03.webp?src=figma",
-        "media/works/work-20-02.webp?src=figma",
-        "media/works/work-20-01.webp?src=figma",
-        "media/works/work-20-04.webp?src=figma",
-        "media/works/work-20-05.webp?src=figma"
-      ],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 20 頁 · Figma 圖層 1:33",
-      "tagIds": [
-        "graphic"
-      ],
-      "layout": {
-        "ratio": "auto",
-        "fit": "cover"
-      }
-    },
-    {
-      "id": "figma-31",
-      "title": {
-        "en": "Nonhumotion · Exhibition Trailer",
-        "zh": "非人之感 · 展覽宣傳片"
-      },
-      "category": {
-        "en": "Video Production",
-        "zh": "視頻製作"
-      },
-      "year": "2025",
-      "summary": {
-        "zh": "本片是為了於香港大館舉辦的展覽「非人之感」所製作的預告短片，內容涵蓋了展覽前期舉辦的系列工作坊及布展籌備過程。影片時長2分49秒，製作流程包含拍攝與後期剪輯。",
-        "en": "This teaser was created for the exhibition \"Nonhumotion\" at Tai Kwun in Hong Kong, incorporating footage from preliminary workshops and preparatory work for the exhibition. Running time 2:49. Production included filming and editing."
-      },
-      "role": {
-        "zh": "拍攝、剪輯",
-        "en": "Filming and editing"
-      },
-      "alt": {
-        "en": "Nonhumotion · Exhibition Trailer",
-        "zh": "非人之感 · 展覽宣傳片"
-      },
-      "url": "https://www.youtube.com/watch?v=rBP_YKBfTwg&t=2s",
-      "image": "media/works/work-31-02.webp?src=figma",
-      "gallery": [
-        "media/works/work-31-01.webp?src=figma",
-        "media/works/work-31-03.webp?src=figma",
-        "media/works/work-31-04.webp?src=figma",
-        "media/works/work-31-05.webp?src=figma"
-      ],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 31 頁 · Figma 圖層 1:55",
-      "tagIds": [
-        "video"
-      ],
-      "layout": {
-        "ratio": "auto",
-        "fit": "cover"
-      }
-    },
-    {
-      "id": "figma-5",
-      "title": {
-        "en": "Departure of Improvisation",
-        "zh": "即興的遠離"
-      },
-      "category": {
-        "en": "Artworks",
-        "zh": "藝術作品"
-      },
-      "year": "2018",
-      "summary": {
-        "zh": "影像時長1分57秒。本作品在聆聽《查拉圖斯特拉如是說》Op.30 TrV 176 過程中，同步采集前額葉腦電、 眼電與心電信號。將樂曲主旋律最高與最低音之間的音階數，設定為腦電數值的映射範圍， 並以每小節為單位生成一個音符。前額葉腦電對應主旋律，心電對應低音部，眼電作為附加音軌，共同構成三條獨立音軌。所有信號采集時長與樂曲等長。最終，三條腦電音軌改編為長號演奏曲，並與原曲分別置於右左聲道，配以影像共同呈現。",
-        "en": "Video (1:57). While listening to “Also sprach Zarathustra Op.30 TrV 176,” the artist recorded prefrontal EEG, EOG, and ECG signals. The number of scales between the highest and lowest notes of the main melody determined the output range of the brain data, with each measure simplified into one note. The prefrontal EEG formed the main melody, the ECG the bass line, and the EOG an additional track—together creating three melodic layers. The recording duration matched the piece's length. These signals were transcribed into a score performed by trombone, presented as a stereo audio work (original piece in the left channel, trombone version in the right) alongside the video."
-      },
-      "role": {
-        "en": "Artist",
-        "zh": "藝術家"
-      },
-      "alt": {
-        "en": "",
-        "zh": ""
-      },
-      "url": "",
-      "image": "media/works/work-05-03.webp?src=figma",
-      "gallery": [
-        "media/works/work-05-03.webp?src=figma",
-        "media/works/work-05-02.webp?src=figma",
-        "media/works/work-05-01.webp?src=figma"
-      ],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 5 頁 · Figma 圖層 1:13",
-      "tagIds": [
-        "artwork"
-      ],
-      "layout": {
-        "ratio": "auto",
-        "fit": "cover"
+      "imageSets": {
+        "media/uploads/3a78ee94ab01076b72b1d4168613326f.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/882d881b3fb267f9148bd8fbe5b91ef6.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/066c464c3d4b96e069fbf8e7c571a843.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/3a78ee94ab01076b72b1d4168613326f.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/8b30f7dab0f875a86501447a25994374.webp"
+        },
+        "media/uploads/b5cdfecc9920ed22f1449fb4ec56f9b2.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/efd23062a3a5eeffdb5fd538325f1321.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/103a2ccdba73d87fa56f3cb6eceb6398.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/b5cdfecc9920ed22f1449fb4ec56f9b2.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/1d52661fda4eccad655c338e10020c99.webp"
+        },
+        "media/uploads/d09b224a07667c99b17742f21962ee9d.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/fd880b16cdc7a80046d9654203730990.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/56958006bf4ccb19bab24d2e16c9c0f3.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/d09b224a07667c99b17742f21962ee9d.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/78b5e5dfb1ac2981bd2c57bcee1d9ed2.webp"
+        },
+        "media/uploads/48702ef555f4d64759bdfed3a4b7cd2a.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/2953c3f54c9de6668237b5bd0c137fc8.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/a721c0dec08f9d7d79653c4f56d81224.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/48702ef555f4d64759bdfed3a4b7cd2a.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/501ff9915b9e80805a5d3a256619d282.webp"
+        }
       }
     },
     {
@@ -1976,6 +2092,84 @@
       }
     },
     {
+      "id": "figma-22",
+      "title": {
+        "en": "Concert Poster · Trombone",
+        "zh": "音樂會海報 · 長號"
+      },
+      "category": {
+        "en": "Graphic Design",
+        "zh": "平面設計"
+      },
+      "year": "2020",
+      "summary": {
+        "zh": "為長號演奏家的音樂會所製作的海報， 海報中人物肖像為模仿諾貝爾獎風格的手繪插畫，另有照片版海報。",
+        "en": "Created for a trombonist's concert, this poster presents a hand-drawn portrait crafted in the tradition of Nobel Prize illustrations. An alternative version using photography was also developed."
+      },
+      "role": {
+        "en": "Poster designer and illustrator",
+        "zh": "海報設計師、插畫師"
+      },
+      "alt": {
+        "en": "Concert Poster · Trombone",
+        "zh": "音樂會海報 · 長號"
+      },
+      "url": "",
+      "image": "media/works/work-22-01.webp?src=figma",
+      "gallery": [
+        "media/works/work-22-02.webp?src=figma"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 22 頁 · Figma 圖層 1:35",
+      "tagIds": [
+        "graphic"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "contain"
+      }
+    },
+    {
+      "id": "figma-27",
+      "title": {
+        "en": "Nonhumotion · Exhibition Poster",
+        "zh": "非人之感 · 展覽海報"
+      },
+      "category": {
+        "en": "Graphic Design",
+        "zh": "平面設計"
+      },
+      "year": "2025",
+      "summary": {
+        "zh": "為香港大館的《非人之感》展覽設計主海報及公開徵集物料。",
+        "en": "Visual identity designed for the exhibition \"nonhumotion\" hosted at Tai Kwun in Hong Kong, including a main exhibition poster and a public open call announcement."
+      },
+      "role": {
+        "zh": "海報與公開徵集物料設計",
+        "en": "Poster and open call design"
+      },
+      "alt": {
+        "en": "Nonhumotion · Exhibition Poster",
+        "zh": "非人之感 · 展覽海報"
+      },
+      "url": "https://recfro.github.io/nonhumotion/",
+      "image": "media/works/work-27-01.webp?src=figma",
+      "gallery": [
+        "media/works/work-27-02.webp?src=figma"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 27 頁 · Figma 圖層 1:47",
+      "tagIds": [
+        "graphic"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "contain"
+      }
+    },
+    {
       "id": "figma-32",
       "title": {
         "en": "Future Tense · Exhibition Trailer",
@@ -2001,16 +2195,166 @@
       "url": "https://www.youtube.com/watch?v=3Y6HWTREfNc",
       "image": "media/works/work-32-01.webp?src=figma",
       "gallery": [
+        "media/works/work-32-01.webp?src=figma",
         "media/works/work-32-02.webp?src=figma",
         "media/works/work-32-03.webp?src=figma",
-        "media/works/work-32-04.webp?src=figma",
-        "media/works/work-32-05.webp?src=figma"
+        "media/works/work-32-05.webp?src=figma",
+        "media/works/work-32-04.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
       "notes": "作品集第 32 頁 · Figma 圖層 20:18",
       "tagIds": [
         "video"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-20",
+      "title": {
+        "en": "Advertising Illustration Production",
+        "zh": "廣告插畫製作"
+      },
+      "category": {
+        "en": "Graphic Design",
+        "zh": "平面設計"
+      },
+      "year": "2019",
+      "summary": {
+        "zh": "為以「后羿射日」為主題的品牌動畫廣告製作 19 幅數碼插畫。",
+        "en": "This is a series of 19 digital illustrations created for an animated advertisement themed on \"Hou Yi Shooting the Suns\" for a melon seed brand."
+      },
+      "role": {
+        "en": "Illustrator",
+        "zh": "插畫師"
+      },
+      "alt": {
+        "en": "",
+        "zh": ""
+      },
+      "url": "",
+      "image": "media/works/work-20-03.webp?src=figma",
+      "gallery": [
+        "media/works/work-20-03.webp?src=figma",
+        "media/works/work-20-04.webp?src=figma",
+        "media/works/work-20-05.webp?src=figma",
+        "media/works/work-20-01.webp?src=figma",
+        "media/works/work-20-02.webp?src=figma"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 20 頁 · Figma 圖層 1:33",
+      "tagIds": [
+        "graphic"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      }
+    },
+    {
+      "id": "figma-31",
+      "title": {
+        "en": "Nonhumotion · Exhibition Trailer",
+        "zh": "非人之感 · 展覽宣傳片"
+      },
+      "category": {
+        "en": "Video Production",
+        "zh": "視頻製作"
+      },
+      "year": "2025",
+      "summary": {
+        "zh": "本片是為了於香港大館舉辦的展覽「非人之感」所製作的預告短片，內容涵蓋了展覽前期舉辦的系列工作坊及布展籌備過程。影片時長2分49秒，製作流程包含拍攝與後期剪輯。",
+        "en": "This teaser was created for the exhibition \"Nonhumotion\" at Tai Kwun in Hong Kong, incorporating footage from preliminary workshops and preparatory work for the exhibition. Running time 2:49. Production included filming and editing."
+      },
+      "role": {
+        "zh": "拍攝、剪輯",
+        "en": "Filming and editing"
+      },
+      "alt": {
+        "en": "Nonhumotion · Exhibition Trailer",
+        "zh": "非人之感 · 展覽宣傳片"
+      },
+      "url": "https://www.youtube.com/watch?v=rBP_YKBfTwg&t=2s",
+      "image": "media/works/work-31-02.webp?src=figma",
+      "gallery": [
+        "media/works/work-31-02.webp?src=figma",
+        "media/works/work-31-03.webp?src=figma",
+        "media/works/work-31-05.webp?src=figma",
+        "media/works/work-31-01.webp?src=figma",
+        "media/works/work-31-04.webp?src=figma",
+        "media/uploads/870e5530432d2cda83e80d4edafe6486.webp"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 31 頁 · Figma 圖層 1:55",
+      "tagIds": [
+        "video"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      },
+      "imageSets": {
+        "media/uploads/870e5530432d2cda83e80d4edafe6486.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/9baac8e852a2e6c804a9203458cc24cc.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/55ab09ee5f4e9eb4d4ee30fa35088dc8.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/870e5530432d2cda83e80d4edafe6486.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/f910acaf9b773e8d77049dae1fb1af24.webp"
+        }
+      }
+    },
+    {
+      "id": "figma-5",
+      "title": {
+        "en": "Departure of Improvisation",
+        "zh": "即興的遠離"
+      },
+      "category": {
+        "en": "Artworks",
+        "zh": "藝術作品"
+      },
+      "year": "2018",
+      "summary": {
+        "zh": "影像時長1分57秒。本作品在聆聽《查拉圖斯特拉如是說》Op.30 TrV 176 過程中，同步采集前額葉腦電、 眼電與心電信號。將樂曲主旋律最高與最低音之間的音階數，設定為腦電數值的映射範圍， 並以每小節為單位生成一個音符。前額葉腦電對應主旋律，心電對應低音部，眼電作為附加音軌，共同構成三條獨立音軌。所有信號采集時長與樂曲等長。最終，三條腦電音軌改編為長號演奏曲，並與原曲分別置於右左聲道，配以影像共同呈現。",
+        "en": "Video (1:57). While listening to “Also sprach Zarathustra Op.30 TrV 176,” the artist recorded prefrontal EEG, EOG, and ECG signals. The number of scales between the highest and lowest notes of the main melody determined the output range of the brain data, with each measure simplified into one note. The prefrontal EEG formed the main melody, the ECG the bass line, and the EOG an additional track—together creating three melodic layers. The recording duration matched the piece's length. These signals were transcribed into a score performed by trombone, presented as a stereo audio work (original piece in the left channel, trombone version in the right) alongside the video."
+      },
+      "role": {
+        "en": "Artist",
+        "zh": "藝術家"
+      },
+      "alt": {
+        "en": "",
+        "zh": ""
+      },
+      "url": "",
+      "image": "media/works/work-05-03.webp?src=figma",
+      "gallery": [
+        "media/works/work-05-03.webp?src=figma",
+        "media/works/work-05-02.webp?src=figma",
+        "media/works/work-05-01.webp?src=figma"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 5 頁 · Figma 圖層 1:13",
+      "tagIds": [
+        "artwork"
       ],
       "layout": {
         "ratio": "auto",
@@ -2044,10 +2388,11 @@
       "image": "media/works/work-33-01.webp?src=figma",
       "gallery": [
         "media/works/work-33-01.webp?src=figma",
+        "media/uploads/428dc5ff0353b4d4b7d490cd9f6011ca.webp",
         "media/works/work-33-03.webp?src=figma",
+        "media/works/work-33-05.webp?src=figma",
         "media/works/work-33-02.webp?src=figma",
-        "media/works/work-33-04.webp?src=figma",
-        "media/works/work-33-05.webp?src=figma"
+        "media/works/work-33-04.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
@@ -2058,49 +2403,192 @@
       "layout": {
         "ratio": "auto",
         "fit": "cover"
+      },
+      "imageSets": {
+        "media/uploads/428dc5ff0353b4d4b7d490cd9f6011ca.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/b2de5fba34671fe322a5e031bff993ae.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/74f1888a8249bf3981b4db897661d723.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/428dc5ff0353b4d4b7d490cd9f6011ca.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/e599f62795593bda513cd44a271ca6c6.webp"
+        }
       }
     },
     {
-      "id": "figma-34",
+      "id": "cradle-hkac-film",
       "title": {
-        "en": "The Past Is in the Future · Exhibition Video",
-        "zh": "過去已融入未來 · 展覽視頻"
+        "zh": "成功的搖籃 · 香港藝術中心展覽視頻",
+        "en": "Cradle of Success · HKAC Exhibition Video"
       },
+      "year": "2026",
+      "role": {
+        "zh": "拍攝、剪輯",
+        "en": "Filming and editing"
+      },
+      "summary": {
+        "zh": "為香港藝術中心「築夢」展覽中的互動裝置《成功的搖籃》製作的展覽視頻。鏡頭跟隨觀眾選取照片、讀取預言，再將籤紙繫在木架上，呈現展場中逐漸累積的未來想像。影片時長2分38秒，製作流程包含拍攝與後期剪輯。",
+        "en": "This video documents Cradle of Success in Dreamscapes at the Hong Kong Arts Centre. It follows visitors as they select photographs, read their fortunes and tie the printed slips to a wooden frame, adding to a growing collection of imagined futures. Running time 2:38. Production included filming and editing."
+      },
+      "url": "https://www.youtube.com/watch?v=I_fpgMe1u9s",
+      "sources": [
+        {
+          "url": "https://dreamscapeshk.wordpress.com/2026/01/30/cradle-of-success/",
+          "label": "Cradle of Success · Dreamscapes",
+          "labelZh": "成功的搖籃 · 築夢"
+        }
+      ],
       "category": {
         "en": "Video Production",
         "zh": "視頻製作"
       },
-      "year": "2025",
-      "summary": {
-        "zh": "為展出於香港藝術中心的「未來文化遺產」展覽中的藝術品《過去已融入未來》所做的視頻，包含了作品呈現與觀眾互動。影片時長2分51秒，製作流程包含後期剪輯。",
-        "en": "This video was created for the artwork THE PAST IS IN THE FUTURE exhibited in “Future Tense” at the Hong Kong Arts Centre, featuring the work's presentation and audience interaction. Running time 2:51. Production included editing."
-      },
-      "role": {
-        "zh": "後期剪輯",
-        "en": "Post-production editor"
-      },
-      "alt": {
-        "en": "",
-        "zh": ""
-      },
-      "url": "https://www.youtube.com/watch?v=ULV5y5Q2LGU",
-      "image": "media/works/work-34-02.webp?src=figma",
-      "gallery": [
-        "media/works/work-34-02.webp?src=figma",
-        "media/works/work-34-04.webp?src=figma",
-        "media/works/work-34-01.webp?src=figma",
-        "media/works/work-34-03.webp?src=figma",
-        "media/works/work-34-05.webp?src=figma"
-      ],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 34 頁 · Figma 圖層 20:36",
       "tagIds": [
         "video"
+      ],
+      "image": "media/uploads/27fe27bbb06090fbc8f77c36ce168e95.webp",
+      "gallery": [
+        "media/uploads/27fe27bbb06090fbc8f77c36ce168e95.webp",
+        "media/uploads/b442739f55c8fc36028cfd431bbc5b84.webp",
+        "media/uploads/febfb3e5b0365c8f92eed2fb518aab98.webp",
+        "media/uploads/9be4833ae683ed94b6f23b9fe1a3fbc2.webp",
+        "media/uploads/cffe1e2cad2517f6805962dfc07fd98b.webp",
+        "media/uploads/77343ae4cb68b31f5db28312d7eec717.webp"
       ],
       "layout": {
         "ratio": "auto",
         "fit": "cover"
+      },
+      "draft": false,
+      "alt": {
+        "zh": "成功的搖籃 · 香港藝術中心（HKAC）展覽視頻，展覽視頻截圖",
+        "en": "Cradle of Success · Hong Kong Arts Centre (HKAC) Exhibition Video — Exhibition video still"
+      },
+      "imageSets": {
+        "media/uploads/27fe27bbb06090fbc8f77c36ce168e95.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/7192b260c31437642bd102b1f2b14f1f.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/f0325ade51327c585cd484f2da40cca5.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/27fe27bbb06090fbc8f77c36ce168e95.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/40ecb95ec670b2c2ddade33f328141e5.webp"
+        },
+        "media/uploads/b442739f55c8fc36028cfd431bbc5b84.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/32c12bc55ad48812c9107724dd90b1ec.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/3ca66aa45f8be9240b3772ba88de0c2f.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/b442739f55c8fc36028cfd431bbc5b84.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/53f4eaa989d43e0a7aaf9376d6808872.webp"
+        },
+        "media/uploads/febfb3e5b0365c8f92eed2fb518aab98.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/6ab4461c9bea342322f2c957b0ccdb5c.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/9317d6427b52371c4e005de68566ef78.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/febfb3e5b0365c8f92eed2fb518aab98.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/ee612b432892c77916256d14f1eca42c.webp"
+        },
+        "media/uploads/9be4833ae683ed94b6f23b9fe1a3fbc2.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/7c1d8c2d0a71b657af4b340c02cb2945.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/9ef12bcb9dddb6ed2b85d0f12ef50727.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/9be4833ae683ed94b6f23b9fe1a3fbc2.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/150af46072e1d68bd14fe4e260ecf498.webp"
+        },
+        "media/uploads/cffe1e2cad2517f6805962dfc07fd98b.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/75aa98e97bba818092a61f57e5906abc.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/73887bfff922ef912a435c45e6a9ec89.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/cffe1e2cad2517f6805962dfc07fd98b.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/d391924acb8f794a81e51e93cfd0cb9b.webp"
+        },
+        "media/uploads/77343ae4cb68b31f5db28312d7eec717.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/283acecee4310fdc94b349fa7def90f6.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/e404b1d0ade40a5923c60b0cddf0cecd.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/77343ae4cb68b31f5db28312d7eec717.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/12a2c732d818726abfc937c5fd9af3c4.webp"
+        }
       }
     },
     {
@@ -2129,10 +2617,15 @@
       "url": "https://www.youtube.com/watch?v=XtZXnG8CxBI&t=13s",
       "image": "media/works/work-16-03.webp?src=figma",
       "gallery": [
+        "media/works/work-16-03.webp?src=figma",
         "media/works/work-16-01.webp?src=figma",
         "media/works/work-16-02.webp?src=figma",
         "media/works/work-16-04.webp?src=figma",
-        "media/works/work-16-05.webp?src=figma"
+        "media/works/work-16-05.webp?src=figma",
+        "media/uploads/cf1c0193b53a48ffb74992cc4da6675f.webp",
+        "media/uploads/841eed7d105e13174c99217dffabbe76.webp",
+        "media/uploads/bf04f85b9f2fcb9b46c44011770e1e2c.webp",
+        "media/uploads/387ff5c7eb0783c965e30aea7a55a63e.webp"
       ],
       "draft": false,
       "placeholder": false,
@@ -2143,6 +2636,217 @@
       "layout": {
         "ratio": "auto",
         "fit": "cover"
+      },
+      "imageSets": {
+        "media/uploads/cf1c0193b53a48ffb74992cc4da6675f.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/71dcc80cce93a3aca13d7ff1285a29ed.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/43e7d988ce9a64e49a4b6c84616bfb30.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/cf1c0193b53a48ffb74992cc4da6675f.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/5950ac29d7361392fbffaa3b70592941.webp"
+        },
+        "media/uploads/841eed7d105e13174c99217dffabbe76.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/030ac368aa77d70e9e1f9fdae852f22b.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/79c612da70021cbfdabaa6cb1506bf09.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/841eed7d105e13174c99217dffabbe76.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/138e59b8651871fd714a9fa721e5fdc9.webp"
+        },
+        "media/uploads/bf04f85b9f2fcb9b46c44011770e1e2c.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/f414b398f389830a4a94a18a90c510e2.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/f57b8c637076660507948fd904b6976e.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/bf04f85b9f2fcb9b46c44011770e1e2c.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/3452dfac06c0ea6babf4f3c30f68b725.webp"
+        },
+        "media/uploads/387ff5c7eb0783c965e30aea7a55a63e.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/b5d4492da2ab08deeec406d160f5b036.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/346109099622e14201cb2c860e270c24.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/387ff5c7eb0783c965e30aea7a55a63e.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/b06465961b96c4b7fcd756578d5cdd0a.webp"
+        }
+      }
+    },
+    {
+      "id": "figma-9",
+      "title": {
+        "en": "Sun (Utopia Group)",
+        "zh": "太陽（烏托邦小組作品）"
+      },
+      "category": {
+        "en": "Artworks",
+        "zh": "藝術作品"
+      },
+      "year": "2021",
+      "summary": {
+        "zh": "《太陽》是一場行為藝術，最終以影像呈現，時長3分20秒。我們使用與逝去親人相關的物品作為拔罐的引燃材料，並在身體感到不適的部位進行拔罐， 試圖以此與已故親人建立連接，並希望他們能夠治愈我們身體的病痛。我們將逝去的親人稱為「太陽」。",
+        "en": "\"Sun\" is a performance piece, presented as a video (3:20). We used objects associated with departed loved ones as the ignition material for cupping therapy, applying the cups to areas of physical discomfort in an attempt to connect with the deceased and in the hope that they might heal our physical ailments. We refer to our lost loved ones as the \"sun.\""
+      },
+      "role": {
+        "en": "Artist",
+        "zh": "藝術家"
+      },
+      "alt": {
+        "en": "Sun (Utopia Group)",
+        "zh": "太陽（烏托邦小組作品）"
+      },
+      "url": "",
+      "image": "media/works/work-09-01.webp?src=figma",
+      "gallery": [
+        "media/works/work-09-01.webp?src=figma",
+        "media/uploads/1aaa328c74d55f2d1f104ccf0664f3e8.webp",
+        "media/uploads/dc1b1b109339056e86823406a790c342.webp",
+        "media/uploads/d7f77850f25f92308cb4b41a950b8bca.webp",
+        "media/uploads/fcec9fa247e18a282f28753a480b6acd.webp",
+        "media/uploads/435bd265f80de5cd0ed7da9cf9057fdc.webp",
+        "media/uploads/846ae953d14fb781146b9efbbc34d14a.webp",
+        "media/uploads/93873ce274debcdf45a6bb6b8b205de9.webp"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 9 頁 · Figma 圖層 1:21",
+      "tagIds": [
+        "artwork"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      },
+      "imageSets": {
+        "media/uploads/1aaa328c74d55f2d1f104ccf0664f3e8.webp": {
+          "width": 710,
+          "height": 393,
+          "sources": [
+            {
+              "width": 710,
+              "src": "media/uploads/1aaa328c74d55f2d1f104ccf0664f3e8.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/5f019c957dac20fc9bd4736ecb959911.webp"
+        },
+        "media/uploads/dc1b1b109339056e86823406a790c342.webp": {
+          "width": 710,
+          "height": 393,
+          "sources": [
+            {
+              "width": 710,
+              "src": "media/uploads/dc1b1b109339056e86823406a790c342.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/1efc46fffc0c0771cde633b917319735.webp"
+        },
+        "media/uploads/d7f77850f25f92308cb4b41a950b8bca.webp": {
+          "width": 705,
+          "height": 393,
+          "sources": [
+            {
+              "width": 705,
+              "src": "media/uploads/d7f77850f25f92308cb4b41a950b8bca.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/d95a398a1040312bc3f5cc4b6ec83a38.webp"
+        },
+        "media/uploads/fcec9fa247e18a282f28753a480b6acd.webp": {
+          "width": 705,
+          "height": 393,
+          "sources": [
+            {
+              "width": 705,
+              "src": "media/uploads/fcec9fa247e18a282f28753a480b6acd.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/dca9f31e92d4b85a60aabd6f8d586fae.webp"
+        },
+        "media/uploads/435bd265f80de5cd0ed7da9cf9057fdc.webp": {
+          "width": 2152,
+          "height": 1018,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/913dc48604379c215f54bef8e072ee6a.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/a346bd1cf9c8833faeb582afd926863e.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/435bd265f80de5cd0ed7da9cf9057fdc.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/669929b0cd7372af6d97eedfa4ace61f.webp"
+        },
+        "media/uploads/846ae953d14fb781146b9efbbc34d14a.webp": {
+          "width": 706,
+          "height": 393,
+          "sources": [
+            {
+              "width": 706,
+              "src": "media/uploads/846ae953d14fb781146b9efbbc34d14a.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/2df9d721c3cce7ab4e4883901c753c30.webp"
+        },
+        "media/uploads/93873ce274debcdf45a6bb6b8b205de9.webp": {
+          "width": 705,
+          "height": 393,
+          "sources": [
+            {
+              "width": 705,
+              "src": "media/uploads/93873ce274debcdf45a6bb6b8b205de9.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/ad935520a44f51e4eb7af3899e6b12d6.webp"
+        }
       }
     },
     {
@@ -2171,11 +2875,12 @@
       "url": "https://www.youtube.com/watch?v=OQ-HIt0aOLU",
       "image": "media/works/work-35-01.webp?src=figma",
       "gallery": [
-        "media/works/work-35-04.webp?src=figma",
         "media/works/work-35-01.webp?src=figma",
-        "media/works/work-35-02.webp?src=figma",
         "media/works/work-35-03.webp?src=figma",
-        "media/works/work-35-05.webp?src=figma"
+        "media/works/work-35-04.webp?src=figma",
+        "media/works/work-35-05.webp?src=figma",
+        "media/works/work-35-02.webp?src=figma",
+        "media/uploads/40d3a1f7d03f6551c82fb18d6cb557a3.webp"
       ],
       "draft": false,
       "placeholder": false,
@@ -2186,6 +2891,27 @@
       "layout": {
         "ratio": "auto",
         "fit": "cover"
+      },
+      "imageSets": {
+        "media/uploads/40d3a1f7d03f6551c82fb18d6cb557a3.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/af38c5e9bf4e74e96454056968040dcf.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/686eae0c6efc75a9b66998f3c0bc9ce4.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/40d3a1f7d03f6551c82fb18d6cb557a3.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/ac66ebac4dd6e8849fa5af9d3306201d.webp"
+        }
       }
     },
     {
@@ -2218,7 +2944,8 @@
         "media/works/work-37-05.webp?src=figma",
         "media/works/work-37-01.webp?src=figma",
         "media/works/work-37-03.webp?src=figma",
-        "media/works/work-37-04.webp?src=figma"
+        "media/works/work-37-04.webp?src=figma",
+        "media/uploads/1dd11d269a32ec17f60d5c6454e51551.webp"
       ],
       "draft": false,
       "placeholder": false,
@@ -2229,43 +2956,27 @@
       "layout": {
         "ratio": "auto",
         "fit": "cover"
-      }
-    },
-    {
-      "id": "figma-26",
-      "title": {
-        "en": "Workshop Poster",
-        "zh": "工作坊海報"
       },
-      "category": {
-        "en": "Graphic Design",
-        "zh": "平面設計"
-      },
-      "year": "2022",
-      "summary": {
-        "zh": "為景德鎮百陶會的工作坊設計宣傳海報。",
-        "en": "Promotional poster designed for the Bai Tao Hui workshop in Jingdezhen."
-      },
-      "role": {
-        "en": "Poster designer",
-        "zh": "海報設計師"
-      },
-      "alt": {
-        "en": "Workshop Poster",
-        "zh": "工作坊海報"
-      },
-      "url": "",
-      "image": "media/works/work-26-01.webp?src=figma",
-      "gallery": [],
-      "draft": false,
-      "placeholder": false,
-      "notes": "作品集第 26 頁 · Figma 圖層 1:45",
-      "tagIds": [
-        "graphic"
-      ],
-      "layout": {
-        "ratio": "auto",
-        "fit": "contain"
+      "imageSets": {
+        "media/uploads/1dd11d269a32ec17f60d5c6454e51551.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/07e1814edae11ba7941d00bf10b9df0a.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/c093f48897cdb3e396c63aa280106cfc.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/1dd11d269a32ec17f60d5c6454e51551.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/d6c673e0f891ce74a5d351bad472ad13.webp"
+        }
       }
     },
     {
@@ -2294,10 +3005,12 @@
       "url": "https://www.youtube.com/watch?v=ePoZFY7qrLs",
       "image": "media/works/work-38-01.webp?src=figma",
       "gallery": [
+        "media/works/work-38-01.webp?src=figma",
         "media/works/work-38-02.webp?src=figma",
         "media/works/work-38-03.webp?src=figma",
         "media/works/work-38-04.webp?src=figma",
-        "media/works/work-38-05.webp?src=figma"
+        "media/works/work-38-05.webp?src=figma",
+        "media/uploads/5ef309213746cc1aaba5bd3312c2955f.webp"
       ],
       "draft": false,
       "placeholder": false,
@@ -2308,6 +3021,27 @@
       "layout": {
         "ratio": "auto",
         "fit": "cover"
+      },
+      "imageSets": {
+        "media/uploads/5ef309213746cc1aaba5bd3312c2955f.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/6a832739691171e15b39928c9ab71b2c.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/c6f43f85bc49b2d989160436ea893192.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/5ef309213746cc1aaba5bd3312c2955f.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/c486610cb6467ba2398304703e464990.webp"
+        }
       }
     },
     {
@@ -2883,168 +3617,44 @@
       }
     },
     {
-      "id": "cradle-hkac-film",
+      "id": "figma-21",
       "title": {
-        "zh": "成功的搖籃 · 香港藝術中心展覽視頻",
-        "en": "Cradle of Success · HKAC Exhibition Video"
+        "en": "Event Illustration Creation",
+        "zh": "活動插畫製作"
       },
-      "year": "2026",
-      "role": {
-        "zh": "拍攝、剪輯",
-        "en": "Filming and editing"
-      },
-      "summary": {
-        "zh": "為香港藝術中心「築夢」展覽中的互動裝置《成功的搖籃》製作的展覽視頻。鏡頭跟隨觀眾選取照片、讀取預言，再將籤紙繫在木架上，呈現展場中逐漸累積的未來想像。影片時長2分38秒，製作流程包含拍攝與後期剪輯。",
-        "en": "This video documents Cradle of Success in Dreamscapes at the Hong Kong Arts Centre. It follows visitors as they select photographs, read their fortunes and tie the printed slips to a wooden frame, adding to a growing collection of imagined futures. Running time 2:38. Production included filming and editing."
-      },
-      "url": "https://www.youtube.com/watch?v=I_fpgMe1u9s",
-      "sources": [
-        {
-          "url": "https://dreamscapeshk.wordpress.com/2026/01/30/cradle-of-success/",
-          "label": "Cradle of Success · Dreamscapes",
-          "labelZh": "成功的搖籃 · 築夢"
-        }
-      ],
       "category": {
-        "en": "Video Production",
-        "zh": "視頻製作"
+        "en": "Graphic Design",
+        "zh": "平面設計"
       },
-      "tagIds": [
-        "video"
-      ],
-      "image": "media/uploads/27fe27bbb06090fbc8f77c36ce168e95.webp",
+      "year": "2019",
+      "summary": {
+        "zh": "為 TGC 騰訊數字文創節繪製，結合《王者榮耀》的上官婉兒與越劇元素。",
+        "en": "This illustration was created for the TGC Tencent Digital Cultural & Creative Festival, integrating the character Shangguan Wan'er from Honor of Kings with elements of Yue Opera."
+      },
+      "role": {
+        "en": "Illustrator",
+        "zh": "插畫師"
+      },
+      "alt": {
+        "en": "Event Illustration Creation",
+        "zh": "活動插畫製作"
+      },
+      "url": "",
+      "image": "media/works/work-21-01.webp?src=figma",
       "gallery": [
-        "media/uploads/27fe27bbb06090fbc8f77c36ce168e95.webp",
-        "media/uploads/b442739f55c8fc36028cfd431bbc5b84.webp",
-        "media/uploads/febfb3e5b0365c8f92eed2fb518aab98.webp",
-        "media/uploads/9be4833ae683ed94b6f23b9fe1a3fbc2.webp",
-        "media/uploads/cffe1e2cad2517f6805962dfc07fd98b.webp",
-        "media/uploads/77343ae4cb68b31f5db28312d7eec717.webp"
+        "media/works/work-21-02.webp?src=figma",
+        "media/works/work-21-03.webp?src=figma",
+        "media/works/work-21-04.webp?src=figma"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 21 頁 · Figma 圖層 1:43",
+      "tagIds": [
+        "graphic"
       ],
       "layout": {
         "ratio": "auto",
         "fit": "cover"
-      },
-      "draft": false,
-      "alt": {
-        "zh": "成功的搖籃 · 香港藝術中心（HKAC）展覽視頻，展覽視頻截圖",
-        "en": "Cradle of Success · Hong Kong Arts Centre (HKAC) Exhibition Video — Exhibition video still"
-      },
-      "imageSets": {
-        "media/uploads/27fe27bbb06090fbc8f77c36ce168e95.webp": {
-          "width": 3840,
-          "height": 2160,
-          "sources": [
-            {
-              "width": 768,
-              "src": "media/uploads/7192b260c31437642bd102b1f2b14f1f.webp"
-            },
-            {
-              "width": 1152,
-              "src": "media/uploads/f0325ade51327c585cd484f2da40cca5.webp"
-            },
-            {
-              "width": 1600,
-              "src": "media/uploads/27fe27bbb06090fbc8f77c36ce168e95.webp"
-            }
-          ],
-          "thumbnail": "media/uploads/40ecb95ec670b2c2ddade33f328141e5.webp"
-        },
-        "media/uploads/b442739f55c8fc36028cfd431bbc5b84.webp": {
-          "width": 3840,
-          "height": 2160,
-          "sources": [
-            {
-              "width": 768,
-              "src": "media/uploads/32c12bc55ad48812c9107724dd90b1ec.webp"
-            },
-            {
-              "width": 1152,
-              "src": "media/uploads/3ca66aa45f8be9240b3772ba88de0c2f.webp"
-            },
-            {
-              "width": 1600,
-              "src": "media/uploads/b442739f55c8fc36028cfd431bbc5b84.webp"
-            }
-          ],
-          "thumbnail": "media/uploads/53f4eaa989d43e0a7aaf9376d6808872.webp"
-        },
-        "media/uploads/febfb3e5b0365c8f92eed2fb518aab98.webp": {
-          "width": 3840,
-          "height": 2160,
-          "sources": [
-            {
-              "width": 768,
-              "src": "media/uploads/6ab4461c9bea342322f2c957b0ccdb5c.webp"
-            },
-            {
-              "width": 1152,
-              "src": "media/uploads/9317d6427b52371c4e005de68566ef78.webp"
-            },
-            {
-              "width": 1600,
-              "src": "media/uploads/febfb3e5b0365c8f92eed2fb518aab98.webp"
-            }
-          ],
-          "thumbnail": "media/uploads/ee612b432892c77916256d14f1eca42c.webp"
-        },
-        "media/uploads/9be4833ae683ed94b6f23b9fe1a3fbc2.webp": {
-          "width": 3840,
-          "height": 2160,
-          "sources": [
-            {
-              "width": 768,
-              "src": "media/uploads/7c1d8c2d0a71b657af4b340c02cb2945.webp"
-            },
-            {
-              "width": 1152,
-              "src": "media/uploads/9ef12bcb9dddb6ed2b85d0f12ef50727.webp"
-            },
-            {
-              "width": 1600,
-              "src": "media/uploads/9be4833ae683ed94b6f23b9fe1a3fbc2.webp"
-            }
-          ],
-          "thumbnail": "media/uploads/150af46072e1d68bd14fe4e260ecf498.webp"
-        },
-        "media/uploads/cffe1e2cad2517f6805962dfc07fd98b.webp": {
-          "width": 3840,
-          "height": 2160,
-          "sources": [
-            {
-              "width": 768,
-              "src": "media/uploads/75aa98e97bba818092a61f57e5906abc.webp"
-            },
-            {
-              "width": 1152,
-              "src": "media/uploads/73887bfff922ef912a435c45e6a9ec89.webp"
-            },
-            {
-              "width": 1600,
-              "src": "media/uploads/cffe1e2cad2517f6805962dfc07fd98b.webp"
-            }
-          ],
-          "thumbnail": "media/uploads/d391924acb8f794a81e51e93cfd0cb9b.webp"
-        },
-        "media/uploads/77343ae4cb68b31f5db28312d7eec717.webp": {
-          "width": 3840,
-          "height": 2160,
-          "sources": [
-            {
-              "width": 768,
-              "src": "media/uploads/283acecee4310fdc94b349fa7def90f6.webp"
-            },
-            {
-              "width": 1152,
-              "src": "media/uploads/e404b1d0ade40a5923c60b0cddf0cecd.webp"
-            },
-            {
-              "width": 1600,
-              "src": "media/uploads/77343ae4cb68b31f5db28312d7eec717.webp"
-            }
-          ],
-          "thumbnail": "media/uploads/12a2c732d818726abfc937c5fd9af3c4.webp"
-        }
       }
     },
     {
@@ -3351,10 +3961,12 @@
       "url": "",
       "image": "media/works/work-30-01.webp?src=figma",
       "gallery": [
+        "media/works/work-30-01.webp?src=figma",
         "media/works/work-30-02.webp?src=figma",
         "media/works/work-30-03.webp?src=figma",
         "media/works/work-30-04.webp?src=figma",
-        "media/works/work-30-05.webp?src=figma"
+        "media/works/work-30-05.webp?src=figma",
+        "media/uploads/06ee5d03b6d3cf15bb9439b28a2653ad.webp"
       ],
       "draft": false,
       "placeholder": false,
@@ -3365,6 +3977,69 @@
       "layout": {
         "ratio": "auto",
         "fit": "cover"
+      },
+      "imageSets": {
+        "media/uploads/06ee5d03b6d3cf15bb9439b28a2653ad.webp": {
+          "width": 3840,
+          "height": 2160,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/01e5531e7963c294add04868457107a8.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/89b0e8373519cec9acb7356e6a3ff6d2.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/06ee5d03b6d3cf15bb9439b28a2653ad.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/5ddf512cd603dea6790455a2114b924e.webp"
+        }
+      }
+    },
+    {
+      "id": "figma-23",
+      "title": {
+        "en": "Concert Poster · Oboe",
+        "zh": "音樂會海報 · 雙簧管"
+      },
+      "category": {
+        "en": "Graphic Design",
+        "zh": "平面設計"
+      },
+      "year": "2020",
+      "summary": {
+        "zh": "為雙簧管音樂會製作兩張海報與兩張節目單。",
+        "en": "A set of promotional materials for an oboist's concert, comprising 2 posters and 2 concert programs."
+      },
+      "role": {
+        "en": "Graphic designer",
+        "zh": "平面設計師"
+      },
+      "alt": {
+        "en": "Concert Poster · Oboe",
+        "zh": "音樂會海報 · 雙簧管"
+      },
+      "url": "",
+      "image": "media/works/work-23-02.webp?src=figma",
+      "gallery": [
+        "media/works/work-23-03.webp?src=figma",
+        "media/works/work-23-01.webp?src=figma",
+        "media/works/work-23-02.webp?src=figma",
+        "media/works/work-23-04.webp?src=figma"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 23 頁 · Figma 圖層 1:37",
+      "tagIds": [
+        "graphic"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "contain"
       }
     },
     {
@@ -3391,8 +4066,15 @@
         "zh": "指鹿為馬"
       },
       "url": "",
-      "image": "media/works/work-10-01.webp?src=figma",
-      "gallery": [],
+      "image": "media/uploads/6776bd3bce873b98b2f822ae9edf6852.webp",
+      "gallery": [
+        "media/uploads/6776bd3bce873b98b2f822ae9edf6852.webp",
+        "media/uploads/958bf52e9ad71ff67cc205446cd64752.webp",
+        "media/uploads/a947ce20a281cad548abc70b34607c25.webp",
+        "media/uploads/907bc5245963358a690c282dc71e36f4.webp",
+        "media/uploads/c7f4a81be0253b87f5c83aef8b0501ab.webp",
+        "media/uploads/bf78f0fd67da963603aee67a4ce44e96.webp"
+      ],
       "draft": false,
       "placeholder": false,
       "notes": "作品集第 10 頁 · Figma 圖層 1:23",
@@ -3402,6 +4084,90 @@
       "layout": {
         "ratio": "auto",
         "fit": "cover"
+      },
+      "imageSets": {
+        "media/uploads/6776bd3bce873b98b2f822ae9edf6852.webp": {
+          "width": 1976,
+          "height": 993,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/eb8ef4baa610010fc60a17fe3cb00de3.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/a35487ff55bb24437479c3d60bdf994a.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/6776bd3bce873b98b2f822ae9edf6852.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/4ee6d74f974c9fa119ac5220ced178d6.webp"
+        },
+        "media/uploads/958bf52e9ad71ff67cc205446cd64752.webp": {
+          "width": 992,
+          "height": 525,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/4c12c7f7241b6003d13286c6e2ba3c52.webp"
+            },
+            {
+              "width": 992,
+              "src": "media/uploads/958bf52e9ad71ff67cc205446cd64752.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/1d68b33048148d4c40492b810721f75e.webp"
+        },
+        "media/uploads/a947ce20a281cad548abc70b34607c25.webp": {
+          "width": 970,
+          "height": 520,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/ea631aca7a648e5984f5597086e09207.webp"
+            },
+            {
+              "width": 970,
+              "src": "media/uploads/a947ce20a281cad548abc70b34607c25.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/bdd41b17097b6a1101dee0b2be4c639a.webp"
+        },
+        "media/uploads/907bc5245963358a690c282dc71e36f4.webp": {
+          "width": 639,
+          "height": 384,
+          "sources": [
+            {
+              "width": 639,
+              "src": "media/uploads/907bc5245963358a690c282dc71e36f4.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/1e2439217f7903a4ad3f79f130372555.webp"
+        },
+        "media/uploads/c7f4a81be0253b87f5c83aef8b0501ab.webp": {
+          "width": 690,
+          "height": 392,
+          "sources": [
+            {
+              "width": 690,
+              "src": "media/uploads/c7f4a81be0253b87f5c83aef8b0501ab.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/d96471eee24e6723cc215e0ffaec9f88.webp"
+        },
+        "media/uploads/bf78f0fd67da963603aee67a4ce44e96.webp": {
+          "width": 635,
+          "height": 384,
+          "sources": [
+            {
+              "width": 635,
+              "src": "media/uploads/bf78f0fd67da963603aee67a4ce44e96.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/a119e6b2c068907fff88ef7cc5ea60d1.webp"
+        }
       }
     },
     {
@@ -3430,10 +4196,13 @@
       "url": "",
       "image": "media/works/work-07-03.webp?src=figma",
       "gallery": [
+        "media/works/work-07-05.webp?src=figma",
+        "media/uploads/1f22fe520068a12cccc5863be41f56b5.webp",
+        "media/works/work-07-03.webp?src=figma",
         "media/works/work-07-01.webp?src=figma",
+        "media/uploads/dda732cd49593e75b743db8ff3273f8a.webp",
         "media/works/work-07-02.webp?src=figma",
-        "media/works/work-07-04.webp?src=figma",
-        "media/works/work-07-05.webp?src=figma"
+        "media/works/work-07-04.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,
@@ -3444,6 +4213,46 @@
       "layout": {
         "ratio": "auto",
         "fit": "cover"
+      },
+      "imageSets": {
+        "media/uploads/1f22fe520068a12cccc5863be41f56b5.webp": {
+          "width": 3360,
+          "height": 1880,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/36dbfc84fcc7e12853702695a00a8772.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/73911b97621235ae88e130dfe21b82ee.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/1f22fe520068a12cccc5863be41f56b5.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/3c4a2e398c489ef45994b73c4da526ce.webp"
+        },
+        "media/uploads/dda732cd49593e75b743db8ff3273f8a.webp": {
+          "width": 3360,
+          "height": 1880,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/ab978db1cb12f234f98935b7ecf18a20.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/fc6866543158548c3b0ebeda33e96516.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/dda732cd49593e75b743db8ff3273f8a.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/290afd010aa688ce2f2d8ab056d1d111.webp"
+        }
       }
     },
     {
@@ -3470,8 +4279,13 @@
         "zh": "震顫（烏托邦小組作品）"
       },
       "url": "",
-      "image": "media/works/work-12-01.webp?src=figma",
-      "gallery": [],
+      "image": "media/uploads/0fe7b361c07b56cda27771875d4c99f0.webp",
+      "gallery": [
+        "media/uploads/0fe7b361c07b56cda27771875d4c99f0.webp",
+        "media/uploads/83dbca927e8b65eb8844d8c8ef1c7c29.webp",
+        "media/uploads/d8da53935f3c4019f96bf5df4dab30ab.webp",
+        "media/uploads/9b4efa028cef23ab9ada1d48e257c97e.webp"
+      ],
       "draft": false,
       "placeholder": false,
       "notes": "作品集第 12 頁 · Figma 圖層 1:29",
@@ -3481,6 +4295,97 @@
       "layout": {
         "ratio": "auto",
         "fit": "cover"
+      },
+      "imageSets": {
+        "media/uploads/0fe7b361c07b56cda27771875d4c99f0.webp": {
+          "width": 2160,
+          "height": 1432,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/1b18859933f624eb723e63663c06b888.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/cf1a4a951b9d7038728053846fba48bc.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/0fe7b361c07b56cda27771875d4c99f0.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/1a2d46e1d6ab60743696943bfdbff837.webp"
+        },
+        "media/uploads/83dbca927e8b65eb8844d8c8ef1c7c29.webp": {
+          "width": 705,
+          "height": 400,
+          "sources": [
+            {
+              "width": 705,
+              "src": "media/uploads/83dbca927e8b65eb8844d8c8ef1c7c29.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/a7227ce351dd46c5299c3cbe9deeec26.webp"
+        },
+        "media/uploads/d8da53935f3c4019f96bf5df4dab30ab.webp": {
+          "width": 710,
+          "height": 400,
+          "sources": [
+            {
+              "width": 710,
+              "src": "media/uploads/d8da53935f3c4019f96bf5df4dab30ab.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/da3d145afb0906b0d0fc1eb3113245d3.webp"
+        },
+        "media/uploads/9b4efa028cef23ab9ada1d48e257c97e.webp": {
+          "width": 705,
+          "height": 400,
+          "sources": [
+            {
+              "width": 705,
+              "src": "media/uploads/9b4efa028cef23ab9ada1d48e257c97e.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/1d4259b0877a411fde629ea7ed83b7d7.webp"
+        }
+      }
+    },
+    {
+      "id": "figma-26",
+      "title": {
+        "en": "Workshop Poster",
+        "zh": "工作坊海報"
+      },
+      "category": {
+        "en": "Graphic Design",
+        "zh": "平面設計"
+      },
+      "year": "2022",
+      "summary": {
+        "zh": "為景德鎮百陶會的工作坊設計宣傳海報。",
+        "en": "Promotional poster designed for the Bai Tao Hui workshop in Jingdezhen."
+      },
+      "role": {
+        "en": "Poster designer",
+        "zh": "海報設計師"
+      },
+      "alt": {
+        "en": "Workshop Poster",
+        "zh": "工作坊海報"
+      },
+      "url": "",
+      "image": "media/works/work-26-01.webp?src=figma",
+      "gallery": [],
+      "draft": false,
+      "placeholder": false,
+      "notes": "作品集第 26 頁 · Figma 圖層 1:45",
+      "tagIds": [
+        "graphic"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "contain"
       }
     },
     {
@@ -3508,8 +4413,17 @@
         "zh": "未來的現在已是過去"
       },
       "url": "https://www.youtube.com/watch?v=RUDxeu1uyNI",
-      "image": "media/works/work-13-01.webp?src=figma",
-      "gallery": [],
+      "image": "media/uploads/eea971e8aa85e1433a6b59b44612b478.webp",
+      "gallery": [
+        "media/uploads/eea971e8aa85e1433a6b59b44612b478.webp",
+        "media/uploads/430feb5f1e24d241115972d792571be7.webp",
+        "media/uploads/066d5f797a6365c58906ff1f9e567305.webp",
+        "media/uploads/9d7edd58072134781f028a8439de9f81.webp",
+        "media/uploads/137591da0f9497ff02bc6aaea8730511.webp",
+        "media/uploads/ee51a9a345fbfe2a65c0fd863cef4592.webp",
+        "media/uploads/9016d248f95429eaa5762027d1917d3f.webp",
+        "media/uploads/5cb736d0d22094594e723cac411cea64.webp"
+      ],
       "draft": false,
       "placeholder": false,
       "notes": "作品集第 13 頁 · Figma 圖層 34:11",
@@ -3526,7 +4440,97 @@
           "label": "Project website",
           "labelZh": "作品網站"
         }
-      ]
+      ],
+      "imageSets": {
+        "media/uploads/eea971e8aa85e1433a6b59b44612b478.webp": {
+          "width": 617,
+          "height": 617,
+          "sources": [
+            {
+              "width": 617,
+              "src": "media/uploads/eea971e8aa85e1433a6b59b44612b478.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/23efceee628127f713e56015b952b377.webp"
+        },
+        "media/uploads/430feb5f1e24d241115972d792571be7.webp": {
+          "width": 617,
+          "height": 617,
+          "sources": [
+            {
+              "width": 617,
+              "src": "media/uploads/430feb5f1e24d241115972d792571be7.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/0b5eb7eb8ad9d26dec440c7425e916a1.webp"
+        },
+        "media/uploads/066d5f797a6365c58906ff1f9e567305.webp": {
+          "width": 620,
+          "height": 617,
+          "sources": [
+            {
+              "width": 620,
+              "src": "media/uploads/066d5f797a6365c58906ff1f9e567305.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/98bf277b7f629c7fb74add4b83b3721a.webp"
+        },
+        "media/uploads/9d7edd58072134781f028a8439de9f81.webp": {
+          "width": 617,
+          "height": 616,
+          "sources": [
+            {
+              "width": 617,
+              "src": "media/uploads/9d7edd58072134781f028a8439de9f81.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/1c24287c0d3f1b532da257654980d36c.webp"
+        },
+        "media/uploads/137591da0f9497ff02bc6aaea8730511.webp": {
+          "width": 620,
+          "height": 616,
+          "sources": [
+            {
+              "width": 620,
+              "src": "media/uploads/137591da0f9497ff02bc6aaea8730511.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/10e67ba07c47e8d71439a4dd608f6a8e.webp"
+        },
+        "media/uploads/ee51a9a345fbfe2a65c0fd863cef4592.webp": {
+          "width": 617,
+          "height": 620,
+          "sources": [
+            {
+              "width": 617,
+              "src": "media/uploads/ee51a9a345fbfe2a65c0fd863cef4592.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/4a8604ae083c2d355c1dba450396d704.webp"
+        },
+        "media/uploads/9016d248f95429eaa5762027d1917d3f.webp": {
+          "width": 617,
+          "height": 620,
+          "sources": [
+            {
+              "width": 617,
+              "src": "media/uploads/9016d248f95429eaa5762027d1917d3f.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/e8afa035610e88fa5accac845f7ec874.webp"
+        },
+        "media/uploads/5cb736d0d22094594e723cac411cea64.webp": {
+          "width": 620,
+          "height": 620,
+          "sources": [
+            {
+              "width": 620,
+              "src": "media/uploads/5cb736d0d22094594e723cac411cea64.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/d6d235979b5b05f2d0a2ab2f2142852e.webp"
+        }
+      }
     },
     {
       "id": "figma-6",
@@ -3555,6 +4559,7 @@
       "image": "media/works/work-06-04.webp?src=figma",
       "gallery": [
         "media/works/work-06-01.webp?src=figma",
+        "media/works/work-06-04.webp?src=figma",
         "media/works/work-06-02.webp?src=figma",
         "media/works/work-06-03.webp?src=figma",
         "media/works/work-06-05.webp?src=figma"
@@ -3596,10 +4601,11 @@
       "url": "",
       "image": "media/works/work-24-01.webp?src=figma",
       "gallery": [
+        "media/works/work-24-01.webp?src=figma",
         "media/works/work-24-02.webp?src=figma",
-        "media/works/work-24-03.webp?src=figma",
         "media/works/work-24-04.webp?src=figma",
-        "media/works/work-24-05.webp?src=figma"
+        "media/works/work-24-05.webp?src=figma",
+        "media/works/work-24-03.webp?src=figma"
       ],
       "draft": false,
       "placeholder": false,

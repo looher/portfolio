@@ -199,6 +199,10 @@ html[data-locale=en] .section-heading-download :is(h1,h2){margin-block:-.115em}
 @keyframes shadow-reveal{from{scale:1 .91;opacity:.72}to{scale:1 1;opacity:1}}
 .project-image-current{position:relative;display:block}
 .project-image-outgoing{position:absolute;inset:0;display:block;animation:fade-in var(--image-fade-duration) ease-in-out reverse both}
+/* Cover the intermediate frame without stretching either image. Keep the
+   base layer opaque while the incoming image fades over it. */
+.project-frame-adaptive [data-switching=true] img{object-fit:cover}
+.project-frame-adaptive .project-image-outgoing{animation:none}
 .project-media-clip[data-switching=true] .project-image-current{animation:fade-in var(--image-fade-duration) ease-in-out both}
 @keyframes work-reveal{from{clip-path:inset(0 0 9% round var(--project-radius,8px));opacity:.72}to{clip-path:inset(0 round var(--project-radius,8px));opacity:1}}
 .preview-controls{position:absolute;top:50%;inset-inline:10px;translate:0 -50%;display:flex;justify-content:space-between;gap:8px;pointer-events:none;transition:opacity .18s ease-out}
@@ -373,7 +377,9 @@ html:has(.site.motion-off){scroll-behavior:auto}
 .project-frame-adaptive:has([data-switching=true]){
   transition:width var(--image-fade-duration) ease-in-out,height var(--image-fade-duration) ease-in-out;
 }
-.preview-thumbnails{position:relative;z-index:3;justify-self:center;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:8px}
+/* Fill rows from the bottom. Negative item order in Project keeps the first
+   thumbnail at top left, with the DOM and tab sequence in reading order. */
+.preview-thumbnails{position:relative;z-index:3;justify-self:center;display:flex;flex-flow:row-reverse wrap-reverse;justify-content:center;gap:6px;margin-top:8px}
 .preview-thumbnails :is(button,.thumbnail-current){display:grid;place-items:center;width:47px;height:35px;padding:2px;border:1px solid transparent;border-radius:var(--control-radius);background:transparent}
 .preview-thumbnails :is(button[aria-pressed=true],.thumbnail-current){border-color:var(--accent)}
 .single-thumbnail{pointer-events:none}

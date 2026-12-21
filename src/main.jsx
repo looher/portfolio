@@ -440,7 +440,7 @@ function Project({ item, data, lang, t, near, direct }) {
         </span>
       </div>}
       {frames.length > 1 && <div className="preview-thumbnails" role="group" aria-label={`${title} · ${t.images}`}>
-        {frames.map((frame,index) => <button key={frame.src} type="button" aria-pressed={current === index} aria-label={`${t.image} ${index + 1}`} onClick={() => selectImage(index)}>
+        {frames.map((frame,index) => <button key={frame.src} type="button" style={{order:-index}} aria-pressed={current === index} aria-label={`${t.image} ${index + 1}`} onClick={() => selectImage(index)}>
           <PreviewThumbnail near={near} frame={frame} atlas={data.thumbnailAtlas} onLoad={measureImage} />
         </button>)}
       </div>}
