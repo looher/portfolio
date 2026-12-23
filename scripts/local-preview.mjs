@@ -106,7 +106,8 @@ async function save(payload){
     return editor();
   }finally{saving=false}
 }
-const types={html:'text/html',js:'text/javascript',css:'text/css',woff2:'font/woff2',json:'application/json',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',png:'image/png',svg:'image/svg+xml',gif:'image/gif',avif:'image/avif',pdf:'application/pdf',txt:'text/plain',xml:'application/xml'};
+const icons=new Set(['favicon.ico','favicon-32x32.png','favicon-96x96.png','apple-touch-icon.png']);
+const types={ico:'image/x-icon',html:'text/html',js:'text/javascript',css:'text/css',woff2:'font/woff2',json:'application/json',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',png:'image/png',svg:'image/svg+xml',gif:'image/gif',avif:'image/avif',pdf:'application/pdf',txt:'text/plain',xml:'application/xml'};
 const ipNum=s=>s.split('.').reduce((a,o)=>a*256+Number(o),0)>>>0;
 function listener(host,prefix,lan){
   const desktop=!lan;
@@ -163,7 +164,7 @@ function listener(host,prefix,lan){
         const html=admin?read(join(docs,key)):current.pages.get(key);
         return reply(200,html.replace('<html ','<html data-local-revision="'+current.revision+'" '),'text/html');
       }
-      if(!/^(assets|media|licenses|downloads)\//.test(key)||key.split('/').some(s=>!s||s.startsWith('.'))||(!desktop&&key.startsWith('assets/admin-')))return fail();
+      if((!icons.has(key)&&!/^(assets|media|licenses|downloads)\//.test(key))||key.split('/').some(s=>!s||s.startsWith('.'))||(!desktop&&key.startsWith('assets/admin-')))return fail();
       const file=realpathSync(join(docs,key)),type=types[extname(file).slice(1)];
       if(!type||!file.startsWith(docs+sep)||!statSync(file).isFile())return fail();
       res.writeHead(200,{'Content-Type':type,'Content-Length':statSync(file).size});

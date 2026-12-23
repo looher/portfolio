@@ -161,6 +161,7 @@ function mountSectionFold(scrollFrame) {
       item.style.removeProperty('--section-fold-filter');
       item.style.removeProperty('--section-fold-clip');
       state.filter.remove();
+      observer?.unobserve(item);
       active.delete(item);
     }
     for (const [item,bounds] of visible) {
@@ -169,6 +170,9 @@ function mountSectionFold(scrollFrame) {
         state?.filter.remove();
         state=makeFoldFilter(defs,'portfolio-fold-' + ++nextId,profile);
         active.set(item,state);
+        // In a two-column grid a card can grow without resizing the section.
+        // Keep the SVG filter bounds in sync even while scrolling is idle.
+        observer?.observe(item);
         item.style.setProperty('--section-fold-filter',`url(#${state.filter.id})`);
       }
       positionFilter(state,bounds,cutoff);

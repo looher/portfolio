@@ -57,6 +57,14 @@ export async function regression(page,port=4197) {
               }
               return innerWidth>=1024 || Math.abs(title.top+title.bottom-button.top-button.bottom)<3;
             });
+          const arrowsOK=all('.project').every(card=>{
+            const arrows=card.querySelectorAll('.preview-arrow');
+            if(card.querySelectorAll('.preview-thumbnails button').length<2)return arrows.length===0;
+            if(arrows.length!==2)return false;
+            if(matchMedia('(hover:hover) and (pointer:fine)').matches && !card.closest('[data-mobile-device],[data-preview-touch]'))return true;
+            return getComputedStyle(card.querySelector('.preview-controls')).opacity==='1' &&
+              [...arrows].every(a=>box(a).width>=44 && box(a).height>=44 && getComputedStyle(a).pointerEvents==='auto');
+          });
           const rowsOK=all('.preview-thumbnails').every(strip=>{
             const rows=[];
             for(const button of strip.querySelectorAll('button')){
@@ -73,9 +81,9 @@ export async function regression(page,port=4197) {
           const rects=all('.project').map(box);
           const outside=all('header button,nav a,.section-download,.section h2,.project-caption,.hero h1').filter(e=>box(e).right>innerWidth+1||box(e).left< -1||e.scrollWidth>e.clientWidth+1);
           const overlap=rects.some((r,i)=>rects.slice(i+1).some(t=>Math.min(r.right,t.right)-Math.max(r.left,t.left)>1&&Math.min(r.bottom,t.bottom)-Math.max(r.top,t.top)>1));
-          return { rowsOK,plainLinks,downloadsFit,mismatched:mismatched.map(e=>e.textContent),outside:outside.map(e=>e.textContent),overlap,tappable:all('.language-picker button').every(e=>box(e).width>=24),lang:document.querySelector('.language-picker [aria-pressed=true]').ariaLabel };
+          return { arrowsOK,rowsOK,plainLinks,downloadsFit,mismatched:mismatched.map(e=>e.textContent),outside:outside.map(e=>e.textContent),overlap,tappable:all('.language-picker button').every(e=>box(e).width>=24),lang:document.querySelector('.language-picker [aria-pressed=true]').ariaLabel };
         });
-        assert.deepEqual(result,{rowsOK:true,plainLinks:true,downloadsFit:true,mismatched:[],outside:[],overlap:false,tappable:true,lang},width+' '+lang+' '+JSON.stringify(result));
+        assert.deepEqual(result,{arrowsOK:true,rowsOK:true,plainLinks:true,downloadsFit:true,mismatched:[],outside:[],overlap:false,tappable:true,lang},width+' '+lang+' '+JSON.stringify(result));
         count++;
       }
     }

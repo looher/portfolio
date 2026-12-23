@@ -542,6 +542,26 @@ function Site({ data, interactive, touchPreview }) {
   const creditListRef = useRef(null);
   const motion = data.theme.motion !== false;
   const desktopMotion = motion && (!previewMode || (interactive && !touchPreview));
+  useEffect(() => {
+    // Wrapped lines sweep in parallel. The longest visible line sets the pace.
+    const paceUnderline = ({target,propertyName}) => {
+      if (propertyName !== 'background-size' ||
+          !target.matches('.link-ink,.record-title-link,.related-trigger>span')) return;
+      const width = Math.max(0,...Array.from(target.getClientRects(),rect=>rect.width));
+      if (width <= 240) return;
+      const duration = Math.min(320,200 + Math.round((width - 240) * .15));
+      for (const animation of target.getAnimations()) {
+        if (animation.transitionProperty !== propertyName) continue;
+        const effect = animation.effect;
+        // Keep the short exit and browser's reversal timing on rapid re-entry.
+        if (effect.getTiming().duration === 200 && effect.getKeyframes().at(-1).backgroundSize?.startsWith('100%')) {
+          effect.updateTiming({duration});
+        }
+      }
+    };
+    document.addEventListener('transitionrun',paceUnderline);
+    return () => document.removeEventListener('transitionrun',paceUnderline);
+  },[]);
   const scrollFrame=useSectionFold(desktopMotion);
   useSectionMotion(desktopMotion,scrollFrame);
   useLayoutEffect(() => {

@@ -69,6 +69,7 @@ export function staticPages(template,data) {
       nav.filter(id=>!detail || id!=='work').map(id=>link(root+id+'/',both(navLinks[id]))).join('')+'</nav>';
     const html=template.replace(/<html lang="en"[^>]*>/,'<html lang="en" data-root="'+root+'" data-page="'+esc(path.slice(0,-1))+'">')
       .replace(/(src|href)="\.\/(assets|media)\//g,'$1="'+root+'$2/')
+      .replace(/href="\.\/(favicon\.ico|favicon-(?:32x32|96x96)\.png|apple-touch-icon\.png)"/g,'href="'+root+'$1"')
       .replace(/<!--metadata-->[\s\S]*?<!--end-metadata-->/,()=>'<!--metadata-->\n    '+meta+'\n    <!--end-metadata-->')
       .replace(/<!--content-->[\s\S]*?<!--end-content-->/,()=>'<!--content-->\n    <div id="prerender">'+navigation+'<main>'+body+'</main></div>\n    <!--end-content-->');
     files.set(path+'index.html',html);
