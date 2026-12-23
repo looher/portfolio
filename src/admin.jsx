@@ -1,3 +1,4 @@
+import { documentLanguages, documentSlots, documentDownload } from './downloads.js';
 import {ProjectGrip} from './project-grip.jsx';
 import {localEditor,editorState,followLocalChanges} from './local-review.js';
 import { pair, retainPrivateRelations, validRelations } from './relations.js';
@@ -88,8 +89,12 @@ function FileField({ value, change, append, label, document = false, status }) {
       <Upload size={15} />{busy ? '讀取中' : label}
       <input type="file" multiple={Boolean(append)} accept={document ? 'application/pdf' : eligibleImages} disabled={busy} onChange={upload} />
     </label>
-    {!append && <Field label={document ? 'PDF 網址或站內路徑' : '圖片網址或站內路徑'} value={inline ? '' : value} placeholder={inline ? '已上傳本地檔案' : 'https://…'} change={change} />}
-    {value && <button type="button" className="text-button" onClick={() => change('')}>移除檔案</button>}
+    {document && <details><summary>路徑與移除</summary>
+      <Field label="PDF 網址或站內路徑" value={inline ? '' : value} placeholder={inline ? '已上傳本地檔案' : 'https://…'} change={change} />
+      {value && <button type="button" className="text-button" onClick={() => change('')}>移除此語言的檔案</button>}
+    </details>}
+    {!document && !append && <Field label="圖片網址或站內路徑" value={inline ? '' : value} placeholder={inline ? '已上傳本地檔案' : 'https://…'} change={change} />}
+    {!document && value && <button type="button" className="text-button" onClick={() => change('')}>移除檔案</button>}
   </div>;
 }
 
@@ -107,12 +112,40 @@ function Identity({ data, set, status }) {
     <Field label="聯絡電郵" value={data.links.contact} change={(value) => set(['links','contact'],value)} />
     <Field label="香港電話" value={data.links.phoneHK} change={(value) => set(['links','phoneHK'],value)} type="tel" />
     <Field label="內地電話" value={data.links.phoneCN} change={(value) => set(['links','phoneCN'],value)} type="tel" />
-    <h3>下載履歷</h3>
-    <LocalizedField label="下載履歷按鈕文字" value={data.text.cvDownloadLabel} change={(value) => set(['text','cvDownloadLabel'],value)} />
-    <FileField document value={data.links.cvPdf} change={(value) => set(['links','cvPdf'],value)} label="上傳履歷 PDF" status={status} />
-    <h3>下載作品集</h3>
-    <LocalizedField label="下載作品集按鈕文字" value={data.text.workDownloadLabel} change={(value) => set(['text','workDownloadLabel'],value)} />
-    <FileField document value={data.links.portfolioPdf} change={(value) => set(['links','portfolioPdf'],value)} label="上傳作品集 PDF" status={status} />
+    <p className="help">履歷與作品集 PDF 請在「下載文件」分語言更新。</p>
+  </>;
+}
+
+const documentLabels = {zhHans:'简体中文',zh:'繁體中文',en:'English'};
+function DownloadFiles({data,set,status}) {
+  return <>
+    <p className="help">每次只替換所選語言。選好 PDF 後，按上方「儲存草稿」。每份最多 25 MB。</p>
+    {[['cv','履歷','cvDownloadLabel'],['portfolio','作品集','workDownloadLabel']].map(([kind,name,textKey]) => {
+      const key = kind+'Pdf';
+      const slots = documentSlots(data.links[key]);
+      return <section className="pdf-section" key={key}>
+        <h3>{name} PDF</h3>
+        {documentLanguages.map(lang => {
+          const value = slots[lang] || '';
+          const change = next => set(['links',key],prev=>({...documentSlots(prev),[lang]:next}));
+          const {href,title} = documentDownload(slots,lang,kind);
+          const url = safeURL(href,'document');
+          const shared = value && documentLanguages.some(other=>other!==lang && slots[other]===value);
+          return <div key={lang} className="pdf-row" data-pdf={key+'-'+lang}>
+            <div className="pdf-caption">
+              <strong>{documentLabels[lang]}</strong>
+              <small>{!value ? (url ? '使用英文版' : '未設定') : value.startsWith('data:') ? '已選新檔' : shared ? '共用檔案' : '獨立檔案'}</small>
+              {url && <a href={url} download={title} target="_blank" rel="noopener noreferrer">下載核對</a>}
+            </div>
+            <FileField document value={value} change={change} label={value?'替換 PDF':'上傳 PDF'} status={status} />
+          </div>;
+        })}
+        <details><summary>下載{name}按鈕文字</summary>
+          <LocalizedField label={'下載'+name+'按鈕文字'} value={data.text[textKey]} change={v=>set(['text',textKey],v)} />
+        </details>
+      </section>;
+    })}
+    <p className="help">共用檔案可逐一替換。中文欄位留空時使用英文版，其他語言也使用英文版。英文欄位留空時，沒有對應檔案的下載按鈕會隱藏。</p>
   </>;
 }
 
@@ -810,9 +843,10 @@ function Editor() {
       <aside className="workspace-side" inert={busy || undefined}>
         <Tabs value={tab} onValueChange={setTab} className="editor-tabs">
           <TabsList aria-label="編輯內容">
-            {[['identity','網站資料'],['appearance','外觀'],...Object.entries(groups),['tags','標籤'],['publish',localEditor?'備份':'發佈']].map(([id,label]) => <TabsTrigger key={id} value={id}>{label}</TabsTrigger>)}
+            {[['identity','網站資料'],['downloads','下載文件'],['appearance','外觀'],...Object.entries(groups),['tags','標籤'],['publish',localEditor?'備份':'發佈']].map(([id,label]) => <TabsTrigger key={id} value={id}>{label}</TabsTrigger>)}
           </TabsList>
           <TabsContent value="identity"><Identity data={data} set={set} status={status} /></TabsContent>
+          <TabsContent value="downloads"><DownloadFiles data={data} set={set} status={status} /></TabsContent>
           <TabsContent value="appearance"><Appearance data={data} set={set} selection={selection} choose={choose} move={move} status={status} /></TabsContent>
           {Object.entries(groups).map(([id]) => <TabsContent value={id} key={id}><Records data={data} kind={id} items={data[id]} tags={data.tags} set={set} move={move} status={status} /></TabsContent>)}
           <TabsContent value="tags"><TagsPanel data={data} set={set} /></TabsContent>

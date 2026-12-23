@@ -68,8 +68,16 @@
   },
   "links": {
     "orcid": "https://orcid.org/0009-0001-9314-0373",
-    "cvPdf": "downloads/bowen-liu-cv.pdf",
-    "portfolioPdf": "downloads/bowen-liu-portfolio.pdf",
+    "cvPdf": {
+      "en": "downloads/bowen-liu-cv.pdf",
+      "zh": "downloads/bowen-liu-cv-zh-hant.pdf",
+      "zhHans": "downloads/bowen-liu-cv-zh-hans.pdf"
+    },
+    "portfolioPdf": {
+      "en": "downloads/bowen-liu-portfolio.pdf",
+      "zh": "downloads/bowen-liu-portfolio.pdf",
+      "zhHans": "downloads/bowen-liu-portfolio.pdf"
+    },
     "contact": "nfksq@hotmail.com",
     "phoneHK": "+852 9852 7031",
     "phoneCN": "+86 15175697224"

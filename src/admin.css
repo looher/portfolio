@@ -125,3 +125,14 @@ h4{font-size:14px;margin:14px 0 6px}
 .edit-record[data-drop=before]::before{top:-6px}
 .edit-record[data-drop=after]::before{bottom:-6px}
 .project-drag-label{position:fixed;pointer-events:none;z-index:1000;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:7px 10px;background:var(--accent);color:white;box-shadow:0 3px 10px #221e1e22}
+
+.pdf-section{margin-block:14px 20px}
+.pdf-section h3{border-bottom:1px solid var(--ink);padding-bottom:6px}
+.pdf-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.pdf-caption{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:3px 8px}
+.pdf-caption small,.pdf-section summary{font-size:12px;color:var(--muted)}
+.pdf-caption a{grid-column:1/-1;font-size:12px;color:var(--accent);justify-self:start;text-decoration:underline;text-underline-offset:3px}
+.pdf-section summary{cursor:pointer;padding-block:5px}
+.pdf-row .file-field{padding:0;gap:0;justify-items:center}
+.pdf-row:has(details[open]){grid-template-columns:1fr}
+.pdf-row details[open]{width:100%}

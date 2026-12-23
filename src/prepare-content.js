@@ -1,5 +1,6 @@
 // Browser publishing and the loopback preview use the same public projection.
 // Keep GitHub credentials and browser storage out of the local server.
+import { documentLanguages } from './downloads.js';
 import { validRelations } from './relations.js';
 import { checkContent, publicItems, projectImages } from './content.js';
 
@@ -9,7 +10,8 @@ const extensions = { 'image/jpeg':'jpg', 'image/png':'png', 'image/webp':'webp',
 async function assetPath(match) {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(match[2]));
   const hash = [...new Uint8Array(digest)].slice(0,16).map(byte=>byte.toString(16).padStart(2,'0')).join('');
-  return 'media/uploads/'+hash+'.'+extensions[match[1].toLowerCase()];
+  const folder = match[1].toLowerCase()==='application/pdf' ? 'downloads/uploads/' : 'media/uploads/';
+  return folder+hash+'.'+extensions[match[1].toLowerCase()];
 }
 
 const allGroups = ['projects','timeline','credits'];
@@ -67,7 +69,15 @@ export async function preparePublishing(draft) {
     project.image = await convert(project.image);
     project.gallery = await Promise.all((project.gallery ?? []).map(convert));
   }
-  for (const key of ['cvPdf','portfolioPdf']) content.links[key] = await convert(content.links[key]);
+  for (const key of ['cvPdf','portfolioPdf']) {
+    const docs = content.links[key];
+    if (typeof docs === 'string') content.links[key] = await convert(docs);
+    else if (docs) {
+      for (const lang of documentLanguages) {
+        if (docs[lang]) docs[lang] = await convert(docs[lang]);
+      }
+    }
+  }
   return { content, files };
 }
 

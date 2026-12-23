@@ -1,3 +1,4 @@
+import { documentDownload } from './downloads.js';
 import { aboutLabels, languages, dictionary } from './interface-labels.js';
 import {localRevision,followLocalChanges} from './local-review.js';
 import { trackViewport } from './visual-viewport.js';
@@ -690,7 +691,7 @@ function Site({ data, interactive, touchPreview }) {
 
   const content = {
     work:<PortfolioSection lang={lang} id="work" {...edit('workSection')}>
-      <div className="section-heading section-heading-download"><SectionHeading section="work" {...edit('workHeading')}>{copy('work')}</SectionHeading><DocumentLink href={data.links.portfolioPdf} title="Bowen-Liu-Portfolio.pdf" {...edit('workDownload')}>{copy('workDownloadLabel') || t.workPdf}</DocumentLink></div>
+      <div className="section-heading section-heading-download"><SectionHeading section="work" {...edit('workHeading')}>{copy('work')}</SectionHeading><DocumentLink {...documentDownload(data.links.portfolioPdf,lang,'portfolio')} {...edit('workDownload')}>{copy('workDownloadLabel') || t.workPdf}</DocumentLink></div>
       {usedTags.length > 0 && <ToggleGroup className="credit-filters work-filters" type="single" value={activeWork} onValueChange={(value) => { if (value) void fadeWorks(() => { setWorkFilter(value); setShowWork(false); }); }} aria-label={t.tags} {...edit('workFilter')}>
         <ToggleGroupItem className="filter" value="all">{t.all}</ToggleGroupItem>
         {usedTags.map((tag) => <ToggleGroupItem key={tag.id} className="filter" value={tag.id}>{localized(tag.title,lang)}</ToggleGroupItem>)}
@@ -702,7 +703,7 @@ function Site({ data, interactive, touchPreview }) {
       {matchingProjects.length > workLimit && <Button className="solid-button expand-button" aria-controls="works-grid" aria-expanded={showWork} onClick={toggleWorks}>{showWork ? t.showLess : `${t.showAll} (${matchingProjects.length})`}</Button>}
     </PortfolioSection>,
     cv:<PortfolioSection lang={lang} id="cv" {...edit('cvSection')}>
-      <div className="section-heading section-heading-download"><SectionHeading section="cv" {...edit('cvHeading')}>{copy('cv')}</SectionHeading><DocumentLink href={data.links.cvPdf} title="Bowen-Liu-CV.pdf" {...edit('cvDownload')}>{copy('cvDownloadLabel') || t.cvPdf}</DocumentLink></div>
+      <div className="section-heading section-heading-download"><SectionHeading section="cv" {...edit('cvHeading')}>{copy('cv')}</SectionHeading><DocumentLink {...documentDownload(data.links.cvPdf,lang,'cv')} {...edit('cvDownload')}>{copy('cvDownloadLabel') || t.cvPdf}</DocumentLink></div>
       <div className="timeline" {...edit('cvList')}>
         {['experience','education','project','skills'].map((kind) => {
           const rows = publicItems(data.timeline).filter((item) => item.kind === kind);

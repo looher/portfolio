@@ -83,6 +83,7 @@ export async function uploadToDraft(file, document = false) {
     return {path,set,bytes};
   }
   if (file.size > 25*1024*1024) throw new Error('每份 PDF 最多 25 MB。');
+  if (!(await file.slice(0,1024).text()).includes('%PDF-')) throw new Error('檔案不是有效的 PDF。');
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(reader.result);

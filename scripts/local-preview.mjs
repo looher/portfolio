@@ -21,7 +21,7 @@ const localHost='127.0.0.1:'+Number(process.env.PORT || 4286);
 const adminOrigin='http://'+localHost;
 const template=read(join(docs,'index.html'));
 const backup=(data,baseline)=>({format:'portfolio-draft-v2',exportedAt:new Date().toISOString(),data,baseline});
-const allowedAsset=/^media\/uploads\/[a-f0-9]{32}\.(webp|jpg|png|avif|gif|pdf)$/;
+const allowedAsset=/^(?:media\/uploads\/[a-f0-9]{32}\.(webp|jpg|png|avif|gif)|downloads\/uploads\/[a-f0-9]{32}\.pdf)$/;
 function atomic(file,bytes){
   mkdirSync(dirname(file),{recursive:true});
   const temp=file+'.'+randomUUID()+'.tmp';
@@ -150,7 +150,7 @@ function listener(host,prefix,lan){
         pendingSaves++;
         res.once('close',()=>{pendingSaves--});
         const chunks=[];let size=0;
-        for await(const chunk of req){size+=chunk.length;if(size>180*1024*1024)return reply(413,'單次檔案過大，請分批儲存');chunks.push(chunk)}
+        for await(const chunk of req){size+=chunk.length;if(size>220*1024*1024)return reply(413,'單次檔案過大，請分批儲存');chunks.push(chunk)}
         try{return reply(200,JSON.stringify(await save(JSON.parse(Buffer.concat(chunks).toString()))),'application/json')}
         catch(e){console.error(e.message);return reply(e.message===conflict?409:400,e.message)}
       }
