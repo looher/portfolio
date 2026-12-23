@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { pair, related, validRelations, retainPrivateRelations } from '../src/relations.js';
 import { mergeContent } from '../src/merge-content.js';
-import { allowDesktopFold } from '../src/section-fold.js';
+import { allowDesktopFold, highRefresh } from '../src/section-fold.js';
 
 globalThis.location = new URL('http://localhost/admin/');
 globalThis.window = globalThis;
@@ -64,4 +64,15 @@ test('desktop folding respects device, input and motion settings',()=>{
   for(const key of Object.keys(desktop)){
     assert.equal(allowDesktopFold({...desktop,[key]:!desktop[key]}),false,key);
   }
+});
+
+test('fold cutoff follows the original 16-frame upper median',()=>{
+  for(const hz of [60,75,90,100,120,144,165,240]){
+    const gaps=Array(16).fill(1000/hz);
+    gaps[0]=40;
+    gaps[1]=5;
+    assert.equal(highRefresh(gaps),hz>90,String(hz));
+  }
+  assert.equal(highRefresh(Array(16).fill(11.1)),false);
+  assert.equal(highRefresh([...Array(8).fill(8),...Array(8).fill(16)]),false);
 });

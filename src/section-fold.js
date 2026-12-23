@@ -217,7 +217,12 @@ function mountSectionFold(scrollFrame) {
   };
 }
 
-// Eligibility depends on input and accessibility, never the display's Hz.
+// Same upper median and 11.1 ms threshold as a57ccd2. Measure browser
+// cadence, not hardware specifications. Never cap the page's frame rate.
+export function highRefresh(gaps) {
+  return [...gaps].sort((a,b)=>a-b)[gaps.length >> 1] < 11.1;
+}
+
 export function allowDesktopFold({enabled,mobile,finePointer,reducedMotion}) {
   return enabled && !mobile && finePointer && !reducedMotion;
 }
@@ -232,16 +237,56 @@ export function useSectionFold(enabled) {
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
     site?.toggleAttribute('data-mobile-device',mobile);
     let dispose;
-    const updateMode=()=>{
-      const active=allowDesktopFold({enabled,mobile,finePointer:pointer.matches,reducedMotion:reduced.matches});
+    let frame, timer, fast;
+    const eligible=()=>allowDesktopFold({enabled,mobile,finePointer:pointer.matches,reducedMotion:reduced.matches});
+    const apply=()=>{
+      // Do not briefly mount a full filter before the initial probe finishes.
+      const active=eligible() && fast===false;
       site?.toggleAttribute('data-mobile-scroll',!active);
       if(active) dispose ??= mountSectionFold(scrollFrame);
       else { dispose?.(); dispose=undefined; }
     };
+    const cancel=()=>{
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
+    };
+    const probe=()=>{
+      cancel();
+      if (!eligible() || document.hidden) return;
+      const gaps=[];
+      let last;
+      const sample=time=>{
+        if (last!==undefined) gaps.push(time-last);
+        last=time;
+        if (gaps.length<16) {
+          frame=requestAnimationFrame(sample);
+          return;
+        }
+        fast=highRefresh(gaps);
+        apply();
+      };
+      frame=requestAnimationFrame(sample);
+    };
+    const updateMode=()=>{
+      apply();
+      probe();
+    };
+    // Discard background intervals and wait for a window move to settle.
+    const recheck=()=>{
+      cancel();
+      if (!document.hidden && eligible()) timer=setTimeout(probe,250);
+    };
     updateMode();
+    window.addEventListener('resize',recheck);
+    window.addEventListener('focus',recheck);
+    document.addEventListener('visibilitychange',recheck);
     pointer.addEventListener('change',updateMode);
     reduced.addEventListener('change',updateMode);
     return ()=>{
+      cancel();
+      window.removeEventListener('resize',recheck);
+      window.removeEventListener('focus',recheck);
+      document.removeEventListener('visibilitychange',recheck);
       pointer.removeEventListener('change',updateMode);
       reduced.removeEventListener('change',updateMode);
       dispose?.();
