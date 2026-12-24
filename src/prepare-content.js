@@ -1,5 +1,6 @@
 // Browser publishing and the loopback preview use the same public projection.
 // Keep GitHub credentials and browser storage out of the local server.
+import { assignWorkSlugs } from './work-paths.js';
 import { documentLanguages } from './downloads.js';
 import { validRelations } from './relations.js';
 import { checkContent, publicItems, projectImages } from './content.js';
@@ -30,6 +31,7 @@ function withArchiveCompatibility(data) {
 export async function preparePublishing(draft) {
   const content = structuredClone(withArchiveCompatibility(draft));
   allGroups.forEach((group) => { content[group] = publicItems(content[group]); });
+  assignWorkSlugs(content.projects);
   if (content.relations) content.relations = validRelations(content);
   const validTags = new Set((content.tags ?? []).map(({ id }) => id));
   allGroups.forEach((group) => {

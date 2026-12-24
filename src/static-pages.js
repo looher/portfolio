@@ -1,5 +1,6 @@
 // Shared by the local build and the browser editor. All dynamic text is escaped.
 // Route keys use stable record IDs, so renaming a work never breaks its URL.
+import { workPath, workSlug } from './work-paths.js';
 import { heroPreload } from './hero-preload.js';
 import { related } from './relations.js';
 
@@ -10,7 +11,7 @@ const plain=text=>String(text??'').replace(/\s+/g,' ').trim();
 const english=value=>plain(value?.en || value?.zh || value?.zhHans);
 const join=parts=>parts.filter(Boolean).join(' · ');
 const both=value=>join([...new Set([english(value),plain(value?.zh || value?.zhHans)])]);
-const workPath=p=>'work/'+p.id+'/';
+
 const link=(href,text)=>'<a href="'+esc(href)+'">'+esc(text)+'</a>';
 const external=(url,label)=>/^https:\/\//i.test(url) ? link(url,label) : esc(label);
 const list=(items,render)=>items.length ? '<ul>'+items.map(row=>'<li>'+render(row)+'</li>').join('\n')+'</ul>' : '';
@@ -35,7 +36,7 @@ export function staticPages(template,data) {
     (row.description ? '<p>'+esc(english(row.description))+'</p>' : '')+
     (row.sources??[]).filter(s=>s.url && s.url!==row.url).map(s=>external(s.url,both({en:s.label,zh:s.labelZh})||'Source')).join(' · '));
   const record=(item,inProject=false)=>external(item.url || item.sources?.[0]?.url,join([item.period || item.year,item.kind==='publication'?english(item.title):both(item.title),english(item.venue),(!inProject || item.kind==='publication') && english(item.role)]));
-  function page(path,title,description,body,type='WebPage') {
+  function page(path,title,description,body,type='WebPage',projectId='') {
     const root=path?'../'.repeat(path.split('/').length-1):'./';
     const canonical=origin+path;
     const url=esc(canonical),heading=esc(title),desc=esc(brief(description));
@@ -67,11 +68,12 @@ export function staticPages(template,data) {
       (detail ? esc(both(text.work)) : 'Home · 首頁')+'</a>' : '')+
       (!path || detail ? link(root,both(text.name)) : '')+
       nav.filter(id=>!detail || id!=='work').map(id=>link(root+id+'/',both(navLinks[id]))).join('')+'</nav>';
-    const html=template.replace(/<html lang="en"[^>]*>/,'<html lang="en" data-root="'+root+'" data-page="'+esc(path.slice(0,-1))+'">')
+    const html=template.replace(/<html lang="en"[^>]*>/,'<html lang="en" data-root="'+root+'" data-page="'+esc(path.slice(0,-1))+'"'+(projectId?' data-project-id="'+esc(projectId)+'"':'')+'>')
       .replace(/(src|href)="\.\/(assets|media)\//g,'$1="'+root+'$2/')
       .replace(/href="\.\/(favicon\.ico|favicon-(?:32x32|96x96)\.png|apple-touch-icon\.png)"/g,'href="'+root+'$1"')
       .replace(/<!--metadata-->[\s\S]*?<!--end-metadata-->/,()=>'<!--metadata-->\n    '+meta+'\n    <!--end-metadata-->')
       .replace(/<!--content-->[\s\S]*?<!--end-content-->/,()=>'<!--content-->\n    <div id="prerender">'+navigation+'<main>'+body+'</main></div>\n    <!--end-content-->');
+    if (files.has(path+'index.html')) throw Error('作品網址重複 '+path);
     files.set(path+'index.html',html);
     urls.push(canonical);
   }
@@ -102,7 +104,21 @@ export function staticPages(template,data) {
       '<h1>'+esc(label)+'</h1><p>'+esc(subtitle)+'</p><p>'+esc(p.summary?.en)+'</p><p lang="zh-Hant">'+esc(p.summary?.zh)+'</p>'+
       (p.url?external(p.url,'View source ↗'):'')+list(records,i=>record(i,true))+
       (items.length?'<h2>Related items · 關聯項</h2>'+projectList(items,'../../'):'')+
-      images.map((src,index)=>'<img loading="lazy" alt="'+esc(label+' · '+(index+1))+'" src="'+esc(src.startsWith('media/')?'../../'+src:src)+'">').join(''));
+      images.map((src,index)=>'<img loading="lazy" alt="'+esc(label+' · '+(index+1))+'" src="'+esc(src.startsWith('media/')?'../../'+src:src)+'">').join(''),'WebPage',p.id);
+    // Static hosting: retain old bookmarks without adding duplicate sitemap entries.
+    if (workSlug(p)!==p.id) {
+      const old='work/'+p.id+'/index.html';
+      if (files.has(old)) throw Error('作品網址重複 '+old);
+      const target='../'+encodeURIComponent(workSlug(p))+'/';
+      const canonical=origin+workPath(p);
+      files.set(old,'<!doctype html><html lang="en"><head><meta charset="utf-8">'+
+        '<title>'+esc(label)+'</title><link rel="canonical" href="'+canonical+'">'+
+        '<meta property="og:url" content="'+canonical+'"><meta property="og:title" content="'+esc(label)+'">'+
+        '<meta property="og:image" content="'+image+'">'+
+        '<script>location.replace('+JSON.stringify(target)+'+location.search+location.hash)</script>'+
+        '<noscript><meta http-equiv="refresh" content="0;url='+target+'"></noscript>'+
+        '</head><body>'+link(target,label)+'</body></html>');
+    }
   }
   files.set('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
     urls.map(url=>'  <url><loc>'+esc(url)+'</loc></url>').join('\n')+'\n</urlset>\n');

@@ -1,3 +1,4 @@
+import { workPath } from './work-paths.js';
 import { checkContent } from './content.js';
 export { checkContent, publicItems, projectImages, sections } from './content.js';
 import { localized } from './locale.js';
@@ -7,7 +8,7 @@ export const modes = { serif: 'var(--serif)', sans: 'var(--sans)', mono: 'var(--
 export const bilingual = (en = '', zh = '') => ({ en, zh });
 const pageRoot = globalThis.document?.documentElement?.dataset.root;
 export const baseURL = new URL(pageRoot || (/\/admin\/(index\.html)?$/.test(location.pathname) ? '../' : './'),location.href);
-export const projectURL = id=>new URL('work/'+encodeURIComponent(id)+'/',baseURL).href;
+export const projectURL = project=>new URL(workPath(project),baseURL).href;
 export const contentURL = new URL('content/site.json', baseURL);
 // The named editor iframe stays connected when following internal links.
 export const frameSession=globalThis.window?.frameElement?.getAttribute('name')?.match(/^lbw-preview-([a-z0-9-]+)$/)?.[1];

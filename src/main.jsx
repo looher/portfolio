@@ -255,7 +255,7 @@ function ProjectRelations({ item, data, lang, t, navigate }) {
   group(labels.timeline,history,row=>link(localized(row.title,lang),row.url,row.date));
   group(labels.works,works,work=>navigate
     ? <button type="button" onClick={()=>navigate(work.id)}><LinkText>{localized(work.title,lang)}</LinkText></button>
-    : <a href={projectURL(work.id)}><LinkText>{localized(work.title,lang)}</LinkText></a>);
+    : <a href={projectURL(work)}><LinkText>{localized(work.title,lang)}</LinkText></a>);
   group(labels.sources,(item.sources || []).filter(source=>safeURL(source.url) && !usedLinks.has(source.url)),source=>link(sourceLabel(source,lang) || t.links,source.url));
   return rows.length ? <dl className="project-relations">{rows}</dl> : null;
 }
@@ -294,7 +294,7 @@ function ProjectDetail({ item:initial, data, lang, t, standalone=false }) {
     {path.length>0 && <button className="related-back" type="button" onClick={()=>navigate(null)}><ArrowLeft size={15} aria-hidden="true" /><LinkText>{relationLabels[lang].back}</LinkText></button>}
     <ProjectRelations item={item} data={data} lang={lang} t={t} navigate={standalone?null:navigate} />
     {!standalone && <Button asChild className="solid-button project-permalink">
-      <a href={projectURL(item.id)}>{relationLabels[lang].page}<ArrowUpRight size={16} aria-hidden="true"/></a>
+      <a href={projectURL(item)}>{relationLabels[lang].page}<ArrowUpRight size={16} aria-hidden="true"/></a>
     </Button>}
     <DetailGallery key={item.id} frames={frames} title={title} alt={alt} t={t} lang={lang} placeholder={item.placeholder} motion={data.theme.motion!==false} />
   </>;
@@ -394,7 +394,7 @@ function Project({ item, data, lang, t, near, direct }) {
 
   // The homepage previews a work in context. The collection is already
   // a destination, so both its title and its image are normal page links.
-  const href=projectURL(item.id);
+  const href=projectURL(item);
   const label=t.view+' · '+title;
   const Media=direct ? 'a' : 'div';
   const card=(
@@ -480,7 +480,7 @@ function PortfolioSection({ id, lang, children, ...props }) {
 }
 
 const route = document.documentElement.dataset.page || '';
-const projectId = route.startsWith('work/') ? route.slice(5) : '';
+const projectId = document.documentElement.dataset.projectId || (route.startsWith('work/') ? route.slice(5) : '');
 function SectionHeading({ section, children, ...props }) {
   if (route) return <h1 {...props}>{children}</h1>;
   return <h2 {...props}>

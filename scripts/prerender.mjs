@@ -23,4 +23,5 @@ for(const [path,html] of files) {
   writeFileSync(full,html);
 }
 writeFileSync('public/sitemap.xml',files.get('sitemap.xml'));
-console.log('Pre-rendered '+(files.size-1)+' pages and sitemap.xml');
+const count=files.get('sitemap.xml').match(/<loc>/g).length;
+console.log('Pre-rendered '+count+' pages, '+(files.size-1-count)+' redirects and sitemap.xml');

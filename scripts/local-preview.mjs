@@ -93,7 +93,7 @@ async function save(payload){
     for(const row of draft.projects){
       const publicRow=projects.get(row.id);
       if(!publicRow)continue;
-      for(const key of ['image','gallery','imageSets']){
+      for(const key of ['image','gallery','imageSets','slug']){
         if(publicRow[key]===undefined)delete row[key];else row[key]=publicRow[key];
       }
     }

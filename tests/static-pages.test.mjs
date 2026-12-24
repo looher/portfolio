@@ -2,24 +2,26 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import sharp from 'sharp';
+import { workSlug, workPath } from '../src/work-paths.js';
 import { staticPages } from '../src/static-pages.js';
 globalThis.location=new URL('https://looher.art/admin/');
 globalThis.window=globalThis;
-const { pageUpdates }=await import('../src/publish.js');
+const { pageUpdates, preparePublishing }=await import('../src/publish.js');
 const read=path=>readFileSync(path,'utf8');
 const data=JSON.parse(read('public/content/site.json'));
 const shell=read('docs/index.html');
 const pages=staticPages(shell,data);
+const aliases=new Set(data.projects.filter(p=>!p.draft && p.id!==workSlug(p)).map(p=>'work/'+p.id+'/index.html'));
 
 test('the generated pages have unique canonical addresses and a complete public sitemap',async()=>{
   const map=pages.get('sitemap.xml');
   const expected=4+data.projects.filter(row=>!row.draft).length;
-  assert.equal(pages.size-1,expected);
+  assert.equal(pages.size-1-aliases.size,expected);
   assert.equal(map.match(/<loc>/g).length,expected);
   assert.doesNotMatch(map.slice(map.indexOf('<urlset')),/admin|\?|#/);
   for(const [path,html] of pages) {
     assert.equal(read('docs/'+path),html,path+' out of date');
-    if (path==='sitemap.xml') continue;
+    if (path==='sitemap.xml' || aliases.has(path)) continue;
     const url='https://looher.art/'+path.replace(/index\.html$/,'');
     assert.ok(map.includes('<loc>'+url+'</loc>'));
     assert.ok(html.includes('<link rel="canonical" href="'+url+'">'));
@@ -56,7 +58,9 @@ test('editor can regenerate from a built home page and remove unpublished pages 
   const first=copy.projects.find(item=>!item.draft);
   first.draft=true;
   const updates=pageUpdates(shell,data,copy);
-  const url='work/'+first.id+'/';
+  const url=workPath(first);
+  const old='docs/work/'+first.id+'/index.html';
+  assert.equal(updates.find(row=>row.path===old).sha,null);
   assert.equal(updates.find(row=>row.path==='docs/'+url+'index.html').sha,null);
   for(const name of ['docs/sitemap.xml','public/sitemap.xml','docs/work/index.html']){
     assert.ok(!updates.find(row=>row.path===name).content.includes(url));
@@ -75,7 +79,7 @@ test('legacy translations of publication titles stay out of all public pages',()
 });
 test('static navigation has one parent link, from details to collection and sections to home',()=>{
   for (const [key,html] of pages) {
-    if (!key.endsWith('.html')) continue;
+    if (!key.endsWith('.html') || aliases.has(key)) continue;
     const links=[...html.matchAll(/<a class="parent-link" href="([^"]+)"/g)];
     assert.equal(links.length,key==='index.html'?0:1,key);
     if (links.length) {
@@ -106,9 +110,63 @@ test('home preloads the current public hero at the same responsive sizes as the 
 
 test('preloaded fonts and critical stylesheet exist at every page depth',()=>{
   for(const [key,html] of pages) {
-    if(!key.endsWith('html'))continue;
+    if(!key.endsWith('html') || aliases.has(key))continue;
     const links=[...html.matchAll(/<link [^>]*(?:as="font"[^>]*href="([^"]+)"|href="([^"]+first-fonts-[\w-]+\.css)")/g)];
     assert.ok(links.length>=5,key);
     for(const [,a,b] of links)assert.ok(readFileSync(new URL(a||b,new URL('../docs/'+key,import.meta.url))).length>0);
   }
+});
+
+test('public work links use permanent names while old bookmarks redirect',()=>{
+  const map=pages.get('sitemap.xml');
+  assert.doesNotMatch(map,/work\/figma-/);
+  for(const [path,html] of pages){
+    if(!aliases.has(path)) assert.doesNotMatch(html,/href="[^"]*work\/figma-/);
+  }
+  for(const p of data.projects.filter(p=>!p.draft)){
+    const name=workSlug(p);
+    const path=workPath(p);
+    assert.ok(pages.get(path+'index.html').includes('data-project-id="'+p.id+'"'));
+    assert.ok(map.includes('https://looher.art/'+path+'</loc>'));
+    if(name===p.id)continue;
+    assert.match(name,/^[a-z0-9]+(-[a-z0-9]+)*$/);
+    const old=pages.get('work/'+p.id+'/index.html');
+    assert.ok(old.includes('location.replace("../'+name+'/"+location.search+location.hash)'));
+    assert.ok(old.includes('content="0;url=../'+name+'/"'));
+    assert.ok(old.includes('rel="canonical" href="https://looher.art/'+path+'"'));
+  }
+});
+test('a new work cannot overwrite an existing public URL',()=>{
+  const copy=structuredClone(data);
+  copy.projects.push({...copy.projects[0],id:'time-crystal',draft:false});
+  assert.throws(()=>staticPages(shell,copy),/作品網址重複/);
+});
+
+test('editor assigns permanent names on first public save and disambiguates collisions',async()=>{
+  const copy=structuredClone(data);
+  const add=(en,draft=false)=>{
+    const p={id:crypto.randomUUID(),title:{en},draft};
+    copy.projects.push(p);
+    return p;
+  };
+  const one=add('Silver Rain'),two=add('Sílver — Rain!'),existing=add('Time Crystal');
+  const privateRow=add('Private Example',true),empty=add('');
+  const {content}=await preparePublishing(copy);
+  const get=p=>content.projects.find(r=>r.id===p.id);
+  assert.equal(one.slug,undefined);
+  assert.equal(get(one).slug,'silver-rain');
+  assert.equal(get(two).slug,'silver-rain-2');
+  assert.equal(get(existing).slug,'time-crystal-2');
+  assert.equal(get(privateRow),undefined);
+  assert.equal(get(empty).slug,undefined);
+  get(empty).title.en='New Wave';
+  get(one).title.en='Revised Title';
+  content.projects.reverse();
+  const next=(await preparePublishing(content)).content;
+  const out=staticPages(shell,next);
+  assert.ok(out.get('work/silver-rain/index.html').includes('Revised Title'));
+  assert.ok(out.get('work/'+empty.id+'/index.html').includes('../new-wave/'));
+  assert.ok(out.get('sitemap.xml').includes('/work/new-wave/'));
+  assert.ok(!out.get('sitemap.xml').includes('private-example'));
+  assert.ok(pageUpdates(shell,data,next).some(row=>row.path==='docs/work/silver-rain/index.html'));
 });
