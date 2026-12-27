@@ -134,13 +134,13 @@
       "image": "media/works/work-14-01.webp?src=figma",
       "gallery": [
         "media/works/work-14-01.webp?src=figma",
-        "media/uploads/222005063a35f9e78a97113dcf3ed81f.webp",
         "media/works/work-14-05.webp?src=figma",
         "media/works/work-14-02.webp?src=figma",
         "media/uploads/ba05343161d9ee0d7cdbb09080e57b6c.webp",
         "media/works/work-14-04.webp?src=figma",
+        "media/uploads/ef96161769af1e5329f267a57537d788.webp",
         "media/works/work-14-03.webp?src=figma",
-        "media/uploads/ef96161769af1e5329f267a57537d788.webp"
+        "media/uploads/222005063a35f9e78a97113dcf3ed81f.webp"
       ],
       "draft": false,
       "placeholder": false,
@@ -153,25 +153,6 @@
         "fit": "cover"
       },
       "imageSets": {
-        "media/uploads/222005063a35f9e78a97113dcf3ed81f.webp": {
-          "width": 1280,
-          "height": 720,
-          "sources": [
-            {
-              "width": 768,
-              "src": "media/uploads/94f86fbd98b7e67fe61688bca9593c93.webp"
-            },
-            {
-              "width": 1152,
-              "src": "media/uploads/e0cd16f4c38945eb0d2f9d16879d2f4f.webp"
-            },
-            {
-              "width": 1280,
-              "src": "media/uploads/222005063a35f9e78a97113dcf3ed81f.webp"
-            }
-          ],
-          "thumbnail": "media/uploads/c31db188605aef3a50d0ccd35ea1ebe4.webp"
-        },
         "media/uploads/ba05343161d9ee0d7cdbb09080e57b6c.webp": {
           "width": 4096,
           "height": 2303,
@@ -209,6 +190,25 @@
             }
           ],
           "thumbnail": "media/uploads/23cd7842d0c45170aeabfaaaddb841a2.webp"
+        },
+        "media/uploads/222005063a35f9e78a97113dcf3ed81f.webp": {
+          "width": 1280,
+          "height": 720,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/94f86fbd98b7e67fe61688bca9593c93.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/e0cd16f4c38945eb0d2f9d16879d2f4f.webp"
+            },
+            {
+              "width": 1280,
+              "src": "media/uploads/222005063a35f9e78a97113dcf3ed81f.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/c31db188605aef3a50d0ccd35ea1ebe4.webp"
         }
       }
     },
