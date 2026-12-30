@@ -17,6 +17,7 @@ import { useReadingPosition } from './reading-position.js';
 import { WorkImage, DetailGallery } from './artwork-viewer.jsx';
 import { imageSizes, workImage, preloadWork, projectFrame } from './work-images.js';
 import './fonts.js';
+import './fonts/narrow85/index.css';
 import './site.css';
 
 const markPath = 'M50 2 82 57H68L50 26 23 73h54l-4-7h14l11 19H2z';
@@ -260,8 +261,15 @@ function ProjectRelations({ item, data, lang, t, navigate }) {
   return rows.length ? <dl className="project-relations">{rows}</dl> : null;
 }
 
+// Choose the title face by interface language, including Latin-only titles.
+function workTitle(text,lang) {
+  return lang !== 'en'
+    ? <span className="work-han">{text}</span> : text;
+}
+
 // Keep a short title and its medium intact on narrow screens when each fits.
-function detailHeading(title) {
+function detailHeading(title,lang) {
+  if (lang !== 'en') return workTitle(title,lang);
   const parts=title.split(' · ');
   if (parts.length===1) return title;
   return parts.map((part,i)=><React.Fragment key={i}>
@@ -285,7 +293,7 @@ function ProjectDetail({ item:initial, data, lang, t, standalone=false, triggerR
     .filter(({ src }) => src);
   const cover = Math.max(0, frames.findIndex(({ path }) => path === item.image));
   // Curated line breaks belong to the grid. Detail headings use the full text column.
-  const title = (l('title') || t.empty).replace(/\s*\n\s*/g,lang==='en' ? ' ' : '');
+  const title = (l('title') || t.empty).replace(/\s*\n\s*(·?)/g, (_, dot) => dot ? ' ·' : lang === 'en' ? ' ' : '');
   const details = [l('category'), item.year].filter(Boolean).join(' / ');
   const radius = cssNumber(item.layout?.radius,0,40) ?? cssNumber(data.theme.imageRadius,0,40) ?? 8;
   const alt = (index) => index === cover && l('alt') ? l('alt') : `${title} · ${t.image} ${index + 1}`;
@@ -300,7 +308,7 @@ function ProjectDetail({ item:initial, data, lang, t, standalone=false, triggerR
   </>;
   if (standalone) return <article className="work-page" style={{'--project-radius':radius+'px'}}>
     <ReturnLinks lang={lang} work={localized(data.text.work,lang)} />
-    <h1>{detailHeading(title)}</h1>
+    <h1>{detailHeading(title,lang)}</h1>
     {l('summary') && <p>{l('summary')}</p>}
     {body}
   </article>;
@@ -311,7 +319,7 @@ function ProjectDetail({ item:initial, data, lang, t, standalone=false, triggerR
       event.preventDefault();
       triggerRef.current.focus({preventScroll:true});
     }
-  }} title={detailHeading(title)} description={l('summary')} closeText={t.close} imageRadius={radius} motion={data.theme.motion !== false}>
+  }} title={detailHeading(title,lang)} description={l('summary')} closeText={t.close} imageRadius={radius} motion={data.theme.motion !== false}>
     {body}
   </DetailDialog>;
 }
@@ -332,6 +340,7 @@ function Project({ item, data, lang, t, near, direct }) {
   const edit = (part) => elementProps(`projects.${item.id}.${part}`, data);
   const imageProps = edit('image');
   const titleProps = edit('title');
+  const customTitleFont = titleProps.style['--el-font'] || ['sans','mono'].includes(data.theme.heading);
   const frames = projectImages(item)
     .map(path => projectFrame(item,path))
     .filter(({ src }) => src);
@@ -456,7 +465,7 @@ function Project({ item, data, lang, t, near, direct }) {
       <div className="project-caption" {...edit('meta')} style={{ textAlign:layout.titleAlign, ...edit('meta').style }}>
         <div className="mono project-meta"><span className="link-ink">{details}</span></div>
         <div className="project-title-row" {...titleProps} style={{ '--project-title-size': cssNumber(layout.titleSize,14,90) ? `${layout.titleSize}px` : undefined, '--project-title-color':validColor(layout.titleColor), ...titleProps.style }}>
-          <h3>{title}</h3>
+          <h3>{customTitleFont ? title : workTitle(title,lang)}</h3>
           <External href={item.url} className="project-arrow" aria-label={`${t.source ?? t.links} · ${title}`} title={t.source ?? t.links}>
             <ArrowUpRight size={19} aria-hidden="true" />
           </External>

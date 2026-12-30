@@ -883,7 +883,7 @@
     {
       "id": "shadows-film",
       "title": {
-        "zh": "Shadows of Our Actions · 展覽視頻",
+        "zh": "Shadows of Our Actions\n· 展覽視頻",
         "en": "Shadows of Our Actions · Exhibition Video"
       },
       "year": "2025",
@@ -1042,7 +1042,7 @@
     {
       "id": "figma-28",
       "title": {
-        "en": "Future Tense · Exhibition Posters",
+        "en": "Future Tense \n· Exhibition Posters",
         "zh": "未來文化遺產 · 展覽海報"
       },
       "category": {
@@ -1840,7 +1840,7 @@
     {
       "id": "figma-15",
       "title": {
-        "en": "Play It Again, For the Next Time",
+        "en": "Play It Again, \nFor the Next Time",
         "zh": "再戲其中，\n為再夢回"
       },
       "category": {
@@ -1901,8 +1901,8 @@
     {
       "id": "figma-18",
       "title": {
-        "en": "EMPLO · AI-generated Dance Background Video",
-        "zh": "EMPLO · AI舞蹈背景影像"
+        "en": "EMPLO · AI-generated \nDance Background Video",
+        "zh": "EMPLO · AI 舞蹈背景影像"
       },
       "category": {
         "en": "Artworks",
@@ -2032,8 +2032,8 @@
     {
       "id": "cradle-singing-waves-film",
       "title": {
-        "zh": "成功的搖籃 · 濤聲畫廊展覽視頻",
-        "en": "Cradle of Success · Singing Waves Gallery Exhibition Video"
+        "zh": "成功的搖籃\n· 濤聲畫廊展覽視頻",
+        "en": "Cradle of Success \n· Singing Waves Gallery Exhibition Video"
       },
       "year": "2025",
       "role": {
@@ -2236,7 +2236,7 @@
     {
       "id": "figma-27",
       "title": {
-        "en": "Nonhumotion · Exhibition Poster",
+        "en": "Nonhumotion \n· Exhibition Poster",
         "zh": "非人之感 · 展覽海報"
       },
       "category": {
@@ -2275,7 +2275,7 @@
     {
       "id": "figma-32",
       "title": {
-        "en": "Future Tense · Exhibition Trailer",
+        "en": "Future Tense \n· Exhibition Trailer",
         "zh": "未來文化遺產 · 展覽宣傳片"
       },
       "category": {
@@ -2361,7 +2361,7 @@
     {
       "id": "figma-31",
       "title": {
-        "en": "Nonhumotion · Exhibition Trailer",
+        "en": "Nonhumotion \n· Exhibition Trailer",
         "zh": "非人之感 · 展覽宣傳片"
       },
       "category": {
@@ -2467,7 +2467,7 @@
     {
       "id": "figma-33",
       "title": {
-        "en": "Nonhumotion · Exhibition Video",
+        "en": "Nonhumotion \n· Exhibition Video",
         "zh": "非人之感 · 展覽視頻"
       },
       "category": {
@@ -2532,8 +2532,8 @@
     {
       "id": "cradle-hkac-film",
       "title": {
-        "zh": "成功的搖籃 · 香港藝術中心展覽視頻",
-        "en": "Cradle of Success · HKAC Exhibition Video"
+        "zh": "成功的搖籃 \n· 香港藝術中心展覽視頻",
+        "en": "Cradle of Success \n· HKAC Exhibition Video"
       },
       "year": "2026",
       "role": {
@@ -3578,7 +3578,7 @@
     {
       "id": "corner-film",
       "title": {
-        "zh": "非人之感 3.0 · 賽博引力 · 展覽視頻",
+        "zh": "非人之感 3.0 · 賽博引力\n· 展覽視頻",
         "en": "NONHUMOTION 3.0 · Cyber Gravity · Exhibition Video"
       },
       "year": "2026",
@@ -3902,7 +3902,7 @@
     {
       "id": "water-film",
       "title": {
-        "zh": "W.A.T.E.R TWICE..TOLD · 展覽視頻",
+        "zh": "W.A.T.E.R TWICE..TOLD\n· 展覽視頻",
         "en": "W.A.T.E.R TWICE..TOLD · Exhibition Video"
       },
       "year": "2026",

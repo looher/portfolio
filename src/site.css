@@ -234,6 +234,15 @@ html[data-locale=en] .section-heading-download :is(h1,h2){margin-block:-.115em}
 .project-title-row{position:relative;font:400 var(--project-title-size,clamp(32px,calc(var(--safe-width) * 0.0415),62px))/1.0 var(--work-heading,var(--work-serif));letter-spacing:-.02em;margin-top:5px;color:var(--project-title-color,var(--ink));overflow-wrap:anywhere;white-space:pre-line}
 .project-title-row:has(.project-arrow){padding-inline-end:50px;min-block-size:40px}
 .project-title-row h3{font:inherit;text-wrap:balance}
+.work-han{
+  font-family:"LBW Ming 85",var(--cjk-serif),serif;
+  font-weight:600;
+  font-size:calc(1em + 2px);
+  display:inline-block;
+  max-width:100%;
+  vertical-align:top;
+  letter-spacing:-.02em;
+}
 /* Align the circle with the visible ink at the top of the first title line. */
 .project-arrow{position:absolute;right:0;top:.08em;color:var(--ink)}
 .project-arrow,.icon-link{display:grid;place-items:center;width:40px;height:40px;flex:none}

@@ -45,3 +45,8 @@ The build includes locally hosted WOFF2 files from the pinned Fontsource package
 - [Noto Serif](public/licenses/noto-serif.txt), [Noto Serif SC](public/licenses/noto-serif-sc.txt), [Noto Serif TC](public/licenses/noto-serif-tc.txt)
 - [Noto Sans SC](public/licenses/noto-sans-sc.txt), [Noto Sans TC](public/licenses/noto-sans-tc.txt)
 - [Lenis](public/licenses/lenis.txt) for smooth scrolling, MIT
+
+## LBW Ming 85 SemiBold (derived from GenKiMin2 TC SemiBold 2.100)
+
+Chinese titles use [ZeoSeven 924](https://fonts.zeoseven.com/items/924/) under the [SIL Open Font License 1.1](public/licenses/genki.txt).
+The self-hosted [SemiBold subsets](https://fontsapi.zeoseven.com/924/semi-bold/result.css) were renamed and rebuilt with horizontal outlines, advances and positioning at 85%. The modified WOFF2 files retain weight 600 and the original Unicode ranges.
