@@ -10,7 +10,7 @@ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Copy, Triangle
 import { Button, DetailDialog, Dialog, DialogTrigger, ToggleGroup, ToggleGroupItem } from './components/ui.jsx';
 import { frameSession, baseURL, projectURL, cssNumber, elementProps, kinds, loadContent, localized, newProjectLayout, previewMode, projectImages, publicItems, safeURL, sections, siteVariables, validColor } from './shared.js';
 import { useWorkGrid, useWorkLight } from './work-grid.js';
-import { useSectionMotion } from './section-motion.js';
+import { PageScrollContext, useProjectScroll, useSectionMotion } from './section-motion.js';
 import { useSectionFold } from './section-fold.js';
 import { consumeSection } from './section-navigation.js';
 import { useReadingPosition } from './reading-position.js';
@@ -269,14 +269,14 @@ function detailHeading(title) {
   </React.Fragment>);
 }
 
-function ProjectDetail({ item:initial, data, lang, t, standalone=false }) {
+function ProjectDetail({ item:initial, data, lang, t, standalone=false, triggerRef }) {
   const [path,setPath]=useState([]);
-  const panel=useRef(null);
   const item = path.length ? data.projects.find(row=>row.id===path.at(-1) && !row.draft) ?? initial : initial;
+  const [panel,setPanel] = useProjectScroll(item.id, Boolean(triggerRef));
   const navigate = id => {
     setPath(current=>id ? [...current,id] : current.slice(0,-1));
-    panel.current?.scrollTo({top:0,behavior:'instant'});
-    panel.current?.querySelector('.dialog-close')?.focus({preventScroll:true});
+    panel?.scrollTo({top:0,behavior:'instant'});
+    panel?.querySelector('.dialog-close')?.focus({preventScroll:true});
   };
 
   const l = (field) => localized(item[field], lang);
@@ -304,7 +304,14 @@ function ProjectDetail({ item:initial, data, lang, t, standalone=false }) {
     {l('summary') && <p>{l('summary')}</p>}
     {body}
   </article>;
-  return <DetailDialog panelRef={panel} onCloseAutoFocus={()=>setPath([])} title={detailHeading(title)} description={l('summary')} closeText={t.close} imageRadius={radius} motion={data.theme.motion !== false}>
+  return <DetailDialog panelRef={setPanel} onCloseAutoFocus={event=>{
+    setPath([]);
+    // Radix's default focus can scroll a partially visible card back into view.
+    if (triggerRef?.current && document.documentElement.classList.contains('lenis')) {
+      event.preventDefault();
+      triggerRef.current.focus({preventScroll:true});
+    }
+  }} title={detailHeading(title)} description={l('summary')} closeText={t.close} imageRadius={radius} motion={data.theme.motion !== false}>
     {body}
   </DetailDialog>;
 }
@@ -319,6 +326,7 @@ function Project({ item, data, lang, t, near, direct }) {
   const [naturalSizes, setNaturalSizes] = useState({});
   const [reveal, setReveal] = useState(false);
   const frameRef = useRef(null);
+  const triggerRef = useRef(null);
   const layout = { ...newProjectLayout(), ...item.layout };
   const sizes = layout.span === 'full' ? imageSizes.wide : imageSizes.card;
   const edit = (part) => elementProps(`projects.${item.id}.${part}`, data);
@@ -401,7 +409,7 @@ function Project({ item, data, lang, t, near, direct }) {
     <article className={`project ${!frame ? 'project-without-photo' : ''} ${titleFirst ? 'title-first' : ''} ${autoRatio ? 'adaptive-project' : ''} ${layout.span === 'full' ? 'project-wide' : ''}`} {...edit('row')}>
       {direct ? <a className="project-trigger" href={href} aria-label={label} /> :
       <DialogTrigger asChild>
-        <a className="project-trigger" href={href} aria-label={label}
+        <a ref={triggerRef} className="project-trigger" href={href} aria-label={label}
           onKeyDown={event=>{
             if (event.key===' ') { event.preventDefault(); setOpen(true); }
           }}
@@ -459,7 +467,7 @@ function Project({ item, data, lang, t, near, direct }) {
   );
   return direct ? card : <Dialog open={open} onOpenChange={setOpen}>
     {card}
-    <ProjectDetail item={item} data={data} lang={lang} t={t} />
+    <ProjectDetail triggerRef={triggerRef} item={item} data={data} lang={lang} t={t} />
   </Dialog>;
 }
 
@@ -564,7 +572,7 @@ function Site({ data, interactive, touchPreview }) {
     return () => document.removeEventListener('transitionrun',paceUnderline);
   },[]);
   const scrollFrame=useSectionFold(desktopMotion);
-  useSectionMotion(desktopMotion,scrollFrame);
+  const pageScroll=useSectionMotion(desktopMotion,scrollFrame);
   useLayoutEffect(() => {
     document.documentElement.toggleAttribute('data-preview-touch',touchPreview);
   },[touchPreview]);
@@ -600,7 +608,8 @@ function Site({ data, interactive, touchPreview }) {
   const usedTags = (data.tags ?? []).filter((tag) => projects.some((item) => item.tagIds?.includes(tag.id)));
   const activeWork = usedTags.some((tag) => tag.id === workFilter) ? workFilter : 'all';
   const matchingProjects = projects.filter((item) => activeWork === 'all' || item.tagIds?.includes(activeWork));
-  const workLimit = cssNumber(data.theme.workLimit,0,250) || matchingProjects.length;
+  const workLimit = route === 'work' ? matchingProjects.length
+    : cssNumber(data.theme.workLimit,0,250) || matchingProjects.length;
   const visibleWorks = showWork ? matchingProjects : matchingProjects.slice(0,workLimit);
   const columnMode = ['asymmetric','equal'].includes(data.theme.columns) ? data.theme.columns : 'adaptive';
   useWorkGrid(gridRef,columnMode,visibleWorks.map(({ id,layout }) => `${id}:${layout?.span ?? ''}`).join(','),data.elements?.workGrid?.gap);
@@ -736,7 +745,8 @@ function Site({ data, interactive, touchPreview }) {
 
   };
 
-  return <div id="top" className={`site ${previewMode ? (interactive ? 'editing-interactive' : 'editing') : ''} ${motion ? '' : 'motion-off'}`} style={siteVariables(data.theme)} data-selected-edit-key={selected || undefined} onClickCapture={selectElement}>
+  return <PageScrollContext.Provider value={pageScroll}>
+  <div id="top" className={`site ${previewMode ? (interactive ? 'editing-interactive' : 'editing') : ''} ${motion ? '' : 'motion-off'}`} style={siteVariables(data.theme)} data-selected-edit-key={selected || undefined} onClickCapture={selectElement}>
     {previewMode && selected && /^[\w.-]+$/.test(selected) && <style>{`.editing [data-edit-key="${selected}"]{outline:2px solid var(--accent);outline-offset:2px}`}</style>}
     <a className="skip" href="#main">{t.skip}</a>
     <header className="topbar">
@@ -793,7 +803,8 @@ function Site({ data, interactive, touchPreview }) {
         </div>
       </div>
     </footer>
-  </div>;
+  </div>
+  </PageScrollContext.Provider>;
 }
 
 const previewSession = frameSession || new URLSearchParams(location.search).get('session');
