@@ -134,6 +134,9 @@ function Tags({ ids, data, lang, excludeLabel }) {
   return tags.length ? <ul className="record-tags">{tags.map((tag) => <li key={tag.id}>{localized(tag.title,lang)}</li>)}</ul> : null;
 }
 
+// Cap only the selector. Arrows and the full gallery still use every frame.
+const thumbnailLimit = 11;
+
 function PreviewThumbnail({ frame, atlas, onLoad, near }) {
   if (!near) return null;
   const index = atlas?.tiles?.[frame.path];
@@ -347,6 +350,7 @@ function Project({ item, data, lang, t, near, direct }) {
   const cover = Math.max(0, frames.findIndex(({ path }) => path === item.image));
   const selectedImage = frames.findIndex(({ path }) => path === activeImage);
   const current = selectedImage < 0 ? cover : selectedImage;
+  const thumbnails = frames.length > thumbnailLimit ? frames.slice(0,thumbnailLimit - 1) : frames;
   const title = l('title') || t.empty;
   const details = [l('category'), item.year].filter(Boolean).join(' / ');
   const autoRatio = layout.ratio === 'auto';
@@ -458,9 +462,20 @@ function Project({ item, data, lang, t, near, direct }) {
         </span>
       </div>}
       {frames.length > 1 && <div className="preview-thumbnails" role="group" aria-label={`${title} · ${t.images}`}>
-        {frames.map((frame,index) => <button key={frame.src} type="button" style={{order:-index}} aria-pressed={current === index} aria-label={`${t.image} ${index + 1}`} onClick={() => selectImage(index)}>
+        {thumbnails.map((frame,index) => <button key={frame.src} type="button" style={{order:-index}} aria-pressed={current === index} aria-label={`${t.image} ${index + 1}`} onClick={() => selectImage(index)}>
           <PreviewThumbnail near={near} frame={frame} atlas={data.thumbnailAtlas} onLoad={measureImage} />
         </button>)}
+        {thumbnails.length < frames.length && <button type="button" className="thumbnail-more"
+          style={{order:-thumbnails.length}} aria-pressed={current >= thumbnails.length}
+          aria-label={t.moreImages(thumbnails.length + 1,frames.length)}
+          onClick={() => selectImage(thumbnails.length)}>
+          {current >= thumbnails.length && (
+            // Reserve the same width for every position, including 99 → 100.
+            <span aria-hidden="true" style={{fontSize:60 / (2 * String(frames.length).length + 1)}}>
+              {current + 1}/{frames.length}
+            </span>
+          )}
+        </button>}
       </div>}
       <div className="project-caption" {...edit('meta')} style={{ textAlign:layout.titleAlign, ...edit('meta').style }}>
         <div className="mono project-meta"><span className="link-ink">{details}</span></div>

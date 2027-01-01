@@ -106,7 +106,8 @@ h1,h2,h3,h4,p{margin:0}
 .button:has(>svg:last-child){padding-inline-end:calc(var(--capsule-pad) - var(--capsule-icon-inset))}
 .button[data-icon-start]:has(>svg){padding-inline-end:var(--capsule-pad);padding-inline-start:calc(var(--capsule-pad) - var(--capsule-icon-inset))}
 .button:has(>svg),.filter:has(>svg){gap:calc(var(--capsule-gap) - var(--capsule-icon-inset))}
-.solid-button,.filter{border:0;box-shadow:inset 0 0 8px 1px var(--button-edge)}
+.solid-button,.filter{border:0}
+.solid-button,.filter,.thumbnail-more{box-shadow:inset 0 0 8px 1px var(--button-edge)}
 .solid-button{--button-edge:#861533;--capsule-pad:16px;color:#fff;background-color:var(--accent)}
 .solid-button:hover{background-color:color-mix(in srgb,var(--accent),#1c1717 19%)}
 .line-button{border-color:var(--line);color:var(--ink)}
@@ -392,6 +393,15 @@ html:has(.site.motion-off){scroll-behavior:auto}
 .preview-thumbnails{position:relative;z-index:3;justify-self:center;display:flex;flex-flow:row-reverse wrap-reverse;justify-content:center;gap:6px;margin-top:8px}
 .preview-thumbnails :is(button,.thumbnail-current){display:grid;place-items:center;width:47px;height:35px;padding:2px;border:1px solid transparent;border-radius:var(--control-radius);background:transparent}
 .preview-thumbnails :is(button[aria-pressed=true],.thumbnail-current){border-color:var(--accent)}
+.preview-thumbnails .thumbnail-more{
+  --button-edge:var(--edge-gray);appearance:none;-webkit-appearance:none;
+  flex:none;grid-template-columns:minmax(0,1fr);background:var(--paper);color:var(--ink);
+  font:500 12px/1 var(--mono);letter-spacing:normal;white-space:nowrap
+}
+.preview-thumbnails .thumbnail-more[aria-pressed=false]::before{
+  content:"";width:3px;height:3px;border-radius:50%;background:currentColor;box-shadow:-7px 0,7px 0
+}
+.preview-thumbnails .thumbnail-more[aria-pressed=true]{color:var(--accent)}
 .single-thumbnail{pointer-events:none}
 .preview-thumbnails button:focus-visible{outline-offset:2px}
 .preview-thumbnails img{width:100%;height:100%;object-fit:cover;border-radius:3px;background:var(--panel);min-height:0}

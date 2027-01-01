@@ -2030,6 +2030,570 @@
       }
     },
     {
+      "id": "661c10b9-e107-487a-9c39-0d9bf6fcab4b",
+      "title": {
+        "zh": "夏簪 · 釉色實驗",
+        "zhHans": "夏簪 · 釉色实验",
+        "en": "Summer’s Hairpin\n· Studies in Glaze"
+      },
+      "category": {
+        "en": "Artworks",
+        "zh": "藝術作品"
+      },
+      "year": "2022",
+      "summary": {
+        "zh": "透過對花釉配方的反覆調試與燒製，探索釉色在窯火中生成的豐富變化。其發色如夏日樹影之色，樹影落地形如簪，故名「夏簪」。",
+        "zhHans": "通过对花釉配方的反复调试与烧制，探索釉色在窑火中生成的丰富变化。其发色如夏日树影之色，树影落地形如簪，故名“夏簪”。",
+        "en": "Through experiments with glaze formulations and firing, this series explores the subtle variations of colour that emerge in the kiln. Its hues recall the shadows of trees in summer. As those shadows fall upon the ground, they take the shape of a hairpin, giving the series its name, Summer’s Hairpin."
+      },
+      "role": {
+        "en": "Artist",
+        "zh": "藝術家"
+      },
+      "alt": {
+        "zh": "夏簪 · 釉色實驗",
+        "zhHans": "夏簪 · 釉色实验",
+        "en": "Summer’s Hairpin · Studies in Glaze"
+      },
+      "url": "",
+      "image": "media/uploads/f829b6d007c5834ff6a1fc8b519fc514.webp",
+      "gallery": [
+        "media/uploads/f829b6d007c5834ff6a1fc8b519fc514.webp",
+        "media/uploads/ba5fafda1f17aebfa86709337b43a7e5.webp",
+        "media/uploads/ebcdae7f61a45d4a5792c6276871a8f2.webp",
+        "media/uploads/5affd31ff94154c352c92dd835ebaa90.webp",
+        "media/uploads/a94a061cd54a78cfece72ac3895fbb69.webp",
+        "media/uploads/2ed74abf26443e01d44f66fa038b10a9.webp",
+        "media/uploads/722e37fe666e30d2cb0a3972e7c2c0ae.webp",
+        "media/uploads/95a5f14dfbfd0e3378c35410b91222d4.webp",
+        "media/uploads/7f8a2854a9903edd2896b9348a97ebf9.webp",
+        "media/uploads/aff291fb51ced9c06341eeaec668396a.webp",
+        "media/uploads/98cacdc265d1a129fd0ae59f7a536de8.webp",
+        "media/uploads/cb0ad28d8b8f47f1ccd9728152fc49c6.webp",
+        "media/uploads/cb13f974480c7e23667cdb3caffdc97e.webp",
+        "media/uploads/ae385ef639af8027c831c3c4c976eefa.webp",
+        "media/uploads/6d59a058a2b56f68da923bb97ed404a0.webp",
+        "media/uploads/df871ca454ae39cc737517bedb307df3.webp",
+        "media/uploads/bad7b1ec80fc0fdcf09c3f936506ddf4.webp",
+        "media/uploads/c3e7d45c6386a252154b0515a030a46a.webp",
+        "media/uploads/2481a01d5f166c65efe2254835e52e0a.webp",
+        "media/uploads/5be731d34ce8ca8c2cef590bb7dff9b9.webp",
+        "media/uploads/e290935862519948269cb40ae6d347f2.webp",
+        "media/uploads/3c07b58042e175fc2d88565018240731.webp",
+        "media/uploads/f5c301120709cbc1ed340f6f21abb064.webp",
+        "media/uploads/85535485527df28d0e0d5083fa58551d.webp",
+        "media/uploads/d6ef97feec3b531806fe0b62f4bee2f3.webp",
+        "media/uploads/82fbaec37e60ea77aeb66b058e4122d3.webp"
+      ],
+      "draft": false,
+      "placeholder": false,
+      "notes": "",
+      "tagIds": [
+        "artwork"
+      ],
+      "layout": {
+        "ratio": "auto",
+        "fit": "cover"
+      },
+      "imageSets": {
+        "media/uploads/f829b6d007c5834ff6a1fc8b519fc514.webp": {
+          "width": 3836,
+          "height": 2877,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/8f69b303af517aed7a2fd9ec8fd727b6.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/6396dbf8d3f62d5e6e03a33caec0c4b7.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/f829b6d007c5834ff6a1fc8b519fc514.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/4be36b9114d4bed7ad7881687dad4135.webp"
+        },
+        "media/uploads/ba5fafda1f17aebfa86709337b43a7e5.webp": {
+          "width": 4060,
+          "height": 3045,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/5c6bd3752d635af89e43981f6ee4d087.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/24e5afc06657ad6b1dc887f7d65f3275.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/ba5fafda1f17aebfa86709337b43a7e5.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/c43a8d10c2827c0cedf506c3327ac5e1.webp"
+        },
+        "media/uploads/ebcdae7f61a45d4a5792c6276871a8f2.webp": {
+          "width": 3332,
+          "height": 2499,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/a784f2d2061ddf3bd19a3d9aa54da6ec.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/1e8fc07eef49f1166d905945c398ee73.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/ebcdae7f61a45d4a5792c6276871a8f2.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/ce266c5c5584385a31562b0d880b6608.webp"
+        },
+        "media/uploads/5affd31ff94154c352c92dd835ebaa90.webp": {
+          "width": 3892,
+          "height": 2919,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/750ff12626ef385458769655ccd8b536.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/e1876e53491e2a3d62e747d0cad59390.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/5affd31ff94154c352c92dd835ebaa90.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/38a29b5bad09478a7a412bcc9eb396e2.webp"
+        },
+        "media/uploads/a94a061cd54a78cfece72ac3895fbb69.webp": {
+          "width": 3992,
+          "height": 2994,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/94b8818c60fd10bd4672fcccfd46ad59.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/d1bd72b36c5e0b9c9d58ced314ab28bf.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/a94a061cd54a78cfece72ac3895fbb69.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/20b0644c9405cbeaaee1cff5e3c812b1.webp"
+        },
+        "media/uploads/2ed74abf26443e01d44f66fa038b10a9.webp": {
+          "width": 2708,
+          "height": 2031,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/d24c31890c7b044f5fb6c860c5d4f4e1.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/15c9d9b0f4fe812581b469026579d8ca.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/2ed74abf26443e01d44f66fa038b10a9.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/66259fa1930afc7b48909bdf0739a71d.webp"
+        },
+        "media/uploads/722e37fe666e30d2cb0a3972e7c2c0ae.webp": {
+          "width": 3356,
+          "height": 2517,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/28c1fec7624c0e7699ca2dab5789096b.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/914a8351be303d7e4dc40436df4f8185.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/722e37fe666e30d2cb0a3972e7c2c0ae.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/35df6b10cfcb1298e780d02ea2d76e94.webp"
+        },
+        "media/uploads/95a5f14dfbfd0e3378c35410b91222d4.webp": {
+          "width": 3204,
+          "height": 2403,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/84d3e8993e41ff3dd674cb0cb869083d.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/569d891e83b67027b9c5e798ae719210.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/95a5f14dfbfd0e3378c35410b91222d4.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/e2366ddec41a112905fa376df05336e8.webp"
+        },
+        "media/uploads/7f8a2854a9903edd2896b9348a97ebf9.webp": {
+          "width": 3432,
+          "height": 2574,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/cda9b3d559a00f4d9b56401b7e964b39.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/69e465a7dcb8fb4504b7117a7cac5a51.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/7f8a2854a9903edd2896b9348a97ebf9.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/1dc3dc2039e39c4cb1278ce401499ed1.webp"
+        },
+        "media/uploads/aff291fb51ced9c06341eeaec668396a.webp": {
+          "width": 3580,
+          "height": 2685,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/fd8c1d6d96fe10eb2d865c14117b628a.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/ad3c59a1a0e1a1607d6d2bdf8c224467.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/aff291fb51ced9c06341eeaec668396a.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/a7ac16aff09205a71015776f17bce2cb.png"
+        },
+        "media/uploads/98cacdc265d1a129fd0ae59f7a536de8.webp": {
+          "width": 3764,
+          "height": 2823,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/1f691799ba69f1985ad3e0c95ed5955e.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/e09a42094a83fdab70c94ae0afb13ae2.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/98cacdc265d1a129fd0ae59f7a536de8.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/7a0a01c808ba3f46754405f39486c4ee.png"
+        },
+        "media/uploads/cb0ad28d8b8f47f1ccd9728152fc49c6.webp": {
+          "width": 2564,
+          "height": 1923,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/3dc295b208591dd6883c453961135c82.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/690d027a870abd2bba5cb5654c529fdd.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/cb0ad28d8b8f47f1ccd9728152fc49c6.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/00a88992acf0cfcd33fb38f2e3931c69.png"
+        },
+        "media/uploads/cb13f974480c7e23667cdb3caffdc97e.webp": {
+          "width": 2544,
+          "height": 1908,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/2adce0944e1533e034d9919ea6537f19.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/bdf6dd49c7143f5f6b75c19ef3b4a8d5.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/cb13f974480c7e23667cdb3caffdc97e.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/fa8d7a35357633dfb5ca3309704ce0ca.webp"
+        },
+        "media/uploads/ae385ef639af8027c831c3c4c976eefa.webp": {
+          "width": 3012,
+          "height": 2259,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/b2cef43ba2fdb41e17f56f7be1b2bf1e.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/a8b6c0eaef653ea956e284e44bf49022.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/ae385ef639af8027c831c3c4c976eefa.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/668b7dfc91d1bd4fc35e72b45c2dcc87.png"
+        },
+        "media/uploads/6d59a058a2b56f68da923bb97ed404a0.webp": {
+          "width": 2680,
+          "height": 2010,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/671e4cc078115d0c0787d30c337a9937.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/8a2ce623a0b8c00962dda1e4dc48843b.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/6d59a058a2b56f68da923bb97ed404a0.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/bfb67955030d1f0892e938ec0018aa19.png"
+        },
+        "media/uploads/df871ca454ae39cc737517bedb307df3.webp": {
+          "width": 2956,
+          "height": 2217,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/9c262421254b2930c9369353eec4a57f.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/cdcf4d10a731691f75decd627f3ac676.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/df871ca454ae39cc737517bedb307df3.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/d27b867852cceadb41ccb06ad044b938.png"
+        },
+        "media/uploads/bad7b1ec80fc0fdcf09c3f936506ddf4.webp": {
+          "width": 2808,
+          "height": 2106,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/0b2f188d5b1b55775ca94016f3e9803d.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/db7090f34f56edbc502676d5e25775b0.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/bad7b1ec80fc0fdcf09c3f936506ddf4.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/74a8b27bbb4dc2ff5697ded0b5f0ac5c.png"
+        },
+        "media/uploads/c3e7d45c6386a252154b0515a030a46a.webp": {
+          "width": 2740,
+          "height": 2055,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/9b5943b653ffeac9cbb1c8f6d87e5674.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/73455705e3e77ca9a31a24d13c6c5a4e.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/c3e7d45c6386a252154b0515a030a46a.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/5bd6efad76c2a4522a736a4513fd1994.png"
+        },
+        "media/uploads/2481a01d5f166c65efe2254835e52e0a.webp": {
+          "width": 2528,
+          "height": 1896,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/5b61274b28de4485481d63dd5a20c95d.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/5d69d7b0fb7814c38edf7680591d4559.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/2481a01d5f166c65efe2254835e52e0a.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/94a6d5ca9d31a614fd9a06727044dcd4.webp"
+        },
+        "media/uploads/5be731d34ce8ca8c2cef590bb7dff9b9.webp": {
+          "width": 2640,
+          "height": 1980,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/1168ee6a926db921821741b60f5e04f9.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/655e70dd833d7597b95050c721801db6.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/5be731d34ce8ca8c2cef590bb7dff9b9.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/56601b17d35a4a21b6ddd8e5bcd4bd78.png"
+        },
+        "media/uploads/e290935862519948269cb40ae6d347f2.webp": {
+          "width": 2548,
+          "height": 1911,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/b3378d1f32755a66a443e165fd60ad6e.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/49ccd182faac5131c205284dd6890c49.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/e290935862519948269cb40ae6d347f2.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/2be32b561ae5b1f0fa0fc3dba61b90b4.png"
+        },
+        "media/uploads/3c07b58042e175fc2d88565018240731.webp": {
+          "width": 2720,
+          "height": 2040,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/8c398fbc787bf615c8c6b0bedf01a6de.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/f1afdeb0a1d17ef23288f5185e2377d4.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/3c07b58042e175fc2d88565018240731.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/039c27b3771a1a8f7b6cbefa0b7b06ca.webp"
+        },
+        "media/uploads/f5c301120709cbc1ed340f6f21abb064.webp": {
+          "width": 2632,
+          "height": 1974,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/58fbdcac4910f5add030cee62ac69f0c.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/d5bc3970e23457df7ac1fa13350c60ec.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/f5c301120709cbc1ed340f6f21abb064.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/24a3bb59a18759902e35b67b6085a88f.png"
+        },
+        "media/uploads/85535485527df28d0e0d5083fa58551d.webp": {
+          "width": 2648,
+          "height": 1986,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/ffa0293b55d98a02d1dff2c44644a0e0.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/0342442b682462b836f7e92ce3023682.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/85535485527df28d0e0d5083fa58551d.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/cf8f2b4b592ff235e741608f83564f45.png"
+        },
+        "media/uploads/d6ef97feec3b531806fe0b62f4bee2f3.webp": {
+          "width": 2700,
+          "height": 2025,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/8f615891da85a5a15b954826631d2c42.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/d02dd6a2adce4e4f3e7e6cfd6ba01030.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/d6ef97feec3b531806fe0b62f4bee2f3.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/4fb7ce40bec4fdb3f58d2f0e38b26ef9.png"
+        },
+        "media/uploads/82fbaec37e60ea77aeb66b058e4122d3.webp": {
+          "width": 2604,
+          "height": 1953,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/adf6bd1ea0dcb8373852fc67effbbe96.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/96319e58ff609912899c417bc523c84b.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/82fbaec37e60ea77aeb66b058e4122d3.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/44ef8201a00bda1beae54246411d53a8.png"
+        }
+      },
+      "slug": "summers-hairpin-studies-in-glaze"
+    },
+    {
       "id": "cradle-singing-waves-film",
       "title": {
         "zh": "成功的搖籃\n· 濤聲畫廊展覽視頻",
@@ -4176,7 +4740,9 @@
         "media/uploads/23f00ee99e1c85f4bcfe9dbdbe2e0708.webp",
         "media/uploads/cf4f707c7d0a2dc526331a98ac3bdd09.webp",
         "media/uploads/3ad73fdf728fcf34e46f44471b79447f.webp",
-        "media/uploads/a5b19153c6b3b58fe6d3c78ae6973f7f.webp"
+        "media/uploads/a5b19153c6b3b58fe6d3c78ae6973f7f.webp",
+        "media/uploads/be9699d796d9d2f5b36fe3592b131c2a.webp",
+        "media/uploads/6e31d4ed4a919699c5904f07db721725.webp"
       ],
       "draft": false,
       "placeholder": false,
@@ -4270,6 +4836,44 @@
             }
           ],
           "thumbnail": "media/uploads/c80c09ab6cd4e7989fa88235b9efc415.webp"
+        },
+        "media/uploads/be9699d796d9d2f5b36fe3592b131c2a.webp": {
+          "width": 3760,
+          "height": 2820,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/977bf397b95ba0e80baab5b45a3438d8.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/bb9a53e9952b250c7894bf66a2df6a02.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/be9699d796d9d2f5b36fe3592b131c2a.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/6f2efecac2f34d09cb584cd6cc5c7801.webp"
+        },
+        "media/uploads/6e31d4ed4a919699c5904f07db721725.webp": {
+          "width": 4108,
+          "height": 3081,
+          "sources": [
+            {
+              "width": 768,
+              "src": "media/uploads/fc058091faf53659dc6ae563b593e049.webp"
+            },
+            {
+              "width": 1152,
+              "src": "media/uploads/c6ca154511a852f587c0727cbd786429.webp"
+            },
+            {
+              "width": 1600,
+              "src": "media/uploads/6e31d4ed4a919699c5904f07db721725.webp"
+            }
+          ],
+          "thumbnail": "media/uploads/717322d9fa73997d3b338da6ee1ded29.webp"
         }
       }
     },
