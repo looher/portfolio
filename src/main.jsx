@@ -1,3 +1,4 @@
+import { startContent } from './start-content.js';
 import { documentDownload } from './downloads.js';
 import { aboutLabels, languages, dictionary } from './interface-labels.js';
 import {localRevision,followLocalChanges} from './local-review.js';
@@ -121,7 +122,7 @@ function HeroArt({ edit, item, data, t, lang }) {
         <DialogTrigger asChild>
           <button type="button" className="hero-trigger" aria-label={`${t.view} · ${title}`} />
         </DialogTrigger>
-        <div className="hero-image"><WorkImage variants={variants} sizes={imageSizes.hero} src={image} alt={localized(detail.alt,lang)} fetchPriority="high" decoding="async" /></div>
+        <div className="hero-image" data-photo={path || item?.image}><WorkImage variants={variants} sizes={imageSizes.hero} src={image} alt={localized(detail.alt,lang)} fetchPriority="high" decoding="async" /></div>
         <figcaption className="mono"><span>{title}</span><span>{item.year}</span></figcaption>
         <ProjectDetail item={detail} data={data} lang={lang} t={t} />
       </Dialog>
@@ -524,13 +525,19 @@ function SectionHeading({ section, children, ...props }) {
 
 function Site({ data, interactive, touchPreview }) {
   useLayoutEffect(() => {
-    document.getElementById('prerender')?.remove();
+    const initialPage=document.getElementById('prerender');
     const root=document.documentElement;
-    if (!root.hasAttribute('data-boot')) return;
+    if (!root.hasAttribute('data-boot')) {initialPage?.remove();return;}
     root.dataset.boot='fonts';
     // Force layout before asking for ready, so the actual locale and glyph
     // ranges are known. Never wait indefinitely on an unavailable font.
-    const reveal=()=>{ delete root.dataset.boot; };
+    const reveal=()=>{
+      initialPage?.remove();
+      document.getElementById('retry-view')?.remove();
+      delete root.dataset.boot;
+      delete root.dataset.fallback;
+      delete root.dataset.reading;
+    };
     const timeout=setTimeout(reveal,1400);
     document.querySelector('.site').getBoundingClientRect();
     // Offscreen records may need dozens of additional CJK ranges. On the
@@ -878,22 +885,37 @@ function App() {
       window.addEventListener('message', receive);
       notifyPreview('lbw-ready');
     }
-    loadContent().then((initial) => {
-      if(disposed)return;
-      if(!hasPreview)setData(initial);
-      if(!previewMode)stop=followLocalChanges(localRevision,async()=>{
-        const next=await loadContent();
+    const lifetime=new AbortController();
+    let retrying=false;
+    const begin=()=>{
+      if(retrying || disposed)return;
+      retrying=true;
+      (previewMode ? loadContent() : startContent(lifetime.signal)).then(async(initial) => {
+        const bio=document.querySelector('.first-bio[open]');
+        if(bio)await new Promise(done=>bio.addEventListener('close',done,{once:true}));
         if(disposed)return;
-        if(projectId&&!next.projects.some(p=>p.id===projectId))location.replace(new URL('work/',baseURL));
-        else setData(next);
+        if(!hasPreview)setData(initial);
+        if(!previewMode)stop=followLocalChanges(localRevision,async()=>{
+          const next=await loadContent();
+          if(disposed)return;
+          if(projectId&&!next.projects.some(p=>p.id===projectId))location.replace(new URL('work/',baseURL));
+          else setData(next);
+        });
+      }).catch(() => {
+        if (hasPreview || disposed) return;
+        retrying=false;
+        if(!previewMode && document.getElementById('prerender')){
+          document.documentElement.dataset.fallback='';
+          return;
+        }
+        delete document.documentElement.dataset.boot;
+        setError('The portfolio could not load. / 無法載入作品集。');
+        notifyPreview('lbw-preview-error');
       });
-    }).catch(() => {
-      if (hasPreview) return;
-      delete document.documentElement.dataset.boot;
-      setError('The portfolio could not load. / 無法載入作品集。');
-      notifyPreview('lbw-preview-error');
-    });
-    return () => {disposed=true;stop?.();window.removeEventListener('message', receive)};
+    };
+    begin();
+    if(!previewMode)window.addEventListener('online',begin);
+    return () => {disposed=true;lifetime.abort();stop?.();window.removeEventListener('online',begin);window.removeEventListener('message', receive)};
   }, []);
   if (error && document.getElementById('prerender') && !previewMode) return null;
   if (error) return <main className="loading"><p>{error}</p><a href={baseURL.href}><ArrowLeft size={16} /> Reload / 重新載入</a></main>;
@@ -903,4 +925,6 @@ function App() {
   return previewMode ? <PreviewBoundary data={data}>{site}</PreviewBoundary> : site;
 }
 
-createRoot(document.querySelector('#root')).render(<App />);
+if (!window.portfolioBoot || window.portfolioBoot.claim()) {
+  createRoot(document.querySelector('#root')).render(<App />);
+}

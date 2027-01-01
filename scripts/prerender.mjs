@@ -1,3 +1,4 @@
+import {bootTemplate} from './first-view.mjs';
 import { firstFonts } from './first-fonts.mjs';
 import { createHash } from 'node:crypto';
 import { readdirSync,mkdirSync,readFileSync,writeFileSync } from 'node:fs';
@@ -14,8 +15,8 @@ const hints=assets.filter(name=>/^(dm-sans-latin-(400|600)|ibm-plex-mono-latin-5
 const css=await firstFonts(content);
 const file='first-fonts-'+createHash('sha256').update(css).digest('hex').slice(0,12)+'.css';
 writeFileSync('docs/assets/'+file,css);
-hints.push('<link rel="stylesheet" href="./assets/'+file+'">');
-const template=shell.replace('<!--end-metadata-->','<!--end-metadata-->\n    '+hints.join('\n    '));
+hints.push('<link rel="stylesheet" href="./assets/'+file+'" media="print" fetchpriority="high" onload="this.media=\'all\'">');
+const template=(await bootTemplate(shell,content)).replace('<!--end-metadata-->','<!--end-metadata-->\n    '+hints.join('\n    '));
 const files=staticPages(template,content);
 for(const [path,html] of files) {
   const full=join('docs',path);

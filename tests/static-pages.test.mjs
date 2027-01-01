@@ -28,7 +28,8 @@ test('the generated pages have unique canonical addresses and a complete public 
     assert.ok(html.includes('<meta property="og:url" content="'+url+'">'));
     assert.match(html,/<meta name="description" content="[^"]+">/);
     for(const tag of ['title','description','image']) assert.ok(html.includes('property="og:'+tag+'" content="'));
-    assert.match(html,/<h1>[^<]+<\/h1>/);
+    if(path==='index.html') assert.match(html,/<h1 [^>]*><span data-copy="zhHans">[^<]+<\/span>/);
+    else assert.match(html,/<h1>[^<]+<\/h1>/);
     const preload=html.match(/<link rel="preload" href="([^"]+)" as="fetch" crossorigin>/);
     assert.equal(new URL(preload[1],url).href,'https://looher.art/content/site.json');
     assert.equal(JSON.parse(html.match(/application\/ld\+json">(.+?)<\/script>/)[1]).url,url);
@@ -169,4 +170,22 @@ test('editor assigns permanent names on first public save and disambiguates coll
   assert.ok(out.get('sitemap.xml').includes('/work/new-wave/'));
   assert.ok(!out.get('sitemap.xml').includes('private-example'));
   assert.ok(pageUpdates(shell,data,next).some(row=>row.path==='docs/work/silver-rain/index.html'));
+});
+
+test('boot is independent of external scripts and does not reuse a stale hero',()=>{
+  const home=pages.get('index.html');
+  assert.match(home,/id="prerender" class="first-view"/);
+  assert.doesNotMatch(home,/<ul>|<li>|<div id="prerender" class="article"/);
+  assert.match(home,/data:image\/webp;base64,/);
+  const recovery=home.match(/data-recovery="([\w-]+\.js)"/)[1];
+  assert.ok(read('docs/assets/'+recovery).length>0);
+  const changed=structuredClone(data);
+  const hero=changed.projects.find(p=>p.id===changed.theme.heroProject);
+  hero.draft=true;
+  const fresh=staticPages(home,changed).get('index.html');
+  assert.doesNotMatch(fresh,/data-placeholder=|owl-hero-/);
+  assert.match(fresh,/hero-image-empty/);
+  assert.match(home,/data-copy="zhHans"/);
+  assert.match(home,/data-copy="zh"/);
+  assert.match(home,/data-copy="en"/);
 });

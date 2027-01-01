@@ -1,3 +1,4 @@
+import { firstView } from './first-view.js';
 // Shared by the local build and the browser editor. All dynamic text is escaped.
 // Route keys use stable record IDs, so renaming a work never breaks its URL.
 import { workPath, workSlug } from './work-paths.js';
@@ -68,26 +69,19 @@ export function staticPages(template,data) {
       (detail ? esc(both(text.work)) : 'Home · 首頁')+'</a>' : '')+
       (!path || detail ? link(root,both(text.name)) : '')+
       nav.filter(id=>!detail || id!=='work').map(id=>link(root+id+'/',both(navLinks[id]))).join('')+'</nav>';
-    const html=template.replace(/<html lang="en"[^>]*>/,'<html lang="en" data-root="'+root+'" data-page="'+esc(path.slice(0,-1))+'"'+(projectId?' data-project-id="'+esc(projectId)+'"':'')+'>')
+    const photo=projects.find(p=>p.id===data.theme.heroProject)?.heroArt?.sources?.at(-1)?.src;
+    const html=template.replace(/<style data-placeholder="([^"]+)">[^<]*<\/style>/g,
+      (rule,src)=>!path && src===photo ? rule : '').replace(/<html lang="en"[^>]*>/,'<html lang="en" data-root="'+root+'" data-page="'+esc(path.slice(0,-1))+'"'+(projectId?' data-project-id="'+esc(projectId)+'"':'')+'>')
       .replace(/(src|href)="\.\/(assets|media)\//g,'$1="'+root+'$2/')
       .replace(/href="\.\/(favicon\.ico|favicon-(?:32x32|96x96)\.png|apple-touch-icon\.png)"/g,'href="'+root+'$1"')
       .replace(/<!--metadata-->[\s\S]*?<!--end-metadata-->/,()=>'<!--metadata-->\n    '+meta+'\n    <!--end-metadata-->')
-      .replace(/<!--content-->[\s\S]*?<!--end-content-->/,()=>'<!--content-->\n    <div id="prerender">'+navigation+'<main>'+body+'</main></div>\n    <!--end-content-->');
+      .replace(/<!--content-->[\s\S]*?<!--end-content-->/,()=>'<!--content-->\n    <div id="prerender" class="'+(path?'article':'first-view')+'">'+(path?navigation+'<main>'+body+'</main>':body)+'</div>\n    <!--end-content-->');
     if (files.has(path+'index.html')) throw Error('作品網址重複 '+path);
     files.set(path+'index.html',html);
     urls.push(canonical);
   }
-  const featured=projects.slice(0,Number(data.theme.workLimit)||projects.length);
   const bio=english(data.about?.biography?.en ? {en:data.about.biography.en.split('\n')[0]} : data.about?.biography);
-  const summary=cv.filter(row=>row.kind==='experience'||row.kind==='education').slice(0,3);
-  const sections={
-    work:projectList(featured,'./'),
-    cv:timeline(summary),
-    credits:list(credits.filter(i=>['publication','exhibition'].includes(i.kind)).slice(0,4),record),
-  };
-  page('',name+' | '+english(text.descriptor),name+' — '+intro,
-    '<h1>'+esc(name)+'</h1><p>'+esc(both(text.descriptor))+'</p><p>'+esc(intro)+'</p><p lang="zh-Hant">'+esc(text.intro.zh)+'</p>'+
-    nav.map(key=>'<section><h2>'+link('./'+key+'/',both(text[key]))+'</h2>'+sections[key]+'</section>').join(''),'ProfilePage');
+  page('',name+' | '+english(text.descriptor),name+' — '+intro,firstView(data,projects,nav),'ProfilePage');
   page('work/',both(text.work)+' | '+name,english(text.name)+' — selected artworks, graphic design and video. '+intro,
     '<h1>'+esc(both(text.work))+'</h1>'+projectList(projects,'../'),'CollectionPage');
   page('cv/',both(text.cv)+' | '+name,bio || name+' — education, exhibitions and professional experience.',
