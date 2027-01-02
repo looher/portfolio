@@ -76,3 +76,12 @@ test('fold cutoff follows the original 16-frame upper median',()=>{
   assert.equal(highRefresh(Array(16).fill(11.1)),false);
   assert.equal(highRefresh([...Array(8).fill(8),...Array(8).fill(16)]),false);
 });
+
+test('Mac Safari stays flat without excluding other Mac browsers',()=>{
+  const desktop={enabled:true,mobile:false,finePointer:true,reducedMotion:false};
+  const mac='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) ';
+  const allowed=ua=>allowDesktopFold({...desktop,userAgent:mac+ua});
+  assert.equal(allowed('AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.3.1 Safari/605.1.15'),false);
+  assert.equal(allowed('AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36'),true);
+  assert.equal(allowed('Gecko/20100101 Firefox/146.0'),true);
+});

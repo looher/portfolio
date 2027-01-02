@@ -223,7 +223,10 @@ export function highRefresh(gaps) {
   return [...gaps].sort((a,b)=>a-b)[gaps.length >> 1] < 11.1;
 }
 
-export function allowDesktopFold({enabled,mobile,finePointer,reducedMotion}) {
+export function allowDesktopFold({enabled,mobile,finePointer,reducedMotion,userAgent=''}) {
+  // Safari's displacement filters stall on macOS. Use the flat desktop
+  // path without changing pointer, hover or native touch detection.
+  if (/Macintosh/.test(userAgent) && /Version\/[\d.]+ Safari\//.test(userAgent)) return false;
   return enabled && !mobile && finePointer && !reducedMotion;
 }
 
@@ -238,7 +241,7 @@ export function useSectionFold(enabled) {
     site?.toggleAttribute('data-mobile-device',mobile);
     let dispose;
     let frame, timer, fast;
-    const eligible=()=>allowDesktopFold({enabled,mobile,finePointer:pointer.matches,reducedMotion:reduced.matches});
+    const eligible=()=>allowDesktopFold({enabled,mobile,userAgent:navigator.userAgent,finePointer:pointer.matches,reducedMotion:reduced.matches});
     const apply=()=>{
       // Do not briefly mount a full filter before the initial probe finishes.
       const active=eligible() && fast===false;
