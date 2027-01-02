@@ -21,6 +21,11 @@ export function WorkImage({ src, sizes, variants, ...props }) {
   </picture>;
 }
 
+function frameRatio(asset){
+  const ratio=asset?.width/asset?.height;
+  return Number.isFinite(ratio)&&ratio>0?ratio:1.5;
+}
+
 // Mounted inside the project dialog. The portal leaves the scrolling detail
 // panel and its image sizes untouched, even when viewing a different slide.
 export function DetailGallery({ frames, title, alt, t, lang, placeholder, motion }) {
@@ -98,7 +103,7 @@ export function DetailGallery({ frames, title, alt, t, lang, placeholder, motion
   };
   return <>
     {frames.map(({src,variants,path},i) => <figure key={path}>
-      <button type="button" className="detail-open" aria-haspopup="dialog" aria-label={view+' · '+alt(i)}
+      <button type="button" className="detail-open" style={{'--ratio':frameRatio(variants??workImage(src))}} aria-haspopup="dialog" aria-label={view+' · '+alt(i)}
         onClick={e=>{ origin.current=e.currentTarget;reset();setFading(null);setTarget(i);setIndex(i);setOpen(true); }}>
         <WorkImage sizes={imageSizes.detail} decoding="async" loading={i===0?'eager':'lazy'} src={src} variants={variants} alt={alt(i)} />
       </button>

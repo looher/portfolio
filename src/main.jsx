@@ -1,3 +1,4 @@
+import {relationLabels,detailTitle} from './page-labels.js';
 import { startContent } from './start-content.js';
 import { documentDownload } from './downloads.js';
 import { aboutLabels, languages, dictionary } from './interface-labels.js';
@@ -169,12 +170,6 @@ function ProjectInfo({ details, role, url, title, t, lang, pendingVideo }) {
   </div>;
 }
 
-const relationLabels = {
-  zh:{ watch:'觀看影片', pending:'影片待補充', works:'關聯項', page:'作品頁面', sources:'延伸資料', timeline:'項目經歷', back:'返回上一件作品' },
-  zhHans:{ watch:'观看影片', pending:'影片待补充', works:'关联项', page:'作品页面', sources:'延伸资料', timeline:'项目经历', back:'返回上一件作品' },
-  en:{ watch:'Watch video', pending:'Video pending', works:'Related items', page:'Project page', sources:'Further reading', timeline:'Project history', back:'Previous work' },
-};
-
 function sourceLabel(source,lang) {
   return localized({en:source.label,zh:source.labelZh},lang);
 }
@@ -297,7 +292,7 @@ function ProjectDetail({ item:initial, data, lang, t, standalone=false, triggerR
     .filter(({ src }) => src);
   const cover = Math.max(0, frames.findIndex(({ path }) => path === item.image));
   // Curated line breaks belong to the grid. Detail headings use the full text column.
-  const title = (l('title') || t.empty).replace(/\s*\n\s*(·?)/g, (_, dot) => dot ? ' ·' : lang === 'en' ? ' ' : '');
+  const title = detailTitle(item,lang);
   const details = [l('category'), item.year].filter(Boolean).join(' / ');
   const radius = cssNumber(item.layout?.radius,0,40) ?? cssNumber(data.theme.imageRadius,0,40) ?? 8;
   const alt = (index) => index === cover && l('alt') ? l('alt') : `${title} · ${t.image} ${index + 1}`;
@@ -358,7 +353,8 @@ function Project({ item, data, lang, t, near, direct }) {
   const titleFirst = autoRatio || layout.order === 'title-first';
   const frame = frames[current];
   const manualRatio = ['3:2','4:3','1:1','16:9','3:4'].includes(layout.ratio) ? layout.ratio.replace(':',' / ') : '3 / 2';
-  const storedRatio = frame?.variants ? frame.variants.width/frame.variants.height : data.mediaRatios?.[frame?.path];
+  const asset = frame?.variants ?? workImage(frame?.src);
+  const storedRatio = asset ? asset.width/asset.height : data.mediaRatios?.[frame?.path];
   const defaultRatio = Number.isFinite(storedRatio) && storedRatio > 0 ? storedRatio : 1.5;
   const ratio = autoRatio ? naturalSizes[frame?.src] ?? defaultRatio : manualRatio;
   const imageWidth = Math.min(cssNumber(layout.width,30,100) ?? 100,
@@ -536,7 +532,6 @@ function Site({ data, interactive, touchPreview }) {
       document.getElementById('retry-view')?.remove();
       delete root.dataset.boot;
       delete root.dataset.fallback;
-      delete root.dataset.reading;
     };
     const timeout=setTimeout(reveal,1400);
     document.querySelector('.site').getBoundingClientRect();
@@ -548,7 +543,21 @@ function Site({ data, interactive, touchPreview }) {
       (first(face) || !/Noto (?:Serif|Sans) (?:SC|TC)/.test(face.family)));
     const ready=!route && faces.some(first)
       ? Promise.allSettled(loading.map(face=>face.loaded)) : document.fonts.ready;
-    ready.then(reveal,reveal).finally(()=>clearTimeout(timeout));
+    // If the first painting is already sharp, let the replacement decode
+    // that same cached file before removing it. Keep the existing time cap.
+    const handoff=async()=>{
+      const previous=initialPage?.querySelector('.hero-image img[data-decoded]');
+      const next=document.querySelector('#root .hero-image img');
+      if(previous && next?.decode && !next.hasAttribute('data-decoded') &&
+         next.currentSrc && previous.currentSrc===next.currentSrc){
+        try {
+          await next.decode();
+          if(next.naturalWidth && next.currentSrc===previous.currentSrc)next.dataset.decoded='';
+        } catch { /* The ordinary image error handler owns retries. */ }
+      }
+      reveal();
+    };
+    ready.then(handoff,handoff).finally(()=>clearTimeout(timeout));
     return ()=>clearTimeout(timeout);
   },[]);
   useLayoutEffect(trackViewport, []);

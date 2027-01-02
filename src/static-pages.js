@@ -3,8 +3,6 @@ import { firstView } from './first-view.js';
 // Route keys use stable record IDs, so renaming a work never breaks its URL.
 import { workPath, workSlug } from './work-paths.js';
 import { heroPreload } from './hero-preload.js';
-import { related } from './relations.js';
-
 const origin='https://looher.art/';
 const image=origin+'media/share.jpg';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -14,8 +12,6 @@ const join=parts=>parts.filter(Boolean).join(' · ');
 const both=value=>join([...new Set([english(value),plain(value?.zh || value?.zhHans)])]);
 
 const link=(href,text)=>'<a href="'+esc(href)+'">'+esc(text)+'</a>';
-const external=(url,label)=>/^https:\/\//i.test(url) ? link(url,label) : esc(label);
-const list=(items,render)=>items.length ? '<ul>'+items.map(row=>'<li>'+render(row)+'</li>').join('\n')+'</ul>' : '';
 const publicRows=rows=>rows.filter(row=>!row.draft);
 function brief(text) {
   const clean=plain(text);
@@ -25,19 +21,14 @@ function brief(text) {
 export function staticPages(template,data) {
   if (!template.includes('<!--metadata-->') || !template.includes('<!--content-->')) throw Error('缺少靜態網頁範本，請重新建置網站。');
   const {text,links}=data;
-  const projects=publicRows(data.projects),cv=publicRows(data.timeline),credits=publicRows(data.credits);
+  const projects=publicRows(data.projects);
   const names=[...new Set([english(text.name),text.name.zh,text.name.zhHans].filter(Boolean))];
   const name=names.join(' ');
   const intro=english(text.intro);
   const files=new Map(),urls=[];
   const nav=[...new Set([...data.sections,'work','cv','credits'])].filter(id=>['work','cv','credits'].includes(id));
-  const navLinks={work:text.navWork,cv:text.navCv,credits:text.navCredits};
-  const projectList=(rows,root)=>list(rows,w=>link(root+workPath(w),both(w.title))+' '+esc(join([w.year,english(w.role)])));
-  const timeline=rows=>list(rows,row=>external(row.url,join([row.date,both(row.title),english(row.place)]))+
-    (row.description ? '<p>'+esc(english(row.description))+'</p>' : '')+
-    (row.sources??[]).filter(s=>s.url && s.url!==row.url).map(s=>external(s.url,both({en:s.label,zh:s.labelZh})||'Source')).join(' · '));
-  const record=(item,inProject=false)=>external(item.url || item.sources?.[0]?.url,join([item.period || item.year,item.kind==='publication'?english(item.title):both(item.title),english(item.venue),(!inProject || item.kind==='publication') && english(item.role)]));
-  function page(path,title,description,body,type='WebPage',projectId='') {
+  function page(path,title,description,type,project) {
+    const projectId=project?.id;
     const root=path?'../'.repeat(path.split('/').length-1):'./';
     const canonical=origin+path;
     const url=esc(canonical),heading=esc(title),desc=esc(brief(description));
@@ -62,43 +53,25 @@ export function staticPages(template,data) {
       '<meta name="twitter:card" content="summary_large_image">',
       '<script type="application/ld+json">'+JSON.stringify(structured).replaceAll('<','\\u003c')+'</script>'
     ].join('\n    ');
-    // With scripts off, use the same parent destination as the live page.
-    const detail=path.startsWith('work/') && path!=='work/';
-    const parent=detail ? '../' : root;
-    const navigation='<nav>'+ (path ? '<a class="parent-link" href="'+parent+'">'+
-      (detail ? esc(both(text.work)) : 'Home · 首頁')+'</a>' : '')+
-      (!path || detail ? link(root,both(text.name)) : '')+
-      nav.filter(id=>!detail || id!=='work').map(id=>link(root+id+'/',both(navLinks[id]))).join('')+'</nav>';
-    const photo=projects.find(p=>p.id===data.theme.heroProject)?.heroArt?.sources?.at(-1)?.src;
-    const html=template.replace(/<style data-placeholder="([^"]+)">[^<]*<\/style>/g,
-      (rule,src)=>!path && src===photo ? rule : '').replace(/<html lang="en"[^>]*>/,'<html lang="en" data-root="'+root+'" data-page="'+esc(path.slice(0,-1))+'"'+(projectId?' data-project-id="'+esc(projectId)+'"':'')+'>')
+    const body=firstView(data,projects,nav,path,project);
+    const html=template.replace(/<html lang="en"[^>]*>/,'<html lang="en" data-root="'+root+'" data-page="'+esc(path.slice(0,-1))+'"'+(projectId?' data-project-id="'+esc(projectId)+'"':'')+'>')
       .replace(/(src|href)="\.\/(assets|media)\//g,'$1="'+root+'$2/')
       .replace(/href="\.\/(favicon\.ico|favicon-(?:32x32|96x96)\.png|apple-touch-icon\.png)"/g,'href="'+root+'$1"')
       .replace(/<!--metadata-->[\s\S]*?<!--end-metadata-->/,()=>'<!--metadata-->\n    '+meta+'\n    <!--end-metadata-->')
-      .replace(/<!--content-->[\s\S]*?<!--end-content-->/,()=>'<!--content-->\n    <div id="prerender" class="'+(path?'article':'first-view')+'">'+(path?navigation+'<main>'+body+'</main>':body)+'</div>\n    <!--end-content-->');
+      .replace(/<!--content-->[\s\S]*?<!--end-content-->/,()=>'<!--content-->\n    <div id="prerender" class="first-view">'+body+'</div>\n    <!--end-content-->');
     if (files.has(path+'index.html')) throw Error('作品網址重複 '+path);
     files.set(path+'index.html',html);
     urls.push(canonical);
   }
   const bio=english(data.about?.biography?.en ? {en:data.about.biography.en.split('\n')[0]} : data.about?.biography);
-  page('',name+' | '+english(text.descriptor),name+' — '+intro,firstView(data,projects,nav),'ProfilePage');
-  page('work/',both(text.work)+' | '+name,english(text.name)+' — selected artworks, graphic design and video. '+intro,
-    '<h1>'+esc(both(text.work))+'</h1>'+projectList(projects,'../'),'CollectionPage');
-  page('cv/',both(text.cv)+' | '+name,bio || name+' — education, exhibitions and professional experience.',
-    '<h1>'+esc(both(text.cv))+'</h1><p>'+esc(bio)+'</p>'+timeline(cv),'ProfilePage');
-  page('credits/',both(text.credits)+' | '+name,name+' — publications, exhibitions, creative roles and awards. Browse original exhibition pages and research papers.',
-    '<h1>'+esc(both(text.credits))+'</h1>'+list(credits,i=>record(i)+projectList(related(data,'credits.'+i.id,'projects'),'../')),'CollectionPage');
+  page('',name+' | '+english(text.descriptor),name+' — '+intro,'ProfilePage');
+  page('work/',both(text.work)+' | '+name,english(text.name)+' — selected artworks, graphic design and video. '+intro,'CollectionPage');
+  page('cv/',both(text.cv)+' | '+name,bio || name+' — education, exhibitions and professional experience.','ProfilePage');
+  page('credits/',both(text.credits)+' | '+name,name+' — publications, exhibitions, creative roles and awards. Browse original exhibition pages and research papers.','CollectionPage');
   for(const p of projects) {
     if (!/^[\w-]+$/.test(p.id)) throw Error('作品 ID 有誤');
     const label=both(p.title),subtitle=join([p.year,english(p.category),english(p.role)]);
-    const key='projects.'+p.id;
-    const images=[...new Set([p.image,...(p.gallery??[])])].filter(f=>f && /^(media\/|https:\/\/)/.test(f) && !f.endsWith('image-pending.svg'));
-    const items=related(data,key,'projects'),records=related(data,key,'credits');
-    page(workPath(p),label+' | '+name,join([english(p.title),english(text.name),subtitle,english(p.summary)]),
-      '<h1>'+esc(label)+'</h1><p>'+esc(subtitle)+'</p><p>'+esc(p.summary?.en)+'</p><p lang="zh-Hant">'+esc(p.summary?.zh)+'</p>'+
-      (p.url?external(p.url,'View source ↗'):'')+list(records,i=>record(i,true))+
-      (items.length?'<h2>Related items · 關聯項</h2>'+projectList(items,'../../'):'')+
-      images.map((src,index)=>'<img loading="lazy" alt="'+esc(label+' · '+(index+1))+'" src="'+esc(src.startsWith('media/')?'../../'+src:src)+'">').join(''),'WebPage',p.id);
+    page(workPath(p),label+' | '+name,join([english(p.title),english(text.name),subtitle,english(p.summary)]),'WebPage',p);
     // Static hosting: retain old bookmarks without adding duplicate sitemap entries.
     if (workSlug(p)!==p.id) {
       const old='work/'+p.id+'/index.html';

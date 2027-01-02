@@ -16,7 +16,7 @@ const css=await firstFonts(content);
 const file='first-fonts-'+createHash('sha256').update(css).digest('hex').slice(0,12)+'.css';
 writeFileSync('docs/assets/'+file,css);
 hints.push('<link rel="stylesheet" href="./assets/'+file+'" media="print" fetchpriority="high" onload="this.media=\'all\'">');
-const template=(await bootTemplate(shell,content)).replace('<!--end-metadata-->','<!--end-metadata-->\n    '+hints.join('\n    '));
+const template=(await bootTemplate(shell)).replace('<!--end-metadata-->','<!--end-metadata-->\n    '+hints.join('\n    '));
 const files=staticPages(template,content);
 for(const [path,html] of files) {
   const full=join('docs',path);

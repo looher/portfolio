@@ -29,7 +29,7 @@ test('the generated pages have unique canonical addresses and a complete public 
     assert.match(html,/<meta name="description" content="[^"]+">/);
     for(const tag of ['title','description','image']) assert.ok(html.includes('property="og:'+tag+'" content="'));
     if(path==='index.html') assert.match(html,/<h1 [^>]*><span data-copy="zhHans">[^<]+<\/span>/);
-    else assert.match(html,/<h1>[^<]+<\/h1>/);
+    else assert.match(html,/<h1[^>]*><span data-copy="zhHans"[^>]*>[^<]+<\/span>/);
     const preload=html.match(/<link rel="preload" href="([^"]+)" as="fetch" crossorigin>/);
     assert.equal(new URL(preload[1],url).href,'https://looher.art/content/site.json');
     assert.equal(JSON.parse(html.match(/application\/ld\+json">(.+?)<\/script>/)[1]).url,url);
@@ -81,7 +81,7 @@ test('legacy translations of publication titles stay out of all public pages',()
 test('static navigation has one parent link, from details to collection and sections to home',()=>{
   for (const [key,html] of pages) {
     if (!key.endsWith('.html') || aliases.has(key)) continue;
-    const links=[...html.matchAll(/<a class="parent-link" href="([^"]+)"/g)];
+    const links=[...html.matchAll(/<nav class="return-links"><a class="filter(?: home-button)?" href="([^"]+)"/g)];
     assert.equal(links.length,key==='index.html'?0:1,key);
     if (links.length) {
       const target=new URL(links[0][1],'https://looher.art/'+key);
@@ -176,7 +176,7 @@ test('boot is independent of external scripts and does not reuse a stale hero',(
   const home=pages.get('index.html');
   assert.match(home,/id="prerender" class="first-view"/);
   assert.doesNotMatch(home,/<ul>|<li>|<div id="prerender" class="article"/);
-  assert.match(home,/data:image\/webp;base64,/);
+  assert.doesNotMatch(home,/data:image\/webp;base64,|data-placeholder=|data-slow-hero|slowHero/);
   const recovery=home.match(/data-recovery="([\w-]+\.js)"/)[1];
   assert.ok(read('docs/assets/'+recovery).length>0);
   const changed=structuredClone(data);
@@ -188,4 +188,65 @@ test('boot is independent of external scripts and does not reuse a stale hero',(
   assert.match(home,/data-copy="zhHans"/);
   assert.match(home,/data-copy="zh"/);
   assert.match(home,/data-copy="en"/);
+});
+
+test('initial gallery keeps edited card geometry without promoting thumbnails to covers',()=>{
+  const home=pages.get('index.html');
+  assert.doesNotMatch(home,/first-works|data-reading/);
+  const cards=home.split('<article class="project ').slice(1);
+  const works=data.projects.filter(p=>!p.draft).slice(0,data.theme.workLimit);
+  assert.equal(cards.length,works.length);
+  for(const [index,p] of works.entries()){
+    const card=cards[index].split('</article>')[0];
+    assert.ok(card.includes('projects.'+p.id+'.row'));
+    assert.ok(card.includes('--image-ratio:'));
+    assert.ok(card.includes('src="./media/'));
+    const thumb=p.imageSets?.[p.image]?.thumbnail;
+    if(thumb)assert.ok(!card.includes(thumb));
+  }
+});
+
+test('all public pages use the styled first view and keep gallery order independently of the cover',()=>{
+  const active=data.projects.filter(p=>!p.draft);
+  for(const [file,html] of pages){
+    if(!file.endsWith('.html')||aliases.has(file))continue;
+    assert.ok(html.includes('<div id="prerender" class="first-view">'),file);
+    assert.equal(html,read('docs/'+file),file);
+  }
+  assert.equal(pages.get('work/index.html').match(/<article class="project /g).length,active.length);
+  for(const p of active){
+    const html=pages.get(workPath(p)+'index.html');
+    const frames=[...html.matchAll(/<figure><div class="detail-open" style="--ratio:([\d.]+)">.*?<img [^>]*src="([^"]+)"/g)];
+    const order=[...new Set([...(p.gallery?.includes(p.image)?[]:[p.image]),...p.gallery??[]].filter(Boolean))];
+    assert.deepEqual(frames.map(m=>m[2]),order.map(src=>'../../'+(p.imageSets?.[src]?.sources?.at(-1)?.src||src)),p.id);
+    assert.ok(frames.every(m=>Number(m[1])>0));
+  }
+  for(const [section,group,cls] of [['cv','timeline','timeline-row'],['credits','credits','credit-row']]){
+    const html=pages.get(section+'/index.html');
+    const rows=data[group].filter(row=>!row.draft);
+    assert.equal(html.split('class="'+cls+'"').length-1,section==='credits'&&data.theme.creditLimit?Math.min(data.theme.creditLimit,rows.length):rows.length);
+  }
+});
+
+test('editor generates, updates and retires the first view without exposing hidden items',async()=>{
+  const draft=structuredClone(data);
+  const item={...structuredClone(draft.projects[0]),id:crypto.randomUUID(),title:{en:'Test New Gallery',zh:'測試',zhHans:'测试'}};
+  delete item.slug;
+  draft.projects.unshift(item);
+  const before=(await preparePublishing(draft)).content;
+  const file='docs/work/test-new-gallery/index.html';
+  const created=pageUpdates(shell,data,before).find(e=>e.path===file);
+  assert.ok(created.content.includes('class="work-page"'));
+  const edit=structuredClone(before);
+  edit.projects[0].gallery.reverse();
+  edit.projects[0].title.en='Revised <Gallery>';
+  const after=(await preparePublishing(edit)).content;
+  const updated=pageUpdates(shell,before,after).find(e=>e.path===file);
+  assert.ok(updated.content.includes('Revised &lt;Gallery&gt;'));
+  const first=after.projects[0].gallery[0];
+  assert.equal(updated.content.match(/<figure>.*?<img [^>]*src="([^"]+)"/)[1],'../../'+(item.imageSets?.[first]?.sources?.at(-1)?.src||first));
+  after.projects[0].draft=true;
+  const hidden=(await preparePublishing(after)).content;
+  assert.ok(pageUpdates(shell,before,hidden).some(e=>e.path===file&&e.sha===null));
+  assert.ok(![...staticPages(shell,hidden).values()].some(page=>page.includes('test-new-gallery')));
 });

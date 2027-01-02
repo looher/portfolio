@@ -69,7 +69,7 @@ h1,h2,h3,h4,p{margin:0}
 .primary-nav a{display:grid;place-items:center}
 .primary-nav a span{grid-area:1/1;transition:opacity .14s ease}
 .primary-nav .nav-label-active{opacity:0;color:var(--accent);font-weight:600}
-.primary-nav a[aria-current] span:first-child{opacity:0}
+.primary-nav a[aria-current]>span:first-child{opacity:0}
 .primary-nav a[aria-current] .nav-label-active{opacity:1}
 .primary-nav a,.language-picker button{padding-block:12px}
 .primary-nav a,.language-picker button{position:relative}
@@ -468,12 +468,12 @@ html[data-locale=en] .section :is(h2,h1){font-size:calc(clamp(43px,calc(var(--sa
 /* Let the longest word set the two-line heading width. CV needs more
    room than Work before the title and the button fit on one line. */
 @container page (max-width:575px){
-  html[data-locale=en] #cv .section-heading-download :is(h1,h2){
+  html[data-locale=en] .section-cv .section-heading-download :is(h1,h2){
     inline-size:min-content;overflow-wrap:normal;
   }
 }
 @container page (max-width:519px){
-  html[data-locale=en] #work .section-heading-download :is(h1,h2){
+  html[data-locale=en] .section-work .section-heading-download :is(h1,h2){
     inline-size:min-content;overflow-wrap:normal;
   }
 }
@@ -673,10 +673,6 @@ html[data-magnified] [data-slot=dialog-content]{
 .return-links{display:flex}
 .return-links .filter{display:inline-flex;align-items:center;justify-content:center;font-weight:500}
 @media(max-width:360px){.return-links .filter{padding-inline:10px}}
-.article nav>a.parent-link{
-  color:#211f1e;border-radius:var(--control-radius);padding:9px 16px;
-  background:var(--page-paper);box-shadow:inset 0 0 8px 1px var(--edge-gray);font:500 .83rem var(--sans)
-}
 .section-content:has(>.return-links){padding-block-start:clamp(26px,2.5vw,44px)}
 .section-content>.return-links{margin-bottom:clamp(14px,1.55vw,28px)}
 .work-page{max-width:940px;margin:auto;padding-block:clamp(28px,5vw,76px);overflow-wrap:anywhere}
@@ -689,31 +685,23 @@ html[data-magnified] [data-slot=dialog-content]{
 .work-page figure{margin:clamp(24px,4vw,52px) auto 0}
 .work-page figure img,[data-slot=dialog-content] figure img{width:auto;height:auto;margin:auto;max-width:100%;max-height:calc(var(--visible-h,100svh) * .74);border-radius:var(--project-radius,8px);box-shadow:var(--artwork-shadow);object-fit:contain}
 .work-page .detail-open{width:fit-content;max-width:100%;margin:auto}
-.article{max-width:1040px;margin:auto;padding:3vw max(20px,4vw) 8vw;line-height:1.6;overflow-wrap:anywhere}
-.article nav{display:flex;align-items:center;flex-wrap:wrap;gap:1.3em;border-bottom:1px solid #ccc;padding:20px 0}
-.article h1,.article h2{font:600 clamp(26px,4vw,56px)/1.2 var(--serif);margin:1em 0 .45em}
-.article h2{font-size:clamp(21px,3vw,32px)}
-.article a{color:#971731}
-.article li,.article p{margin:.55em 0;white-space:pre-line}
-.article img{margin:2em auto;max-height:72vh}
 
 /* The static header and artwork share the live grid, crop, theme and shadow. */
-.first-view .hero-image,.hero-image[data-photo]{background-size:cover;background-position:center}
 html:not([data-locale=en]) .first-view .hero-second-name{font-weight:400;letter-spacing:.025em}
 .first-view [data-hidden-element=true]{display:none!important}
 @container page (max-width:519px){
   html[data-locale=en] .first-view .section-work .section-heading-download h2{inline-size:min-content;overflow-wrap:normal}
 }
-html[data-boot]:not([data-fallback]):not([data-reading]) .first-works{display:none}
-.first-view .first-works img{max-height:55svh}
-.first-view .first-works{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:32px;padding-bottom:70px}
-.first-works img{width:100%;aspect-ratio:1.55;object-fit:cover;border-radius:var(--image-radius);margin-bottom:16px;box-shadow:var(--artwork-shadow)}
-.first-works a{white-space:pre-line;font:24px/1.18 var(--work-heading)}
+.first-view .preview-thumbnails,.first-view .project-arrow{visibility:hidden}
+.first-view .project-frame{pointer-events:none}
+.project-media-clip img[data-failed]{visibility:hidden}
+.first-view .project-media-clip{background:var(--panel)}
+.first-view .credit-filters .filter{display:inline-flex;align-items:center;pointer-events:none}
 .first-bio{max-width:min(90vw,560px);color:var(--ink);background:var(--paper);border:0;border-radius:8px;padding:28px;line-height:1.6;white-space:pre-line}
 .first-bio button{background:none;color:var(--accent);border:0;padding:0 0 10px}
 .first-bio::backdrop{background:#0006}
 
-/* Do not paint a partially decoded scan over the small embedded preview. */
+/* Reserve the frame until the sharp image is decoded. */
 html[data-decode-hero] .hero-image[data-photo] img:not([data-decoded]){opacity:0}
 .hero-image[data-unavailable]::after{
   content:"Image unavailable";position:absolute;align-self:center;justify-self:center;
@@ -721,3 +709,13 @@ html[data-decode-hero] .hero-image[data-photo] img:not([data-decoded]){opacity:0
 }
 html[data-locale=zh] .hero-image[data-unavailable]::after{content:"圖片暫未載入"}
 html[data-locale=zhHans] .hero-image[data-unavailable]::after{content:"图片暂未载入"}
+
+/* Keep the same opening while the interactive gallery takes over. */
+.first-view .detail-open{cursor:default}
+html[data-decode-hero] .work-page .detail-open:has(img:not([data-ready])){
+  position:relative;width:min(100%,90vw - 48px,782px,calc(var(--ratio) * var(--visible-h,100svh) * .74));
+  aspect-ratio:var(--ratio);background:var(--panel);box-shadow:var(--artwork-shadow)
+}
+html[data-decode-hero] .work-page .detail-open img:not([data-ready]){
+  position:absolute;inset:0;width:100%;height:100%;visibility:hidden
+}

@@ -1,3 +1,4 @@
+import { observeCards } from './card-grid.js';
 // Inlined into built pages, so recovery does not depend on the failed module.
 (() => {
   const root=document.documentElement;
@@ -13,9 +14,14 @@
     const view=document.querySelector('.first-view');
     if (!view) return;
     lang(state.locale);
-    const reading=()=>{if(view.isConnected)state.reading=''};
-    setTimeout(reading,1800);
-    window.addEventListener('scroll',reading,{once:true,passive:true});
+    const grid=view.querySelector('.projects-adaptive');
+    const disconnect=observeCards(grid,'adaptive');
+    if(disconnect){
+      const removal=new MutationObserver(()=>{
+        if(!view.isConnected){disconnect();removal.disconnect()}
+      });
+      removal.observe(view.parentNode,{childList:true});
+    }
     view.addEventListener('click',event=>{
       const key=event.target.closest('[data-language]')?.dataset.language;
       if(key){
@@ -59,10 +65,11 @@
         setTimeout(()=>{const url=new URL(target.href);url.searchParams.set('retry',tries+1);target.href=url.href},tries?1600:500);
       }
     }
+    if(target?.matches?.('.project-frame img'))target.dataset.failed='';
+    if(target?.matches?.('.first-view picture img'))target.closest('picture').querySelector('source')?.remove();
     if(target?.matches?.('.hero-image[data-photo] img') && window===window.parent){
       target.dataset.failed='';
       delete target.dataset.decoded;
-      target.closest('.hero-image').style.removeProperty('background-image');
       // React's picture already falls back to the original on source error.
       if(target.closest('picture'))return;
       const tries=Number(target.dataset.tries||0);
@@ -90,6 +97,11 @@
     }
   },true);
   document.addEventListener('load',({target})=>{
+    if(target?.matches?.('.project-frame img'))delete target.dataset.failed;
+    if(target?.matches?.('.work-page .detail-open img')){
+      const ready=()=>{if(target.complete&&target.naturalWidth)target.dataset.ready=''};
+      if(target.decode)target.decode().then(ready,ready);else ready();
+    }
     if(target?.matches?.('.hero-image[data-photo] img') && window===window.parent){
       delete target.dataset.failed;
       const surface=target.closest('.hero-image');
@@ -97,7 +109,6 @@
         if(!target.isConnected || !target.complete || !target.naturalWidth)return;
         target.dataset.decoded='';
         delete surface.dataset.unavailable;
-        surface.style.backgroundImage='none';
       };
       if(target.decode)target.decode().then(show,show);else show();
     }

@@ -3,7 +3,7 @@ import { checkContent } from './content.js';
 export { checkContent, publicItems, projectImages, sections } from './content.js';
 import { localized } from './locale.js';
 export { localized };
-export const kinds = ['publication', 'exhibition', 'talk', 'workshop', 'award', 'other'];
+export {kinds} from './page-labels.js';
 export {modes, validColor, cssNumber, siteVariables, elementProps} from './appearance.js';
 export const bilingual = (en = '', zh = '') => ({ en, zh });
 const pageRoot = globalThis.document?.documentElement?.dataset.root;
